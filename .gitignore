@@ -16,3 +16,6 @@ k6/fixtures/*
 !k6/fixtures/tokens.example.json
 k6/**/__pycache__/
 k6/**/.*.lightmd.json
+
+# Local performance results and archives
+performance-results/
