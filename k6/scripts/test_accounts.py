@@ -79,7 +79,10 @@ def prepare_accounts(base_url, count, workers=4, pool_path=None, timeout=30):
         started = time.monotonic()
         observation = {'started_at': result_now(), 'target_authentication_count': count,
                        'completed_authentication_count': 0, 'failure_count': 0, 'workers': workers,
-                       'failures': [], 'automatic_retry': False, 'phase': os.environ.get('K6_PREPARATION_PHASE')}
+                       'failures': [], 'login_retry_count': 0,
+                       'automatic_retry': True,
+                       'retry_policy': 'up to two retries for transient login failures; registration is never retried',
+                       'phase': os.environ.get('K6_PREPARATION_PHASE')}
         observation_path = os.environ.get('K6_AUTH_OBSERVATION_FILE')
 
         def save_observation(status):
@@ -99,8 +102,24 @@ def prepare_accounts(base_url, count, workers=4, pool_path=None, timeout=30):
                                 request_context=f"account_index={index}/{count}")
             else:
                 try:
-                    data = api_data(base_url, "POST", "/api/auth/login", payload, timeout=timeout,
-                                    request_context=f"login_index={index}/{count}")
+                    for attempt in range(3):
+                        try:
+                            data = api_data(base_url, "POST", "/api/auth/login", payload, timeout=timeout,
+                                            request_context=f"login_index={index}/{count}; attempt={attempt + 1}")
+                            break
+                        except PreparationError as error:
+                            details = error.details or {}
+                            transient_network = (error.http_status is None and details.get('exception_class') in {
+                                'URLError', 'TimeoutError', 'OSError'
+                            } and details.get('reason_class') in {
+                                'TimeoutError', 'ConnectionResetError', 'ConnectionAbortedError', 'OSError', 'gaierror'
+                            })
+                            transient_http = error.http_status in {429, 500, 502, 503, 504}
+                            if attempt == 2 or not (transient_network or transient_http):
+                                raise
+                            with mutex:
+                                observation['login_retry_count'] += 1
+                            time.sleep(0.25 * (2 ** attempt))
                 except PreparationError as error:
                     if error.http_status != 401 or os.environ.get('K6_STRICT_SERIES') == '1':
                         raise

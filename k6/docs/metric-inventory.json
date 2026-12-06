@@ -57,6 +57,17 @@
       "hikaricp_connections_usage_seconds_max",
       "hikaricp_connections_usage_seconds_sum"
     ],
+    "reservation_creation": [
+      "reservation_creation_phase_seconds_bucket",
+      "reservation_creation_phase_seconds_count",
+      "reservation_creation_phase_seconds_sum",
+      "reservation_creation_seat_lock_hold_seconds_bucket",
+      "reservation_creation_seat_lock_hold_seconds_count",
+      "reservation_creation_seat_lock_hold_seconds_sum",
+      "reservation_creation_transaction_seconds_bucket",
+      "reservation_creation_transaction_seconds_count",
+      "reservation_creation_transaction_seconds_sum"
+    ],
     "jvm": [
       "jvm_buffer_count_buffers",
       "jvm_buffer_memory_used_bytes",

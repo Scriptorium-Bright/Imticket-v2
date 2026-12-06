@@ -2,15 +2,17 @@
 import platform
 import os
 import re
+import resource
 import subprocess
 import threading
 import time
+from urllib.parse import urlsplit
 
 from common import result_now, write_json
 
 
 class LoadGeneratorSampler:
-    def __init__(self, run_dir, interval_seconds=5):
+    def __init__(self, run_dir, base_url=None, interval_seconds=5):
         self.run_dir = run_dir
         self.interval = interval_seconds
         self.pid = None
@@ -19,6 +21,9 @@ class LoadGeneratorSampler:
         self.thread = None
         self.system = platform.system()
         self.total_memory_bytes = self._sysctl('hw.memsize') if self.system == 'Darwin' else None
+        target = urlsplit(base_url or '')
+        self.target_host = target.hostname
+        self.target_port = target.port or (443 if target.scheme == 'https' else 80)
 
     @staticmethod
     def _command(arguments, timeout=2):
@@ -38,10 +43,31 @@ class LoadGeneratorSampler:
     def sample(self, phase):
         entry = {'at': result_now(), 'phase': phase, 'platform': self.system,
                  'total_memory_bytes': self.total_memory_bytes}
+        try:
+            soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+            entry['open_file_limits'] = {'soft': soft, 'hard': hard}
+        except (AttributeError, OSError, ValueError):
+            entry['open_file_limits'] = None
         if self.system == 'Darwin':
             entry['vm_stat_raw'] = self._command(['vm_stat'])
             entry['swap_usage_raw'] = self._command(['sysctl', 'vm.swapusage'])
             entry['memory_pressure_raw'] = self._command(['memory_pressure', '-Q'])
+            tcp_connections = self._command(['netstat', '-an', '-p', 'tcp'], timeout=3)
+            if tcp_connections is not None and self.target_host:
+                states = {}
+                endpoint = re.compile(r'(?<![\w.])' + re.escape(self.target_host) +
+                                      r'(?:\.|:)' + str(self.target_port) + r'(?!\d)')
+                for line in tcp_connections.splitlines():
+                    fields = line.split()
+                    if len(fields) >= 6 and fields[0].startswith('tcp') and endpoint.search(line):
+                        state = fields[-1]
+                        states[state] = states.get(state, 0) + 1
+                entry['target_tcp_connections_by_state'] = states
+                entry['target_tcp_connections_raw'] = sum(states.values())
+            else:
+                entry['target_tcp_connections_by_state'] = None
+                entry['target_tcp_connections_raw'] = None
+            entry['tcp_stats_raw'] = self._command(['netstat', '-s', '-p', 'tcp'], timeout=3)
             if os.environ.get('K6_STRICT_SERIES') == '1':
                 from measurement_environment import docker_state
                 try:
@@ -97,10 +123,11 @@ class LoadGeneratorSampler:
         status = 'collected' if self.system == 'Darwin' and self.samples else 'platform-limited'
         write_json(self.run_dir / 'load-generator-observations.json', {
             'status': status, 'sampling_interval_seconds': self.interval,
-            'source': 'macOS vm_stat, sysctl, and ps; local load-generator observation only',
+            'source': 'macOS vm_stat, sysctl, netstat, resource limits, and ps; local load-generator observation only',
             'total_memory_bytes': self.total_memory_bytes,
             'k6_process_cpu_percent_max': max(cpu) if cpu else None,
             'k6_process_rss_bytes_max': max(rss) if rss else None,
+            'target_tcp_connections_max': max((sample.get('target_tcp_connections_raw') or 0 for sample in self.samples), default=None),
             'host_memory_summary': {
                 'vm_stat_page_size_bytes': page_size,
                 'minimum_free_pages': min(free_pages) if free_pages else None,

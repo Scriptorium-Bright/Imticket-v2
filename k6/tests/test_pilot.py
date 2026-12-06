@@ -69,7 +69,10 @@ class PilotConfigurationTests(unittest.TestCase):
         for forbidden in ('mysql_', 'node_', 'oci_', 'hikaricp_connections_acquire_seconds_bucket', 'jvm_threads_deadlocked_threads'):
             self.assertNotIn(forbidden, text)
         self.assertIn('/api/(seats|reservations|payments)', text)
-        self.assertEqual(sum(len(v) for v in plan.values()), 37)
+        self.assertEqual(sum(len(v) for v in plan.values()), 61)
+        self.assertIn('phase_p95', {q['id'] for q in plan['reservation_creation']})
+        self.assertIn('transaction_mean', {q['id'] for q in plan['reservation_creation']})
+        self.assertIn('seat_lock_hold_p95', {q['id'] for q in plan['reservation_creation']})
 
     def test_bad_vu_stage_or_disabled_warmup_values_stop_before_execution(self):
         for mutate in [lambda x: x['measurement'].update(maxVUs=0),

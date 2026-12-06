@@ -7,7 +7,7 @@ import re
 import time
 from pathlib import Path
 
-from common import K6_ROOT, read_json
+from common import K6_ROOT, profiles_path, read_json
 
 
 def integer(value, name, minimum=0, maximum=2**53 - 1):
@@ -204,7 +204,7 @@ def load_config(path, profile=None, users=None, allow_pending=False, kind='pilot
     config = copy.deepcopy(read_json(path))
     required = {"schemaVersion", "profile", "fixtureTemplate", "randomSeed", "requestTimeout",
                 "auth", "measurement", "warmup", "prometheus", "validation"}
-    optional = {'workloadModel', 'reselection', 'smoke', 'inventory', 'workloadAxis'}
+    optional = {'workloadModel', 'reselection', 'smoke', 'inventory', 'workloadAxis', 'queue', 'admissionTest'}
     if (not isinstance(config, dict) or not required <= set(config) or set(config) - required - optional
             or type(config["schemaVersion"]) is not int or config["schemaVersion"] != 1):
         raise ValueError("Pilot config must use the fields and schemaVersion of pilot.example.json")
@@ -217,6 +217,80 @@ def load_config(path, profile=None, users=None, allow_pending=False, kind='pilot
         raise ValueError('workloadAxis must be iteration-arrival-rate or target-vus')
     if config['inventory'] not in ({'mode': 'db'}, {'mode': 'api-only'}):
         raise ValueError('inventory.mode must be db or api-only (oversell unverified)')
+    if 'queue' in config:
+        queue = config['queue']
+        if not isinstance(queue, dict) or 'enabled' not in queue:
+            raise ValueError('queue requires enabled and, when enabled, explicit capacity, rate, polling and wait limits')
+        if type(queue['enabled']) is not bool:
+            raise ValueError('queue.enabled must be boolean')
+        if queue['enabled']:
+            required_queue_fields = {'enabled', 'maxActive', 'admissionsPerSecond', 'pollIntervalSeconds',
+                                     'pollJitterSeconds', 'maxWaitSeconds'}
+            optional_queue_fields = {'httpWorkers', 'httpInstances', 'joinStartJitterSeconds'}
+            if (not required_queue_fields <= set(queue)
+                    or not set(queue) <= required_queue_fields | optional_queue_fields
+                    or config['workloadAxis'] != 'target-vus'):
+                raise ValueError('Enabled queue tests require target-vus and all explicit queue settings')
+            queue.setdefault('joinStartJitterSeconds', 0)
+            integer(queue['maxActive'], 'queue.maxActive', 1)
+            integer(queue['admissionsPerSecond'], 'queue.admissionsPerSecond', 1)
+            if 'httpWorkers' in queue:
+                integer(queue['httpWorkers'], 'queue.httpWorkers', 1, 2048)
+            if 'httpInstances' in queue:
+                integer(queue['httpInstances'], 'queue.httpInstances', 1, 8)
+            for key in ('pollIntervalSeconds', 'maxWaitSeconds'):
+                if type(queue[key]) not in {int, float} or queue[key] <= 0:
+                    raise ValueError(f'queue.{key} must be positive seconds')
+            if type(queue['pollJitterSeconds']) not in {int, float} or queue['pollJitterSeconds'] < 0:
+                raise ValueError('queue.pollJitterSeconds must be nonnegative seconds')
+            if (type(queue['joinStartJitterSeconds']) not in {int, float}
+                    or not math.isfinite(queue['joinStartJitterSeconds'])
+                    or not 0 <= queue['joinStartJitterSeconds'] <= 30):
+                raise ValueError('queue.joinStartJitterSeconds must be in [0, 30] seconds')
+            if queue['pollIntervalSeconds'] < 0.25 or queue['maxWaitSeconds'] < 60:
+                raise ValueError('Queue polling must be at least 250 ms and maxWaitSeconds at least 60')
+        elif set(queue) != {'enabled'}:
+            raise ValueError('Disabled queue configuration accepts only the enabled field')
+    if 'admissionTest' in config:
+        test = config['admissionTest']
+        fields = {'totalUsers', 'maxConcurrentJourneys', 'admissionsPerSecond',
+                  'nginxRateLimitPerSecond', 'queueJoinIngressRatePerSecond',
+                  'gzipEnabled', 'concurrencyEnforcedBy'}
+        if not isinstance(test, dict) or set(test) != fields:
+            raise ValueError('admissionTest requires explicit user, concurrency, rate and enforcement fields')
+        integer(test['totalUsers'], 'admissionTest.totalUsers', 3000, 8000)
+        integer(test['maxConcurrentJourneys'], 'admissionTest.maxConcurrentJourneys', 1, 300)
+        if not isinstance(test['gzipEnabled'], bool):
+            raise ValueError('admissionTest.gzipEnabled must be an explicit boolean')
+        integer(test['admissionsPerSecond'], 'admissionTest.admissionsPerSecond', 1, test['totalUsers'])
+        integer(test['nginxRateLimitPerSecond'], 'admissionTest.nginxRateLimitPerSecond', 1, test['totalUsers'])
+        integer(test['queueJoinIngressRatePerSecond'], 'admissionTest.queueJoinIngressRatePerSecond', 0, 100000)
+        if config.get('queue', {}).get('enabled', False) and test['queueJoinIngressRatePerSecond'] == 0:
+            raise ValueError('Queue tests require a positive queue join ingress rate')
+        if test['queueJoinIngressRatePerSecond'] > 0 and not config.get('queue', {}).get('enabled', False):
+            raise ValueError('Queue join ingress limiting requires the Redis queue to be enabled')
+        if test['admissionsPerSecond'] != test['nginxRateLimitPerSecond']:
+            raise ValueError('Admission and Nginx rates must match for a paired X/Y condition')
+        if users is not None:
+            if not re.fullmatch(r'[1-9]\d*', str(users)) or not 3000 <= int(users) <= 8000:
+                raise ValueError('--users for admission experiments must be an integer from 3000 through 8000')
+            test['totalUsers'] = int(users)
+            if config['workloadAxis'] == 'target-vus':
+                config['measurement']['vus'] = int(users)
+            else:
+                stages = config['measurement']['stages']
+                if not isinstance(stages, list) or len(stages) != 1:
+                    raise ValueError('--users override requires one admission-rate stage; regenerate the config')
+                duration = int(users) / test['admissionsPerSecond']
+                duration_text = f'{duration:.6f}'.rstrip('0').rstrip('.')
+                stages[0]['duration'] = duration_text + 's'
+        if config.get('queue', {}).get('enabled'):
+            if (config['queue']['maxActive'] != test['maxConcurrentJourneys']
+                    or config['queue']['admissionsPerSecond'] != test['admissionsPerSecond']):
+                raise ValueError('Redis queue X/Y differ from the selected paired condition')
+        elif (config['measurement'].get('startRate') != test['admissionsPerSecond']
+              or any(stage.get('target') != test['admissionsPerSecond'] for stage in config['measurement'].get('stages', []))):
+            raise ValueError('Nginx load rate differs from the documented Y')
     if config['workloadModel'] == 'reselection':
         validate_reselection(config.get('reselection'))
     if 'smoke' in config:
@@ -225,7 +299,7 @@ def load_config(path, profile=None, users=None, allow_pending=False, kind='pilot
         raise ValueError('journey-smoke requires a reselection config with smoke execution')
     if profile:
         config["profile"] = profile
-    profiles = read_json(K6_ROOT / "config" / "profiles.json")
+    profiles = read_json(profiles_path())
     if not isinstance(config["profile"], str) or config["profile"] not in profiles or profiles[config["profile"]]["seatCount"] not in {1000, 1500}:
         raise ValueError("Select a configured 1000/1500-seat profile")
     profile_settings = profiles[config['profile']]
@@ -245,11 +319,13 @@ def load_config(path, profile=None, users=None, allow_pending=False, kind='pilot
             raise ValueError("--users must be a positive integer")
         auth["tokenPoolSize"] = int(users)
     if config['workloadAxis'] == 'target-vus':
-        target_users = integer(profile_settings.get('targetUsers'), 'profile.targetUsers', 1)
+        default_target_users = integer(profile_settings.get('targetUsers'), 'profile.targetUsers', 1)
+        target_users = integer(config.get('admissionTest', {}).get('totalUsers', default_target_users),
+                                'targetUsers', 1)
         if auth['tokenPoolSize'] is None:
             auth['tokenPoolSize'] = target_users
         if auth['tokenPoolSize'] != target_users:
-            raise ValueError('VU Baseline tokenPoolSize must equal profile targetUsers')
+            raise ValueError('VU tokenPoolSize must equal the selected target user count')
     if auth["tokenPoolSize"] is None and not allow_pending:
         raise ValueError(
             "Pilot token pool size is unset (auth.tokenPoolSize=null). "
@@ -261,7 +337,7 @@ def load_config(path, profile=None, users=None, allow_pending=False, kind='pilot
     integer(auth["accountWorkers"], "auth.accountWorkers", 1, 32)
     integer(auth["tokenValidityMarginSeconds"], "auth.tokenValidityMarginSeconds")
     if config['workloadAxis'] == 'target-vus':
-        target_vu_execution(config['measurement'], 'measurement', profile_settings['targetUsers'])
+        target_vu_execution(config['measurement'], 'measurement', target_users)
     else:
         execution(config["measurement"], "measurement", allow_pending=True)
     warmup = config["warmup"]
@@ -277,7 +353,7 @@ def load_config(path, profile=None, users=None, allow_pending=False, kind='pilot
         raise ValueError('Review and set explicit settings before preparation: ' + ', '.join(pending_settings(config, kind)))
     if not allow_pending and kind != 'journey-smoke':
         if config['workloadAxis'] == 'target-vus':
-            target_vu_execution(config['measurement'], 'measurement', profile_settings['targetUsers'])
+            target_vu_execution(config['measurement'], 'measurement', target_users)
         else:
             execution(config['measurement'], 'measurement')
         if warmup['enabled']:

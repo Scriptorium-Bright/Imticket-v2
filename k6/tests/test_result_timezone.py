@@ -67,7 +67,7 @@ class ResultTimezoneTests(unittest.TestCase):
                 self.assertEqual((status['measurement_start_epoch'], status['measurement_end_epoch']), (a, b))
                 self.assertTrue(status['start'].endswith('+09:00'))
                 self.assertTrue(status['collection_finished_at'].endswith('+09:00'))
-        self.assertEqual(len(queries), 74)
+        self.assertEqual(len(queries), 122)
         self.assertEqual(set(queries), {(a - config['contextBeforeSeconds'], b + config['contextAfterSeconds'])})
 
     def test_both_reports_render_legacy_utc_times_in_kst_without_rewriting_metadata(self):

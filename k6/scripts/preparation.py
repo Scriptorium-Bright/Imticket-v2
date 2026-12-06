@@ -1,6 +1,8 @@
 """Existing-API preparation utilities. Never imported or invoked by a k6 iteration."""
 import json
+import gzip
 import os
+import time
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -50,8 +52,15 @@ def token_pool_from_env():
     return entries
 
 
-def api_data(base_url, method, path, body=None, token=None, timeout=30, request_context=None):
+def api_data(base_url, method, path, body=None, token=None, timeout=30, request_context=None,
+             extra_headers=None, require_gzip=False, expect_identity=False):
     headers = {"Accept": "application/json"}
+    if extra_headers:
+        headers.update(extra_headers)
+    if expect_identity:
+        headers["Accept-Encoding"] = "identity"
+    if require_gzip:
+        headers["Accept-Encoding"] = "gzip"
     if token:
         headers["Authorization"] = "Bearer " + token
     payload = None if body is None else json.dumps(body).encode("utf-8")
@@ -61,7 +70,15 @@ def api_data(base_url, method, path, body=None, token=None, timeout=30, request_
     try:
         # Catalog POSTs have no idempotency contract. Never retry an ambiguous outcome.
         with build_opener(NoRedirect()).open(request, timeout=timeout) as response:
-            envelope = json.load(response)
+            encoding = response.headers.get("Content-Encoding", "").lower()
+            raw = response.read()
+            if require_gzip and encoding != "gzip":
+                raise PreparationError(f"{method} {path}: expected gzip response, got {encoding or 'identity'}")
+            if expect_identity and encoding == "gzip":
+                raise PreparationError(f"{method} {path}: expected identity response, got gzip")
+            if encoding == "gzip":
+                raw = gzip.decompress(raw)
+            envelope = json.loads(raw.decode("utf-8"))
             if (response.status != 200 or not isinstance(envelope, dict)
                     or envelope.get("success") is not True or envelope.get("errorCode") is not None
                     or envelope.get("message") is not None):
@@ -95,8 +112,13 @@ def api_data(base_url, method, path, body=None, token=None, timeout=30, request_
         raise PreparationError(f"{method} {path}: invalid JSON response; no automatic retry") from None
 
 
-def verify_initial_seats(base_url, performance_time_id, token, conditions, timeout=30):
-    seats = api_data(base_url, "GET", f"/api/seats/{performance_time_id}", token=token, timeout=timeout)
+def verify_initial_seats(base_url, performance_time_id, token, conditions, timeout=30,
+                         queue_performance_time_id=None, require_gzip=False, expect_identity=False):
+    extra_headers = ({"X-Queue-Performance-Time": str(queue_performance_time_id)}
+                     if queue_performance_time_id is not None else None)
+    seats = api_data(base_url, "GET", f"/api/seats/{performance_time_id}", token=token, timeout=timeout,
+                     extra_headers=extra_headers, require_gzip=require_gzip,
+                     expect_identity=expect_identity)
     if not isinstance(seats, list) or len(seats) != conditions["seatCount"]:
         raise PreparationError("Fixture seat count does not match its conditions")
     seen = set()
@@ -117,3 +139,42 @@ def verify_initial_seats(base_url, performance_time_id, token, conditions, timeo
             raise PreparationError("Fixture requires the recorded layout/price and all seats AVAILABLE")
         seen.add(position)
     return sorted(seats, key=lambda seat: seat["id"])
+
+
+def queue_preflight(base_url, performance_time_id, token, timeout=30, verify_admitted=None):
+    """Verify the gated fixture while holding one permit, then release that permit."""
+    import urllib.error
+    import urllib.request
+
+    base = http_url(base_url, "BASE_URL")
+    path = f"/queue/{positive_integer(performance_time_id, 'queue preflight performance time') }"
+    headers = {"Accept": "application/json", "Authorization": "Bearer " + token,
+               "X-Queue-Performance-Time": str(performance_time_id)}
+
+    def call(method, suffix):
+        request = urllib.request.Request(base + path + suffix, data=b"" if method == "POST" else None,
+                                         headers=headers, method=method)
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return response.status, json.loads(response.read().decode("utf-8")) if response.readable() else {}
+        except urllib.error.HTTPError as error:
+            raise PreparationError(f"Queue preflight {method} returned HTTP {error.code}", error.code) from None
+        except (urllib.error.URLError, TimeoutError, OSError) as error:
+            raise PreparationError(f"Queue preflight {method} failed: {type(error).__name__}") from None
+
+    call("POST", "/join")
+    deadline = time.monotonic() + 60
+    admitted = False
+    try:
+        while time.monotonic() < deadline:
+            _, status = call("GET", "/status")
+            if status.get("state") == "admitted":
+                admitted = True
+                return verify_admitted() if verify_admitted else None
+            if status.get("state") != "waiting":
+                raise PreparationError("Queue preflight returned an invalid status")
+            time.sleep(0.5)
+        raise PreparationError("Queue preflight did not receive an admission within 60 seconds")
+    finally:
+        if admitted:
+            call("POST", "/leave")

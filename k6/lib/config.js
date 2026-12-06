@@ -17,6 +17,10 @@ function duration(value, name) {
   return value;
 }
 
+function readProfiles() {
+  return JSON.parse(open(__ENV.K6_PROFILES_FILE || import.meta.resolve('../config/profiles.json')));
+}
+
 export function smokeConfig() {
   const baseUrl = (__ENV.BASE_URL || '').replace(/\/+$/, '');
   if (!/^https?:\/\/[^\s/?#]+(?::\d+)?(?:\/[^?#\s]*)?$/.test(baseUrl)
@@ -40,7 +44,7 @@ export function smokeConfig() {
     }
     return validateTokenPool([{accessToken: __ENV.TEST_ACCESS_TOKEN}]);
   });
-  const profiles = JSON.parse(open(import.meta.resolve('../config/profiles.json')));
+  const profiles = readProfiles();
   const profileName = __ENV.WORKLOAD_PROFILE || 'smoke';
   const profile = profileName === 'smoke' ? null : validateProfile(profiles[profileName]);
   if (!__ENV.RUN_DIR || !__ENV.RUN_ID) throw new Error('Run via scripts/run-experiment.py to preserve results');
@@ -67,7 +71,7 @@ export function pilotConfig() {
   const expectedTokenCount = phase === 'warmup' && settings.warmup.tokenPoolSize
     ? settings.warmup.tokenPoolSize : settings.auth.tokenPoolSize;
   if (tokenPool.length !== expectedTokenCount) throw new Error('Pilot token pool size differs from config');
-  const profiles = JSON.parse(open(import.meta.resolve('../config/profiles.json')));
+  const profiles = readProfiles();
   const profileName = settings.profile;
   const profile = validateProfile(profiles[profileName]);
   if (!['pilot', 'baseline', 'warmup', 'journey-smoke'].includes(phase) || !__ENV.RUN_DIR || !__ENV.RUN_ID) throw new Error('Use the experiment runner');
@@ -75,6 +79,8 @@ export function pilotConfig() {
   if (!['single-attempt', 'reselection'].includes(workloadModel)) throw new Error('Unknown workloadModel');
   const workloadAxis = settings.workloadAxis || 'iteration-arrival-rate';
   if (!['iteration-arrival-rate', 'target-vus'].includes(workloadAxis)) throw new Error('Unknown workloadAxis');
+  const queue = settings.queue || {enabled: false};
+  if (typeof queue.enabled !== 'boolean') throw new Error('queue.enabled must be boolean');
   const targetVUs = workloadAxis === 'target-vus' ? settings.measurement.vus : null;
   const scenario = phase === 'journey-smoke' ? {...settings.smoke}
     : phase === 'warmup' ? validateArrival(settings.warmup.execution)
@@ -85,7 +91,8 @@ export function pilotConfig() {
   }
   return {kind: __ENV.RUN_KIND || 'pilot', workloadModel, workloadAxis, targetVUs,
     vus: targetVUs, reselection: settings.reselection,
-    baseUrl, performanceTimeId, tokenPool, profileName, profile, phase, scenario,
+    baseUrl, performanceTimeId, tokenPool, profileName, profile, phase, scenario, queue,
+    admissionTest: settings.admissionTest || null,
     randomSeed: settings.randomSeed, requestTimeout: duration(settings.requestTimeout, 'requestTimeout'),
     runDir: __ENV.RUN_DIR, runId: __ENV.RUN_ID};
 }

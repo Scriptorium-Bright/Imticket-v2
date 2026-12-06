@@ -8,7 +8,7 @@ import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 
-from common import K6_ROOT, http_url, positive_integer, read_json, write_json, result_now
+from common import K6_ROOT, http_url, positive_integer, profiles_path, read_json, write_json, result_now
 from fixture_cleanup import clean_fixture, probe_database
 from metrics_tunnel import prometheus_tunnel
 from pilot_config import load_config, pending_settings, stage_schedule, token_window
@@ -25,13 +25,13 @@ def module(name):
 
 
 def plan(config, kind='pilot'):
-    profile = read_json(K6_ROOT / 'config' / 'profiles.json')[config['profile']]
+    profile = read_json(profiles_path())[config['profile']]
     arrival_axis = config.get('workloadAxis', 'iteration-arrival-rate') != 'target-vus'
     ready = arrival_axis and config['measurement']['startRate'] is not None and config['measurement']['stages'] is not None
     stages = stage_schedule(config['measurement']) if ready and kind != 'journey-smoke' else []
     return {"mode": "plan-only; no HTTP/SSH/k6 run", "config": config, "seat_count": profile['seatCount'],
             "workload_axis": config.get('workloadAxis', 'iteration-arrival-rate'),
-            "target_vus": profile.get('targetUsers') if not arrival_axis else None,
+            "target_vus": config['measurement'].get('vus') if not arrival_axis else None,
             "stage_schedule": stages, "configured_expected_starts": sum(s['configured_expected_starts'] for s in stages) if stages else None,
             "scrape_opportunities_per_stage": [s['duration_seconds'] / config['prometheus']['scrapeIntervalSeconds'] for s in stages],
             "short_stage_warnings": [s['stage'] for s in stages if s['duration_seconds'] < 6 * config['prometheus']['scrapeIntervalSeconds']],
@@ -49,7 +49,7 @@ def execute_pilot(args):
             raise ValueError('Controlled conflict validation requires Reselection journey-smoke')
         if config['auth']['tokenPoolSize'] is None or config['auth']['tokenPoolSize'] < 2:
             raise ValueError('Controlled conflict validation requires two prepared Members (subject and holder)')
-        seats = read_json(K6_ROOT / 'config' / 'profiles.json')[config['profile']]['seatCount']
+        seats = read_json(profiles_path())[config['profile']]['seatCount']
         config['validationScenario'] = {'type': 'controlled-seat-conflict', 'performanceMeasurement': False,
             'subjectJourneys': 1, 'holderRole': 'pre-reserve subject-selected seat before first subject pre-reserve',
             'expectedConflicts': 1, 'profileOverrides': {'hotSeatRatio': 1 / seats,
@@ -96,12 +96,15 @@ def execute_one(args, config_path, config):
     if not version.startswith('k6 v1.'):
         raise ValueError('Pilot uses the verified k6 1.x summary schema')
     builder, runner = module('prepare-fixture'), module('run-experiment')
-    builder.fixture_conditions(read_json(K6_ROOT / 'config' / 'profiles.json')[config['profile']], read_json(config['fixtureTemplate']))
+    builder.fixture_conditions(read_json(profiles_path())[config['profile']], read_json(config['fixtureTemplate']))
     if not args.keep_data or config['inventory']['mode'] == 'db':
         probe_database()
     fixtures, runs, cleanup_errors = [], [], []
     warmup_ref = None
-    initial_env = {key: os.environ.get(key) for key in ('TEST_ACCESS_TOKEN', 'TEST_TOKENS_FILE', 'TEST_ACCOUNTS_FILE', 'PERFORMANCE_TIME_ID', 'WORKLOAD_PROFILE', 'K6_AUTH_OBSERVATION_FILE', 'K6_PREPARATION_PHASE')}
+    initial_env = {key: os.environ.get(key) for key in ('TEST_ACCESS_TOKEN', 'TEST_TOKENS_FILE', 'TEST_ACCOUNTS_FILE', 'PERFORMANCE_TIME_ID', 'WORKLOAD_PROFILE', 'K6_AUTH_OBSERVATION_FILE', 'K6_PREPARATION_PHASE', 'K6_QUEUE_ENABLED', 'K6_REQUIRE_GZIP', 'K6_EXPECT_IDENTITY_ENCODING')}
+    os.environ['K6_QUEUE_ENABLED'] = str(bool(config.get('queue', {}).get('enabled', False))).lower()
+    os.environ['K6_REQUIRE_GZIP'] = str(bool(config.get('admissionTest', {}).get('gzipEnabled', False))).lower()
+    os.environ['K6_EXPECT_IDENTITY_ENCODING'] = str(config.get('admissionTest', {}).get('gzipEnabled') is False).lower()
     attempt_dir = Path(os.environ['K6_RUN_ATTEMPT_DIR']) if os.environ.get('K6_RUN_ATTEMPT_DIR') else None
     sequence = []
     def record(phase, action, **details):

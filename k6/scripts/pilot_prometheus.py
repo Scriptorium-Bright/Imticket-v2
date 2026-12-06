@@ -2,13 +2,12 @@
 import json
 import math
 import time
-from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.error import HTTPError, URLError
 
 from collect_prometheus import error_description, exposed_names, fetch
-from common import K6_ROOT, read_json, result_now, result_time, write_json
+from common import K6_ROOT, parse_result_timestamp, read_json, result_now, result_time, write_json
 from pilot_config import seconds
 
 INVENTORY = K6_ROOT / "docs" / "metric-inventory.json"
@@ -17,7 +16,14 @@ GROUPS = {
     "tomcat": ["tomcat_threads_busy_threads", "tomcat_threads_config_max_threads", "tomcat_threads_current_threads"],
     "hikari": ["hikaricp_connections_active", "hikaricp_connections_idle", "hikaricp_connections_pending", "hikaricp_connections_max",
                "hikaricp_connections_acquire_seconds_count", "hikaricp_connections_acquire_seconds_sum",
-               "hikaricp_connections_acquire_seconds_max", "hikaricp_connections_timeout_total"],
+               "hikaricp_connections_acquire_seconds_max", "hikaricp_connections_timeout_total",
+               "hikaricp_connections_usage_seconds_count", "hikaricp_connections_usage_seconds_sum"],
+    "reservation_creation": ["reservation_creation_phase_seconds_bucket", "reservation_creation_phase_seconds_count",
+                              "reservation_creation_phase_seconds_sum", "reservation_creation_transaction_seconds_bucket",
+                              "reservation_creation_transaction_seconds_count", "reservation_creation_transaction_seconds_sum",
+                              "reservation_creation_seat_lock_hold_seconds_bucket",
+                              "reservation_creation_seat_lock_hold_seconds_count",
+                              "reservation_creation_seat_lock_hold_seconds_sum"],
     "jvm": ["process_cpu_usage", "process_cpu_time_ns_total", "jvm_memory_used_bytes", "jvm_memory_committed_bytes",
             "jvm_memory_max_bytes", "jvm_gc_memory_allocated_bytes_total", "jvm_gc_pause_seconds_bucket",
             "jvm_gc_pause_seconds_count", "jvm_gc_pause_seconds_sum", "jvm_gc_pause_seconds_max",
@@ -86,16 +92,50 @@ def query_plan(config):
     acquire_count = selector("hikaricp_connections_acquire_seconds_count")
     derived("hikari", "acquisition_mean", f"rate({acquire_sum}[{window}]) / rate({acquire_count}[{window}])",
             ["hikaricp_connections_acquire_seconds_sum", "hikaricp_connections_acquire_seconds_count"], "seconds")
+    usage_sum = selector("hikaricp_connections_usage_seconds_sum")
+    usage_count = selector("hikaricp_connections_usage_seconds_count")
+    derived("hikari", "usage_mean", f"rate({usage_sum}[{window}]) / rate({usage_count}[{window}])",
+            ["hikaricp_connections_usage_seconds_sum", "hikaricp_connections_usage_seconds_count"], "seconds")
     allocation = selector("jvm_gc_memory_allocated_bytes_total")
     derived("jvm", "allocation_rate", f"rate({allocation}[{window}])", ["jvm_gc_memory_allocated_bytes_total"], "bytes/s")
     pause = selector("jvm_gc_pause_seconds_bucket")
     derived("jvm", "gc_pause_p95", f"histogram_quantile(0.95, sum by (le) (rate({pause}[{window}])))",
             ["jvm_gc_pause_seconds_bucket"], "seconds")
+    phase_sum = selector("reservation_creation_phase_seconds_sum")
+    phase_count = selector("reservation_creation_phase_seconds_count")
+    derived("reservation_creation", "phase_mean",
+            f"sum by (phase) (rate({phase_sum}[{window}])) / sum by (phase) (rate({phase_count}[{window}]))",
+            ["reservation_creation_phase_seconds_sum", "reservation_creation_phase_seconds_count"], "seconds")
+    phase_bucket = selector("reservation_creation_phase_seconds_bucket")
+    for quantile in (.50, .95, .99):
+        derived("reservation_creation", f"phase_p{round(quantile * 100)}",
+                f"histogram_quantile({quantile}, sum by (le, phase) (rate({phase_bucket}[{window}])))",
+                ["reservation_creation_phase_seconds_bucket"], "seconds")
+    transaction_sum = selector("reservation_creation_transaction_seconds_sum")
+    transaction_count = selector("reservation_creation_transaction_seconds_count")
+    derived("reservation_creation", "transaction_mean",
+            f"sum by (outcome) (rate({transaction_sum}[{window}])) / sum by (outcome) (rate({transaction_count}[{window}]))",
+            ["reservation_creation_transaction_seconds_sum", "reservation_creation_transaction_seconds_count"], "seconds")
+    transaction_bucket = selector("reservation_creation_transaction_seconds_bucket")
+    for quantile in (.50, .95, .99):
+        derived("reservation_creation", f"transaction_p{round(quantile * 100)}",
+                f"histogram_quantile({quantile}, sum by (le, outcome) (rate({transaction_bucket}[{window}])))",
+                ["reservation_creation_transaction_seconds_bucket"], "seconds")
+    seat_lock_hold_sum = selector("reservation_creation_seat_lock_hold_seconds_sum")
+    seat_lock_hold_count = selector("reservation_creation_seat_lock_hold_seconds_count")
+    derived("reservation_creation", "seat_lock_hold_mean",
+            f"sum by (outcome) (rate({seat_lock_hold_sum}[{window}])) / sum by (outcome) (rate({seat_lock_hold_count}[{window}]))",
+            ["reservation_creation_seat_lock_hold_seconds_sum", "reservation_creation_seat_lock_hold_seconds_count"], "seconds")
+    seat_lock_hold_bucket = selector("reservation_creation_seat_lock_hold_seconds_bucket")
+    for quantile in (.50, .95, .99):
+        derived("reservation_creation", f"seat_lock_hold_p{round(quantile * 100)}",
+                f"histogram_quantile({quantile}, sum by (le, outcome) (rate({seat_lock_hold_bucket}[{window}])))",
+                ["reservation_creation_seat_lock_hold_seconds_bucket"], "seconds")
     return plan
 
 
 def epoch(value):
-    return datetime.fromisoformat(value.replace('Z', '+00:00')).timestamp()
+    return parse_result_timestamp(value).timestamp()
 
 
 def wait_for_scrape(url, config, required_epoch):

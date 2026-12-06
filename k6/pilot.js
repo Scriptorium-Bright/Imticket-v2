@@ -9,8 +9,13 @@ import { pilotMetrics, pilotThresholds } from './lib/pilot-metrics.js';
 import { saveSummary } from './lib/summary.js';
 import { selectToken, selectTokenForVU } from './lib/tokens.js';
 import { harnessTrace } from './lib/harness-trace.js';
+import { releaseQueue, waitForAdmission } from './lib/queue.js';
 
 const config = pilotConfig();
+const peakLoopbackPorts = __ENV.P6_PEAK_LOOPBACK_PORTS?.split(',') || [];
+if (peakLoopbackPorts.some((port) => !/^\d{5}$/.test(port) || Number(port) > 65535)) {
+  throw new Error('P6 peak forwarding requires loopback port numbers');
+}
 
 export const options = {
   scenarios: {[config.phase]: config.scenario},
@@ -29,7 +34,23 @@ export default function () {
   const token = config.workloadAxis === 'target-vus' && config.phase === 'baseline'
     ? selectTokenForVU(config.tokenPool, exec.vu.idInTest, config.targetVUs)
     : selectToken(config.tokenPool, exec.scenario.iterationInTest);
-  if (config.workloadModel === 'reselection') reselectionJourney(config, token, random);
+  if (config.queue.enabled) {
+    const transportPort = peakLoopbackPorts.length
+      ? peakLoopbackPorts[(exec.vu.idInTest - 1) % peakLoopbackPorts.length] : null;
+    const route = transportPort ? {...config, baseUrl: `http://127.0.0.1:${transportPort}`} : config;
+    const admission = waitForAdmission(route, token, random);
+    if (admission.admitted) {
+      try {
+        if (config.workloadModel === 'reselection') reselectionJourney(route, token, random);
+        else bookingJourney(route, token, (map) => selectWorkloadSeats(map, config.profile, random));
+      } finally {
+        releaseQueue(route, token);
+      }
+    } else {
+      const requestId = admission.requestId ? ` requestId=${admission.requestId}` : '';
+      console.error(`Queue admission failed: ${admission.reason}${requestId}`);
+    }
+  } else if (config.workloadModel === 'reselection') reselectionJourney(config, token, random);
   else bookingJourney(config, token, (map) => selectWorkloadSeats(map, config.profile, random));
   if (harnessTrace) harnessTrace('iteration.return');
 }

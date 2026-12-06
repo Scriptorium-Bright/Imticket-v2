@@ -180,7 +180,7 @@ class ReselectionHTTPTests(unittest.TestCase):
                     self.assertEqual(metadata['arrival_end_status'], 'not-applicable (contract smoke)')
                     self.assertEqual(len(server.queries), 0)
                 else:
-                    self.assertEqual(len(server.queries), 37 * repeat)
+                    self.assertEqual(len(server.queries), 61 * repeat)
                     self.assertIn(metadata['arrival_end_status'], {'schedule-completed', 'discrete-arrivals-exhausted-before-nominal-end'})
                     self.assertTrue(metadata['arrival_end_basis'])
                     self.assertLessEqual(metadata['arrival_ended_at'], metadata['drain_ended_at'])

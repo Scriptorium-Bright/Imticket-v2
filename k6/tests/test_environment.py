@@ -134,7 +134,7 @@ class AccountEnvironmentTests(unittest.TestCase):
         with patch("test_accounts.api_data", side_effect=PreparationError("transport failure")) as request:
             with self.assertRaises(PreparationError):
                 prepare_accounts(self.url, 1, pool_path=self.pool)
-        self.assertEqual(request.call_args.kwargs["request_context"], "login_index=1/1")
+        self.assertEqual(request.call_args.kwargs["request_context"], "login_index=1/1; attempt=1")
 
 
 class MonitoringEnvironmentTests(unittest.TestCase):

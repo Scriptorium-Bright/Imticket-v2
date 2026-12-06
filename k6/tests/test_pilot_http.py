@@ -150,7 +150,7 @@ class PilotHTTPTests(unittest.TestCase):
                     self.assertNotIn(forbidden, report)
                 self.assertNotIn('eyJhbGci', (run / 'k6-points.json').read_text())
                 self.assertTrue(all(q['status'] == 'collected' for q in read_json(run / 'prometheus' / 'collection-status.json')['queries']))
-                self.assertEqual(len(server.queries), 37)
+                self.assertEqual(len(server.queries), 61)
                 if mode == 'mixed':
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                     self.assertEqual(len(run_dirs), 2)

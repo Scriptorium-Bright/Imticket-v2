@@ -30,7 +30,8 @@ def prometheus_tunnel():
     process = subprocess.Popen(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
                                 "-o", "ExitOnForwardFailure=yes", "-N", "-L",
                                 f"127.0.0.1:{local_port}:127.0.0.1:{remote_port}", target],
-                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                               start_new_session=True)
     try:
         deadline = time.monotonic() + 15
         while True:

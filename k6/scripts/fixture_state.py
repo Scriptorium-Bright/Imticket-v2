@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 
 from common import file_sha256, http_url, positive_integer, read_json, result_now, write_json
-from preparation import verify_initial_seats
+from preparation import queue_preflight, verify_initial_seats
 
 
 def prepared_fixture(path, base_url, profile_name=None):
@@ -41,7 +41,20 @@ def claim_fixture(path, manifest, base_url, token, run_id):
     claim = {"run_id": run_id, "claimed_at": result_now(), "status": "initial-state-check"}
     write_json(claim_path, claim)
     try:
-        seats = verify_initial_seats(base_url, manifest["performance_time_id"], token, manifest["conditions"])
+        performance_time_id = manifest["performance_time_id"]
+        if os.environ.get("K6_QUEUE_ENABLED", "false").lower() == "true":
+            seats = queue_preflight(
+                base_url, performance_time_id, token,
+                verify_admitted=lambda: verify_initial_seats(
+                    base_url, performance_time_id, token, manifest["conditions"],
+                    queue_performance_time_id=performance_time_id,
+                    require_gzip=os.environ.get("K6_REQUIRE_GZIP", "false").lower() == "true",
+                    expect_identity=os.environ.get("K6_EXPECT_IDENTITY_ENCODING", "false").lower() == "true"))
+        else:
+            seats = verify_initial_seats(
+                base_url, performance_time_id, token, manifest["conditions"],
+                require_gzip=os.environ.get("K6_REQUIRE_GZIP", "false").lower() == "true",
+                expect_identity=os.environ.get("K6_EXPECT_IDENTITY_ENCODING", "false").lower() == "true")
         if seats != read_json(path.parent / "initial-seats.json"):
             raise ValueError("Live seat IDs/layout differ from the recorded initial fixture")
         claim.update(status="claimed", initial_state_verified_at=result_now(), verified_seat_count=len(seats))

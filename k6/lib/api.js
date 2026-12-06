@@ -2,6 +2,7 @@ import http from 'k6/http';
 import { check } from 'k6';
 import { classifyResponse, transportFailure } from './contracts.js';
 import { metrics } from './metrics.js';
+import { beginHighRequest, finishHighRequest } from './high-workload-trace.js';
 
 export class ApiFailure extends Error {
   constructor(api, result, status) {
@@ -17,6 +18,9 @@ export function request(config, accessToken, api, method, path, body, context = 
   const trace = (state, details = {}) => { if (observe) observe(state, {api, ...details}); };
   trace('http.initial-metrics');
   const headers = {Authorization: `Bearer ${accessToken}`};
+  if (config.admissionTest?.gzipEnabled === true) headers['Accept-Encoding'] = 'gzip';
+  else if (config.admissionTest?.gzipEnabled === false) headers['Accept-Encoding'] = 'identity';
+  if (config.queue?.enabled) headers['X-Queue-Performance-Time'] = String(config.performanceTimeId);
   if (body !== null) headers['Content-Type'] = 'application/json';
   if (key) headers['Idempotency-Key'] = key;
   const params = {
@@ -33,15 +37,22 @@ export function request(config, accessToken, api, method, path, body, context = 
   metrics.apiBusinessFailures.add(0, {api});
   metrics.apiSystemFailures.add(0, {api});
   let response;
+  let diagnostic = null;
   try {
     const payload = body === null ? null : JSON.stringify(body);
     trace('http.dispatch');
     // One timestamped client marker per Journey, immediately before the first HTTP call.
     // This is client dispatch intent, not a socket-write or server-receipt timestamp.
     if (firstRequest) metrics.firstRequestStarted.add(1, {api});
+    diagnostic = beginHighRequest(config, api);
+    if (diagnostic) {
+      headers['X-Diagnostic-Request-ID'] = diagnostic.request_id;
+    }
     response = http.request(method, config.baseUrl + path, payload, params);
+    if (diagnostic) diagnostic.http_return_epoch_ms = Date.now();
     trace('http.returned', {status: response.status, error_code: response.error_code || 0});
   } catch (_) {
+    finishHighRequest(diagnostic, null, {outcome: 'system-failure', reason: 'request-exception'});
     trace('http.exception');
     metrics.apiSystemFailures.add(1, {api, reason: 'request-exception', error_code: 'none'});
     check(false, {[`${api} contract`]: (ok) => ok}, {api});
@@ -51,7 +62,9 @@ export function request(config, accessToken, api, method, path, body, context = 
   trace('http.response-metrics');
   if (response.status > 0 && !transportFailure(response)) metrics.httpCompleted.add(1, {api});
   trace('http.classify-response');
+  if (diagnostic) diagnostic.contract_start_epoch_ms = Date.now();
   const result = classifyResponse(api, response, context);
+  finishHighRequest(diagnostic, response, result);
   trace('http.classified-response', {outcome: result.outcome, reason: result.reason});
   const tags = {
     api, reason: result.reason, code: result.errorCode || 'none',

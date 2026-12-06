@@ -2,10 +2,9 @@
 import json
 import math
 from collections import Counter, defaultdict
-from datetime import datetime
 from pathlib import Path
 
-from common import APIS, metric_values, read_json, result_time, write_json
+from common import APIS, metric_values, parse_result_timestamp, read_json, result_time, write_json
 from pilot_config import configured_starts, discrete_arrivals, execution_for_phase, seconds, stage_schedule
 
 COUNTERS = ("iteration_started", "journey_started", "journey_finished", "iterations", "http_attempted", "http_completed",
@@ -21,7 +20,7 @@ RETRY_TRENDS = ('retries_per_journey', 'retries_per_successful_booking')
 
 
 def timestamp(value):
-    return datetime.fromisoformat(value.replace('Z', '+00:00')).timestamp()
+    return parse_result_timestamp(value).timestamp()
 
 
 def iso(value):

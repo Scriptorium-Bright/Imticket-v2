@@ -7,8 +7,8 @@ import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from common import K6_ROOT, file_sha256, http_url, positive_integer, read_json, utc_now, write_json
-from preparation import api_data, token_pool_from_env, verify_initial_seats
+from common import K6_ROOT, file_sha256, http_url, positive_integer, profiles_path, read_json, utc_now, write_json
+from preparation import api_data, queue_preflight, token_pool_from_env, verify_initial_seats
 
 
 def fixture_conditions(profile, template):
@@ -32,7 +32,7 @@ def fixture_conditions(profile, template):
 def prepare(profile_name, template_path, timeout, exports_file=None):
     base_url = http_url(os.environ.get("BASE_URL"), "BASE_URL")
     pool = token_pool_from_env()
-    profiles = read_json(K6_ROOT / "config" / "profiles.json")
+    profiles = read_json(profiles_path())
     if profile_name not in profiles:
         raise ValueError("Select a profile from k6/config/profiles.json")
     conditions = fixture_conditions(profiles[profile_name], read_json(template_path))
@@ -76,7 +76,21 @@ def prepare(profile_name, template_path, timeout, exports_file=None):
         manifest["performance_time_id"] = positive_integer(api_data(base_url, "POST", path, payload, token, timeout), "performanceTimeId")
         record.update(status="succeeded", returned_id=manifest["performance_time_id"])
         write_json(manifest_path, manifest)
-        seats = verify_initial_seats(base_url, manifest["performance_time_id"], token, conditions, timeout)
+        queue_enabled = os.environ.get("K6_QUEUE_ENABLED", "false").lower() == "true"
+        if queue_enabled:
+            performance_time_id = manifest["performance_time_id"]
+            seats = queue_preflight(
+                base_url, performance_time_id, token, timeout,
+                verify_admitted=lambda: verify_initial_seats(
+                    base_url, performance_time_id, token, conditions, timeout,
+                    queue_performance_time_id=performance_time_id,
+                    require_gzip=os.environ.get("K6_REQUIRE_GZIP", "false").lower() == "true",
+                    expect_identity=os.environ.get("K6_EXPECT_IDENTITY_ENCODING", "false").lower() == "true"))
+        else:
+            seats = verify_initial_seats(
+                base_url, manifest["performance_time_id"], token, conditions, timeout,
+                require_gzip=os.environ.get("K6_REQUIRE_GZIP", "false").lower() == "true",
+                expect_identity=os.environ.get("K6_EXPECT_IDENTITY_ENCODING", "false").lower() == "true")
         snapshot = directory / "initial-seats.json"
         write_json(snapshot, seats)
         manifest.update(status="ready", initial_state="all-AVAILABLE", initial_seats_sha256=file_sha256(snapshot),

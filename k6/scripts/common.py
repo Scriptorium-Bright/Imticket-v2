@@ -2,6 +2,7 @@
 import hashlib
 import json
 import math
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -16,8 +17,21 @@ APIS = (
 )
 
 
+def profiles_path():
+    """Return the configured profile file, with a scoped override for isolated VU sweeps."""
+    override = os.environ.get("K6_PROFILES_FILE")
+    return Path(override).expanduser().resolve() if override else K6_ROOT / "config" / "profiles.json"
+
+
 def utc_now():
     return datetime.now(timezone.utc).isoformat(timespec="microseconds")
+
+
+def parse_result_timestamp(value):
+    # k6 emits RFC3339 nanoseconds. Python 3.10 only accepts up to six digits.
+    normalized = re.sub(r"\.(\d+)(?=Z$|[+-]\d\d:\d\d$)",
+                        lambda match: "." + match[1][:6].ljust(6, "0"), value)
+    return datetime.fromisoformat(normalized.replace("Z", "+00:00"))
 
 
 def result_time(value):
@@ -29,7 +43,7 @@ def result_time(value):
     elif isinstance(value, datetime):
         instant = value
     else:
-        instant = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        instant = parse_result_timestamp(value)
     if instant.tzinfo is None:
         raise ValueError("Result timestamps require an explicit UTC offset")
     return instant.astimezone(RESULT_TIMEZONE).isoformat(timespec="microseconds")
@@ -104,6 +118,5 @@ def point_time_range(path):
                 starts.append(point)
             elif event.get("metric") == "journey_finished":
                 ends.append(point)
-    key = lambda value: datetime.fromisoformat(value.replace("Z", "+00:00"))
-    return (result_time(min(starts, key=key)) if starts else None,
-            result_time(max(ends, key=key)) if ends else None)
+    return (result_time(min(starts, key=parse_result_timestamp)) if starts else None,
+            result_time(max(ends, key=parse_result_timestamp)) if ends else None)

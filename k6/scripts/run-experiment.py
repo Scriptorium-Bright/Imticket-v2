@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 from collect_prometheus import collect
-from common import (K6_ROOT, REPO_ROOT, file_sha256, http_url, metric_values,
+from common import (K6_ROOT, REPO_ROOT, file_sha256, http_url, metric_values, profiles_path,
                     point_time_range, positive_integer, read_json, result_now, result_stamp, result_time, write_json)
 from report import generate_report
 from fixture_state import claim_fixture, prepared_fixture
@@ -78,7 +78,7 @@ def run(args):
         if not token_path or os.environ.get('TEST_ACCESS_TOKEN'):
             raise ValueError('Pilot requires TEST_TOKENS_FILE only')
         token_validity = token_window(pool, config, args.phase)
-    profiles = read_json(K6_ROOT / "config" / "profiles.json")
+    profiles = read_json(profiles_path())
     if args.profile != "smoke" and args.profile not in profiles:
         raise ValueError("Unknown --profile; see k6/config/profiles.json")
     profile = profiles.get(args.profile)
@@ -220,6 +220,8 @@ def run(args):
     print(f"Run directory: {run_dir}", flush=True)
     # Ignore personal k6 config/option overrides so the saved conditions match the run.
     environment = {key: value for key, value in os.environ.items() if not key.startswith("K6_")}
+    if os.environ.get("K6_PROFILES_FILE"):
+        environment["K6_PROFILES_FILE"] = os.environ["K6_PROFILES_FILE"]
     environment.pop('HARNESS_DIAGNOSTIC', None)
     if diagnostic:
         environment['HARNESS_DIAGNOSTIC'] = '1'
@@ -261,11 +263,13 @@ def run(args):
         print(f"Fixture initial state check failed; see {run_dir / 'run-metadata.json'}", file=sys.stderr)
         return 2
     command = [*prefix, "run", "--quiet", "--out", f"json={run_dir / 'k6-points.json'}", str(entrypoint)]
+    if environment.get('HIGH_WORKLOAD_TRACE') == '1':
+        command[command.index('run') + 1:command.index('run') + 1] = ['--log-format', 'json']
     process = None
     load_generator_sampler = None
-    if target_vu_run and args.phase == 'baseline':
+    if target_vu_run and (args.phase == 'baseline' or pilot):
         from load_generator import LoadGeneratorSampler
-        load_generator_sampler = LoadGeneratorSampler(run_dir)
+        load_generator_sampler = LoadGeneratorSampler(run_dir, base_url=base_url)
     metadata.update(status="running", started_at=result_now())
     write_json(run_dir / "run-metadata.json", metadata)
     monotonic_start = time.monotonic()
