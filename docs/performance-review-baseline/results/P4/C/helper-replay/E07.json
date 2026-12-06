@@ -1,0 +1,82 @@
+{
+  "comparisons": [],
+  "config_differences": [],
+  "histograms": [],
+  "limitations": [
+    "Run-level percentiles are not pooled across runs.",
+    "Summary-only SLO checks do not provide event-level SLI ratios.",
+    "Observed differences and config changes do not prove causality.",
+    "No missing samples, events, or metrics are imputed."
+  ],
+  "reconciliations": [
+    {
+      "actual": 875.0,
+      "delta": -1.0,
+      "expected": 876.0,
+      "match": false,
+      "name": "booking-confirmed-applied-vs-gateway-events"
+    },
+    {
+      "actual": 875.0,
+      "delta": -1.0,
+      "expected": 876.0,
+      "match": false,
+      "name": "booking-confirmed-applied-vs-sms-accepted"
+    },
+    {
+      "actual": 876.0,
+      "delta": 0.0,
+      "expected": 876.0,
+      "match": true,
+      "name": "booking-confirmed-applied-vs-inapp-confirmed"
+    },
+    {
+      "actual": 1394.0,
+      "delta": -23.0,
+      "expected": 1417.0,
+      "match": false,
+      "name": "reserved-vs-k6-confirmed-seats"
+    },
+    {
+      "actual": 0.0,
+      "delta": 0.0,
+      "expected": 0.0,
+      "match": true,
+      "name": "seat-violations"
+    },
+    {
+      "actual": 0.0,
+      "delta": 0.0,
+      "expected": 0.0,
+      "match": true,
+      "name": "missing-applied-payment"
+    }
+  ],
+  "reported_value_checks": [],
+  "run_summaries": [
+    {
+      "config": {
+        "source": "post-run-audit"
+      },
+      "counters": {
+        "booking_confirmed_applied": 876,
+        "email_unknown": 1,
+        "gateway_booking_events": 875,
+        "in_app_confirmed": 876,
+        "journeys_completed": 3000,
+        "journeys_started": 3000,
+        "k6_confirmed_seats": 1394,
+        "missing_applied_payment": 0,
+        "reserved_seats": 1417,
+        "seat_capacity": 1500,
+        "seat_violations": 0,
+        "sms_accepted": 875,
+        "sms_unknown": 1
+      },
+      "id": "peak-audit",
+      "metrics": {}
+    }
+  ],
+  "schema_version": 1,
+  "slo_checks": []
+}

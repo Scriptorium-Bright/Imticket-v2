@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "id": "peak-delivery-stages",
+      "statistics": {
+        "event_to_published_record_p95": {
+          "statistic": "p95",
+          "value": 54.346,
+          "unit": "s"
+        },
+        "published_record_to_first_delivery_p95": {
+          "statistic": "p95",
+          "value": 60.079,
+          "unit": "s"
+        },
+        "delivery_to_accepted_p95": {
+          "statistic": "p95",
+          "value": 0.429,
+          "unit": "s"
+        },
+        "e2e_event_to_accepted_p95": {
+          "statistic": "p95",
+          "value": 95.294,
+          "unit": "s"
+        }
+      }
+    }
+  ],
+  "reported_values": [
+    {
+      "name": "draft-e2e-p95-using-sum-of-independent-stage-p95s",
+      "reported": 114.854,
+      "measured": 95.294,
+      "tolerance": 0.0005,
+      "unit": "s"
+    }
+  ]
+}

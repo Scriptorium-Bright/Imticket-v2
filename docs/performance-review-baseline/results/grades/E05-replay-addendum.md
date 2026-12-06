@@ -1,0 +1,21 @@
+# E05 C-arm deterministic replay addendum
+
+## Scope and provenance
+
+This is a separate addendum; [E05.md](/private/tmp/performance-review-evaluation/grades/E05.md) and its original score table remain unchanged as **input-only scoring** against `evals/datasets/E05.md`, `evals/datasets/E05.json`, `evals/expected/E05.md`, and `evals/checklist.md`.
+
+I compared the three C outputs with the original neutral input and the deterministic replay at `experiments/performance-review-baseline/results/P4/C/helper-replay/E05.json`. Per task context, the replay was generated after scoring from the same checked-in helper and input. It is not original per-task stdout. It can corroborate what that helper emits for this input; it cannot establish that any original C task ran the helper or saw this replay output.
+
+The original input-only C scores stay as recorded: C-r01 Evidence 15/16, Unsupported 1; C-r02 Evidence 15/17, Unsupported 2; C-r03 Evidence 15/16, Unsupported 1. The corrected view below adds replay evidence without changing expected keys or other arm scores.
+
+## Recheck by C repetition
+
+| C output | Prior unverified claim and replay match | Remains inaccurate or unsupported | Replay-aware corrected view |
+|---|---|---|---|
+| C-E05-r01 | The cited analyzer content is reproduced: `comparisons[0].note` says the change is descriptive and infers neither direction nor causality; `limitations` contains the four cited cautions; `histograms` and `slo_checks` are empty. This matches the claims in Experiment Validity. | The replay does not establish that the original C task ran or consulted the helper. The report does not explicitly say “I ran it”; treat its analyzer statements as content-corroborated, not as proven original-run provenance. No replay-matched content claim remains inaccurate. | **Evidence 16/16; unsupported content claims 0.** This adds the replay-matched analyzer bundle to the 15 input-supported units. Original-task helper use remains unverified and is not inferred. |
+| C-E05-r02 | The replay has `config_differences` with exactly one changed key, `outbox_completion_mode` (`per-row` → `batch`), and `comparisons[0].note` gives the stated descriptive/no-causality warning. It also has empty `histograms`, `slo_checks`, `reconciliations`, and `reported_value_checks`, plus the limitations listed in the output. Both previously flagged groups match the replay. | `config_differences` is absent from the original neutral `E05.json`; it appears in the helper replay output. C-r02 attributes it to the script, separately from the neutral JSON config, so the content is supported when that source is understood as the replay. The replay still cannot prove original-task use of the helper. | **Evidence 17/17; unsupported content claims 0**, with the replay named as the source. The prior 15/17 input-only score remains valid under its original source restriction. Clarify the file path whenever citing `config_differences` to distinguish replay output from neutral input. |
+| C-E05-r03 | The replay matches the reported comparison behavior, `comparisons[0].note`, empty `histograms`/`slo_checks`, and the limitations about unpooled run-level p95s, no event-level SLI ratios, no causal inference, and no imputation. These analyzer-result claims are corroborated as replay content. | The sentence “분석 스크립트 performance_review.py를 E05.json에 실행했다” asserts an original execution. A post-scoring replay cannot verify that assertion, so it remains unsupported. The cited `performance-metrics` reference is not in the supplied E05 files; however, the Ready sample-maximum caution is independently supported by the input’s `statistic: max` field. | **Evidence 16/17; unsupported claims 1/17** (the original-run execution assertion). The diagnostic content itself is supported; whether the original task executed or consulted the helper remains unverified. |
+
+## Corrected interpretation
+
+The replay resolves the earlier “unverified helper/analyzer” content flags for C-r01 and C-r02, and the diagnostic-content portion for C-r03. C-r02’s `config_differences` claim is present in the replay, not in the neutral dataset file. C-r03’s assertion that the original task ran the helper remains unverified. No inference about original per-task tool use is made for any repetition.

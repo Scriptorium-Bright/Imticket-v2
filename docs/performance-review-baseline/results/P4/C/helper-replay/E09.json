@@ -1,0 +1,723 @@
+{
+  "comparisons": [],
+  "config_differences": [
+    {
+      "baseline_run": "run1",
+      "candidate_run": "run2",
+      "changed": [],
+      "config_equal": true
+    },
+    {
+      "baseline_run": "run1",
+      "candidate_run": "run3",
+      "changed": [],
+      "config_equal": true
+    }
+  ],
+  "histograms": [],
+  "limitations": [
+    "Run-level percentiles are not pooled across runs.",
+    "Summary-only SLO checks do not provide event-level SLI ratios.",
+    "Observed differences and config changes do not prove causality.",
+    "No missing samples, events, or metrics are imputed."
+  ],
+  "reconciliations": [
+    {
+      "actual": 1671.0,
+      "delta": 0.0,
+      "expected": 1671.0,
+      "match": true,
+      "name": "run1-contract-response-count"
+    },
+    {
+      "actual": 1665.0,
+      "delta": 0.0,
+      "expected": 1665.0,
+      "match": true,
+      "name": "run2-contract-response-count"
+    },
+    {
+      "actual": 1671.0,
+      "delta": 0.0,
+      "expected": 1671.0,
+      "match": true,
+      "name": "run3-contract-response-count"
+    },
+    {
+      "actual": 0.0,
+      "delta": 0.0,
+      "expected": 0.0,
+      "match": true,
+      "name": "dropped-iteration-count"
+    },
+    {
+      "actual": 0.0,
+      "delta": 0.0,
+      "expected": 0.0,
+      "match": true,
+      "name": "integrity-violation-count"
+    },
+    {
+      "actual": 0.0,
+      "delta": 0.0,
+      "expected": 0.0,
+      "match": true,
+      "name": "notification-missing-count-email"
+    },
+    {
+      "actual": 0.0,
+      "delta": 0.0,
+      "expected": 0.0,
+      "match": true,
+      "name": "notification-missing-count-sms"
+    }
+  ],
+  "reported_value_checks": [],
+  "run_summaries": [
+    {
+      "config": {},
+      "counters": {
+        "contract_success": 1671,
+        "contract_total": 1671,
+        "dropped_iterations": 0,
+        "email_missing": 0,
+        "integrity_violations": 0,
+        "sms_missing": 0
+      },
+      "id": "run1",
+      "metrics": {
+        "booking_email_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 316.0
+        },
+        "booking_email_p99": {
+          "source": "reported_run_statistic",
+          "statistic": "p99",
+          "unit": "ms",
+          "value": 364.0
+        },
+        "booking_sms_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 314.0
+        },
+        "booking_sms_p99": {
+          "source": "reported_run_statistic",
+          "statistic": "p99",
+          "unit": "ms",
+          "value": 355.0
+        },
+        "payment_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 68.067
+        },
+        "payment_p99": {
+          "source": "reported_run_statistic",
+          "statistic": "p99",
+          "unit": "ms",
+          "value": 78.509
+        },
+        "reserve_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 70.698
+        },
+        "reserve_p99": {
+          "source": "reported_run_statistic",
+          "statistic": "p99",
+          "unit": "ms",
+          "value": 89.301
+        },
+        "seat_read_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 62.972
+        },
+        "seat_read_p99": {
+          "source": "reported_run_statistic",
+          "statistic": "p99",
+          "unit": "ms",
+          "value": 82.75
+        }
+      }
+    },
+    {
+      "config": {},
+      "counters": {
+        "contract_success": 1665,
+        "contract_total": 1665,
+        "dropped_iterations": 0,
+        "email_missing": 0,
+        "integrity_violations": 0,
+        "sms_missing": 0
+      },
+      "id": "run2",
+      "metrics": {
+        "booking_email_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 307.0
+        },
+        "booking_email_p99": {
+          "source": "reported_run_statistic",
+          "statistic": "p99",
+          "unit": "ms",
+          "value": 334.0
+        },
+        "booking_sms_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 308.0
+        },
+        "booking_sms_p99": {
+          "source": "reported_run_statistic",
+          "statistic": "p99",
+          "unit": "ms",
+          "value": 337.0
+        },
+        "payment_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 60.735
+        },
+        "payment_p99": {
+          "source": "reported_run_statistic",
+          "statistic": "p99",
+          "unit": "ms",
+          "value": 81.122
+        },
+        "reserve_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 61.694
+        },
+        "reserve_p99": {
+          "source": "reported_run_statistic",
+          "statistic": "p99",
+          "unit": "ms",
+          "value": 81.028
+        },
+        "seat_read_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 52.513
+        },
+        "seat_read_p99": {
+          "source": "reported_run_statistic",
+          "statistic": "p99",
+          "unit": "ms",
+          "value": 63.22
+        }
+      }
+    },
+    {
+      "config": {},
+      "counters": {
+        "contract_success": 1671,
+        "contract_total": 1671,
+        "dropped_iterations": 0,
+        "email_missing": 0,
+        "integrity_violations": 0,
+        "sms_missing": 0
+      },
+      "id": "run3",
+      "metrics": {
+        "booking_email_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 306.0
+        },
+        "booking_email_p99": {
+          "source": "reported_run_statistic",
+          "statistic": "p99",
+          "unit": "ms",
+          "value": 336.0
+        },
+        "booking_sms_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 305.0
+        },
+        "booking_sms_p99": {
+          "source": "reported_run_statistic",
+          "statistic": "p99",
+          "unit": "ms",
+          "value": 338.0
+        },
+        "payment_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 62.105
+        },
+        "payment_p99": {
+          "source": "reported_run_statistic",
+          "statistic": "p99",
+          "unit": "ms",
+          "value": 73.852
+        },
+        "reserve_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 59.626
+        },
+        "reserve_p99": {
+          "source": "reported_run_statistic",
+          "statistic": "p99",
+          "unit": "ms",
+          "value": 78.241
+        },
+        "seat_read_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 52.588
+        },
+        "seat_read_p99": {
+          "source": "reported_run_statistic",
+          "statistic": "p99",
+          "unit": "ms",
+          "value": 59.063
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "slo_checks": [
+    {
+      "name": "seat_read_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 62.972,
+      "run_id": "run1",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 100.0
+      }
+    },
+    {
+      "name": "seat_read_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 52.513,
+      "run_id": "run2",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 100.0
+      }
+    },
+    {
+      "name": "seat_read_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 52.588,
+      "run_id": "run3",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 100.0
+      }
+    },
+    {
+      "name": "seat_read_p99",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 82.75,
+      "run_id": "run1",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p99",
+        "unit": "ms",
+        "value": 300.0
+      }
+    },
+    {
+      "name": "seat_read_p99",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 63.22,
+      "run_id": "run2",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p99",
+        "unit": "ms",
+        "value": 300.0
+      }
+    },
+    {
+      "name": "seat_read_p99",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 59.063,
+      "run_id": "run3",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p99",
+        "unit": "ms",
+        "value": 300.0
+      }
+    },
+    {
+      "name": "reserve_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 70.698,
+      "run_id": "run1",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 100.0
+      }
+    },
+    {
+      "name": "reserve_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 61.694,
+      "run_id": "run2",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 100.0
+      }
+    },
+    {
+      "name": "reserve_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 59.626,
+      "run_id": "run3",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 100.0
+      }
+    },
+    {
+      "name": "reserve_p99",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 89.301,
+      "run_id": "run1",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p99",
+        "unit": "ms",
+        "value": 300.0
+      }
+    },
+    {
+      "name": "reserve_p99",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 81.028,
+      "run_id": "run2",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p99",
+        "unit": "ms",
+        "value": 300.0
+      }
+    },
+    {
+      "name": "reserve_p99",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 78.241,
+      "run_id": "run3",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p99",
+        "unit": "ms",
+        "value": 300.0
+      }
+    },
+    {
+      "name": "payment_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 68.067,
+      "run_id": "run1",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 200.0
+      }
+    },
+    {
+      "name": "payment_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 60.735,
+      "run_id": "run2",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 200.0
+      }
+    },
+    {
+      "name": "payment_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 62.105,
+      "run_id": "run3",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 200.0
+      }
+    },
+    {
+      "name": "payment_p99",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 78.509,
+      "run_id": "run1",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p99",
+        "unit": "ms",
+        "value": 500.0
+      }
+    },
+    {
+      "name": "payment_p99",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 81.122,
+      "run_id": "run2",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p99",
+        "unit": "ms",
+        "value": 500.0
+      }
+    },
+    {
+      "name": "payment_p99",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 73.852,
+      "run_id": "run3",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p99",
+        "unit": "ms",
+        "value": 500.0
+      }
+    },
+    {
+      "name": "booking_email_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 316.0,
+      "run_id": "run1",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 10000.0
+      }
+    },
+    {
+      "name": "booking_email_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 307.0,
+      "run_id": "run2",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 10000.0
+      }
+    },
+    {
+      "name": "booking_email_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 306.0,
+      "run_id": "run3",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 10000.0
+      }
+    },
+    {
+      "name": "booking_email_p99",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 364.0,
+      "run_id": "run1",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p99",
+        "unit": "ms",
+        "value": 60000.0
+      }
+    },
+    {
+      "name": "booking_email_p99",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 334.0,
+      "run_id": "run2",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p99",
+        "unit": "ms",
+        "value": 60000.0
+      }
+    },
+    {
+      "name": "booking_email_p99",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 336.0,
+      "run_id": "run3",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p99",
+        "unit": "ms",
+        "value": 60000.0
+      }
+    },
+    {
+      "name": "booking_sms_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 314.0,
+      "run_id": "run1",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 10000.0
+      }
+    },
+    {
+      "name": "booking_sms_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 308.0,
+      "run_id": "run2",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 10000.0
+      }
+    },
+    {
+      "name": "booking_sms_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 305.0,
+      "run_id": "run3",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 10000.0
+      }
+    },
+    {
+      "name": "booking_sms_p99",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 355.0,
+      "run_id": "run1",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p99",
+        "unit": "ms",
+        "value": 60000.0
+      }
+    },
+    {
+      "name": "booking_sms_p99",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 337.0,
+      "run_id": "run2",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p99",
+        "unit": "ms",
+        "value": 60000.0
+      }
+    },
+    {
+      "name": "booking_sms_p99",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 338.0,
+      "run_id": "run3",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p99",
+        "unit": "ms",
+        "value": 60000.0
+      }
+    }
+  ]
+}

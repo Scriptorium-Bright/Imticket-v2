@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "id": "bulk-consumers-2",
+      "config": {
+        "bulk_email_consumers": 2,
+        "booking_email_consumers": 1,
+        "queue_topology": "separated"
+      },
+      "statistics": {
+        "bulk_email_p95": {
+          "statistic": "p95",
+          "value": 308.792,
+          "unit": "s"
+        },
+        "booking_reserve_p95": {
+          "statistic": "p95",
+          "value": 90.641,
+          "unit": "ms"
+        },
+        "booking_email_p95": {
+          "statistic": "p95",
+          "value": 0.372,
+          "unit": "s"
+        }
+      },
+      "counters": {
+        "synthetic_accepted": 40000,
+        "synthetic_offered": 40000,
+        "integrity_violations": 0
+      }
+    },
+    {
+      "id": "bulk-consumers-3",
+      "config": {
+        "bulk_email_consumers": 3,
+        "booking_email_consumers": 1,
+        "queue_topology": "separated"
+      },
+      "statistics": {
+        "bulk_email_p95": {
+          "statistic": "p95",
+          "value": 246.201,
+          "unit": "s"
+        },
+        "booking_reserve_p95": {
+          "statistic": "p95",
+          "value": 116.222,
+          "unit": "ms"
+        },
+        "booking_email_p95": {
+          "statistic": "p95",
+          "value": 0.438,
+          "unit": "s"
+        }
+      },
+      "counters": {
+        "synthetic_accepted": 40000,
+        "synthetic_offered": 40000,
+        "integrity_violations": 0
+      }
+    }
+  ],
+  "slos": [
+    {
+      "metric": "bulk_email_p95",
+      "statistic": "p95",
+      "operator": "<=",
+      "value": 300,
+      "unit": "s"
+    },
+    {
+      "metric": "booking_reserve_p95",
+      "statistic": "p95",
+      "operator": "<=",
+      "value": 100,
+      "unit": "ms"
+    },
+    {
+      "metric": "booking_email_p95",
+      "statistic": "p95",
+      "operator": "<=",
+      "value": 10,
+      "unit": "s"
+    }
+  ],
+  "comparisons": [
+    {
+      "baseline_run": "bulk-consumers-2",
+      "candidate_run": "bulk-consumers-3",
+      "statistic": "p95"
+    }
+  ]
+}
