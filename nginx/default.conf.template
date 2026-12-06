@@ -1,0 +1,89 @@
+upstream imticket_app {
+    server app:8080;
+    keepalive 128;
+}
+
+upstream imticket_queue {
+    server queue:8081;
+    server queue2:8081;
+    keepalive 16;
+}
+
+limit_req_zone $server_name zone=seat_map_global:10m rate=${SEAT_MAP_RPS}r/s;
+limit_req_zone $server_name zone=queue_join_global:10m rate=${QUEUE_JOIN_RPS}r/s;
+
+server {
+    listen 80 backlog=4096;
+    server_name _;
+    client_max_body_size 2m;
+
+    location = /_queue/validate {
+        internal;
+        proxy_pass http://imticket_queue/validate;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header X-Request-ID $http_x_request_id;
+        proxy_pass_request_body off;
+        proxy_set_header Content-Length "";
+        proxy_set_header Authorization $http_authorization;
+        proxy_set_header X-Queue-Performance-Time $http_x_queue_performance_time;
+        access_log /var/log/nginx/access.log queue_timing;
+    }
+
+    location ~ ^/queue/[1-9][0-9]*/join$ {
+        limit_req zone=queue_join_global burst=3000;
+        limit_req_status 429;
+        proxy_pass http://imticket_queue;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header X-Request-ID $http_x_request_id;
+        proxy_set_header Host $host;
+        proxy_set_header Authorization $http_authorization;
+        proxy_read_timeout 180s;
+        access_log /var/log/nginx/access.log queue_timing;
+    }
+
+    location /queue/ {
+        proxy_pass http://imticket_queue;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header X-Request-ID $http_x_request_id;
+        proxy_set_header Host $host;
+        proxy_set_header Authorization $http_authorization;
+        proxy_read_timeout 180s;
+        access_log /var/log/nginx/access.log queue_timing;
+    }
+
+    location ~ ^/api/seats/[1-9][0-9]*$ {
+        limit_req zone=seat_map_global burst=200;
+        limit_req_status 429;
+        ${QUEUE_AUTH_DIRECTIVE}
+        proxy_pass http://imticket_app;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Queue-Performance-Time $http_x_queue_performance_time;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 180s;
+    }
+
+    location ~ ^/api/(seats/selection-summary|reservations/|payments/) {
+        ${QUEUE_AUTH_DIRECTIVE}
+        proxy_pass http://imticket_app;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Queue-Performance-Time $http_x_queue_performance_time;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 180s;
+    }
+
+    location / {
+        proxy_pass http://imticket_app;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 180s;
+    }
+}
