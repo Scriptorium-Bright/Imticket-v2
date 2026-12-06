@@ -1,0 +1,28 @@
+{
+  "batchFallbacks": 1,
+  "healthyAfterFallback": {
+    "eventId": "69f8b887-0f63-4265-8652-5783e4f727e3",
+    "status": "PUBLISHED",
+    "attempts": 1,
+    "failure": "-",
+    "lease": "-"
+  },
+  "blockedBeforeRecovery": {
+    "eventId": "d0bea27e-f78f-43a3-b20c-7ecec9809f66",
+    "status": "PROCESSING",
+    "attempts": 1,
+    "failure": "-",
+    "lease": "2026-12-06 03:02:22.671624"
+  },
+  "blockedAfterRecovery": {
+    "eventId": "d0bea27e-f78f-43a3-b20c-7ecec9809f66",
+    "status": "PUBLISHED",
+    "attempts": 2,
+    "failure": "-",
+    "lease": "-"
+  },
+  "gatewayAcceptances": {
+    "healthy": 1,
+    "recovered": 1
+  }
+}

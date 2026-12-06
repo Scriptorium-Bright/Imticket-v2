@@ -1,0 +1,16 @@
+{
+  "failure": {
+    "eventId": "a24e6fab-0467-4e1c-9dfb-d102b7a95f4a",
+    "status": "PENDING",
+    "attempts": 1,
+    "failure": "RETURNED",
+    "lease": "-"
+  },
+  "after": {
+    "eventId": "a24e6fab-0467-4e1c-9dfb-d102b7a95f4a",
+    "status": "PUBLISHED",
+    "attempts": 2,
+    "failure": "-",
+    "lease": "-"
+  }
+}

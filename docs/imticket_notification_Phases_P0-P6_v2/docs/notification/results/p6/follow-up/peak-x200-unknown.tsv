@@ -1,0 +1,5 @@
+event_id	channel	status	failure_type	attempts	ambiguous	idempotent_provider	accepted_id_recorded
+d57be8c6-756d-475b-aa98-b26a14a212dd	EMAIL	UNKNOWN	LEASE_EXPIRED	1	1	0	0
+d57be8c6-756d-475b-aa98-b26a14a212dd	SMS	ACCEPTED	NULL	1	0	0	1
+ff6147c4-c8ce-4d31-ba9a-9ed27c673291	EMAIL	ACCEPTED	NULL	1	0	0	0
+ff6147c4-c8ce-4d31-ba9a-9ed27c673291	SMS	UNKNOWN	LEASE_EXPIRED	1	1	0	0

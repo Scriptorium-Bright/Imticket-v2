@@ -1,0 +1,51 @@
+{
+  "eventId": "486d4d14-1e3c-4e1e-bbf6-ec1a4f347441",
+  "faultWindowSeconds": 30.162133792007808,
+  "retryGapsMs": [
+    1372,
+    2185
+  ],
+  "gateway": [
+    {
+      "eventId": "486d4d14-1e3c-4e1e-bbf6-ec1a4f347441",
+      "reservationId": 11,
+      "atUnixMs": 1796444396161,
+      "elapsedMs": 0.135,
+      "duplicate": false,
+      "accepted": false,
+      "status": 503,
+      "attempt": 1,
+      "fault": null
+    },
+    {
+      "eventId": "486d4d14-1e3c-4e1e-bbf6-ec1a4f347441",
+      "reservationId": 11,
+      "atUnixMs": 1796444397533,
+      "elapsedMs": 0.33,
+      "duplicate": false,
+      "accepted": false,
+      "status": 503,
+      "attempt": 2,
+      "fault": null
+    },
+    {
+      "eventId": "486d4d14-1e3c-4e1e-bbf6-ec1a4f347441",
+      "reservationId": 11,
+      "atUnixMs": 1796444399718,
+      "elapsedMs": 0.216,
+      "duplicate": false,
+      "accepted": false,
+      "status": 503,
+      "attempt": 3,
+      "fault": null
+    }
+  ],
+  "delivery": {
+    "status": "UNKNOWN",
+    "attempts": 3,
+    "failure": "HTTP_503",
+    "nextActionMs": 0,
+    "deadLetterPending": false,
+    "providerMessageId": "-"
+  }
+}

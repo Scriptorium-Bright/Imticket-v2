@@ -1,0 +1,48 @@
+x-worker: &worker
+  image: ${P2_APP_RUNTIME:?}
+  entrypoint: [java, -Xms96m, -Xmx192m, -jar, /p2/app.jar]
+  volumes: ['./app.jar:/p2/app.jar:ro']
+  environment: &worker-env
+    DB_URL: jdbc:mysql://mysql:3306/imticket?serverTimezone=UTC&characterEncoding=UTF-8&allowPublicKeyRetrieval=true&useSSL=false
+    DB_USERNAME: imticket
+    DB_PASSWORD: ${P2_DB_PASSWORD:?}
+    DB_POOL_MAX_SIZE: '4'
+    DB_POOL_MIN_IDLE: '1'
+    SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+    RESERVATION_EXPIRATION_SCHEDULER_ENABLED: 'false'
+    JWT_SECRET: ${P2_JWT_SECRET:?}
+    PAYMENT_GATEWAY_PROVIDER: fake
+    NOTIFICATION_ENABLED: 'true'
+    NOTIFICATION_OUTBOX_RELAY_ENABLED: 'false'
+    NOTIFICATION_EMAIL_GATEWAY: http
+    NOTIFICATION_HTTP_GATEWAY_URL: http://gateway:18181/send
+    MANAGEMENT_HEALTH_MAIL_ENABLED: 'false'
+    NOTIFICATION_CONSUMER_PREFETCH: '10'
+    RABBITMQ_HOST: rabbitmq
+    RABBITMQ_USERNAME: imticket
+    RABBITMQ_PASSWORD: ${P2_RABBIT_PASSWORD:?}
+
+services:
+  app:
+    cpus: 1.2
+    entrypoint: [java, -Xms128m, -Xmx384m, -jar, /p2/app.jar]
+    environment:
+      SPRING_RABBITMQ_LISTENER_SIMPLE_AUTO_STARTUP: 'false'
+      DB_POOL_MAX_SIZE: '22'
+      DB_POOL_MIN_IDLE: '3'
+  worker-confirm:
+    <<: *worker
+    cpus: 0.3
+    environment:
+      <<: *worker-env
+      NOTIFICATION_CONSUMER_CONCURRENCY: '1'
+  worker-bulk:
+    <<: *worker
+    cpus: 0.5
+    environment:
+      <<: *worker-env
+      NOTIFICATION_CONSUMER_CONCURRENCY: '2'
+      NOTIFICATION_EMAIL_QUEUE: ${P2_BULK_QUEUE:-notification.email}
+      NOTIFICATION_EMAIL_DLQ: ${P2_BULK_DLQ:-notification.email.dlq}
+      NOTIFICATION_EMAIL_ROUTING_KEY: ${P2_INJECTOR_ROUTING_KEY:-reservation.confirmed}
+      NOTIFICATION_EMAIL_DLX_ROUTING_KEY: ${P2_BULK_DLX_KEY:-reservation.confirmed.failed}

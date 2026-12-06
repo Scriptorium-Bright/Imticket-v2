@@ -1,0 +1,116 @@
+{
+  "shared-peak": {
+    "EMAIL": {
+      "count": 913,
+      "occurredToPublishMarkMs": {
+        "p50": 35648,
+        "p95": 43803,
+        "p99": 44260
+      },
+      "publishMarkToFirstDeliveryRecordMs": {
+        "p50": 24998,
+        "p95": 48471,
+        "p99": 50354
+      },
+      "firstDeliveryRecordToAcceptedMs": {
+        "p50": 19,
+        "p95": 320,
+        "p99": 639
+      }
+    },
+    "SMS": {
+      "count": 913,
+      "occurredToPublishMarkMs": {
+        "p50": 35648,
+        "p95": 43803,
+        "p99": 44260
+      },
+      "publishMarkToFirstDeliveryRecordMs": {
+        "p50": 1969,
+        "p95": 8969,
+        "p99": 12417
+      },
+      "firstDeliveryRecordToAcceptedMs": {
+        "p50": 106,
+        "p95": 492,
+        "p99": 696
+      }
+    }
+  },
+  "split-one-peak": {
+    "EMAIL": {
+      "count": 902,
+      "occurredToPublishMarkMs": {
+        "p50": 28078,
+        "p95": 39208,
+        "p99": 39826
+      },
+      "publishMarkToFirstDeliveryRecordMs": {
+        "p50": 25308,
+        "p95": 55382,
+        "p99": 57982
+      },
+      "firstDeliveryRecordToAcceptedMs": {
+        "p50": 23,
+        "p95": 371,
+        "p99": 555
+      }
+    },
+    "SMS": {
+      "count": 902,
+      "occurredToPublishMarkMs": {
+        "p50": 28078,
+        "p95": 39208,
+        "p99": 39826
+      },
+      "publishMarkToFirstDeliveryRecordMs": {
+        "p50": 32,
+        "p95": 786,
+        "p99": 1445
+      },
+      "firstDeliveryRecordToAcceptedMs": {
+        "p50": 127,
+        "p95": 486,
+        "p99": 717
+      }
+    }
+  },
+  "split-two-peak": {
+    "EMAIL": {
+      "count": 916,
+      "occurredToPublishMarkMs": {
+        "p50": 39631,
+        "p95": 52741,
+        "p99": 53735
+      },
+      "publishMarkToFirstDeliveryRecordMs": {
+        "p50": 5157,
+        "p95": 24525,
+        "p99": 26635
+      },
+      "firstDeliveryRecordToAcceptedMs": {
+        "p50": 59,
+        "p95": 502,
+        "p99": 851
+      }
+    },
+    "SMS": {
+      "count": 916,
+      "occurredToPublishMarkMs": {
+        "p50": 39631,
+        "p95": 52741,
+        "p99": 53735
+      },
+      "publishMarkToFirstDeliveryRecordMs": {
+        "p50": 19,
+        "p95": 1174,
+        "p99": 2096
+      },
+      "firstDeliveryRecordToAcceptedMs": {
+        "p50": 101,
+        "p95": 578,
+        "p99": 918
+      }
+    }
+  }
+}

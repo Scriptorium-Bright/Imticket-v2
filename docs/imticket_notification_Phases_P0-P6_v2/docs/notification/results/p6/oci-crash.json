@@ -1,0 +1,22 @@
+{
+  "eventId": "816f984a-c6b1-413f-8081-2faae10631d1",
+  "reservationId": 3094,
+  "killSignal": 9,
+  "before": {
+    "outboxStatus": "PROCESSING",
+    "publishAttempts": 1,
+    "reservationStatus": "CONFIRMED",
+    "paymentStatus": "APPLIED",
+    "acceptedChannels": 0,
+    "inbox": 0
+  },
+  "after": {
+    "outboxStatus": "PUBLISHED",
+    "publishAttempts": 2,
+    "reservationStatus": "CONFIRMED",
+    "paymentStatus": "APPLIED",
+    "acceptedChannels": 2,
+    "inbox": 1
+  },
+  "killToRecoveryObservedMs": 59692
+}

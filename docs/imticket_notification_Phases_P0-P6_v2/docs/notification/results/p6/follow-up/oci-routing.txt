@@ -1,0 +1,17 @@
+notification.dlx	notification.email.in-app.dlq	notification.in-app.failed
+notification.dlx	notification.email.dlq	reservation.confirmed.failed
+notification.dlx	notification.email.sms.dlq	reservation.confirmed.sms.failed
+notification.events	notification.email.bulk	notification.bulk
+notification.events	notification.email.in-app	notification.in-app
+notification.events	notification.email	reservation.confirmed
+notification.events	notification.email.in-app	reservation.confirmed
+notification.events	notification.email.sms	reservation.confirmed
+name	consumers	messages_ready	messages_unacknowledged
+notification.email.in-app	3	0	0
+notification.email	3	0	0
+notification.email.sms.dlq	0	0	0
+notification.email.bulk	3	7528	30
+notification.email.in-app.dlq	0	0	0
+notification.email.sms	3	0	0
+notification.email.dlq	0	0	0
+89988b9788e360fbe64e9d98937c47857bcb515e1a93239d02ac30a5b5f2c42f  app-email-split.jar

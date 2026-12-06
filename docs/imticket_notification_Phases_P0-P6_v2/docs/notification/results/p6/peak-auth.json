@@ -1,0 +1,8 @@
+{
+  "status": "completed",
+  "target_authentication_count": 3000,
+  "completed_authentication_count": 3000,
+  "elapsed_seconds": 144.3389186670538,
+  "failure_count": 0,
+  "workers": 4
+}

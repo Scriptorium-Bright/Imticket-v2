@@ -1,0 +1,16 @@
+instrumented JAR SHA-256 4023a24cefee56ad53588f613fff37175a2c25e9b9c8bb0299572953c09b46b9
+a3f4f1fd5a27da9edb85257d572a55799666af54748a2235e271b247625392b5
+imticket-p6-queue-x100
+imticket-p6-queue2-x100
+imticket-p6-nginx-restored
+{"status":"UP","groups":["liveness","readiness"]}
+/imticket-p6-app-relay-baseline NanoCPUs=0
+/imticket-p6-mysql NanoCPUs=0
+name	consumers	messages_ready	messages_unacknowledged
+notification.email.in-app	1	0	0
+notification.email	1	0	0
+notification.email.sms.dlq	0	1	0
+notification.email.bulk	2	0	0
+notification.email.in-app.dlq	0	0	0
+notification.email.sms	1	0	0
+notification.email.dlq	0	1	0

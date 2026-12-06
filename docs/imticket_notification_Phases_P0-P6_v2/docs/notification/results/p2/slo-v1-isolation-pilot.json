@@ -1,0 +1,246 @@
+{
+  "version": "1.0-draft",
+  "profile": "normal",
+  "runs": [
+    {
+      "run": "20261205T120443.017938KST_musical-low_single-attempt_baseline_run-01",
+      "bookingStatus": "fail",
+      "bookingLatencyMs": {
+        "seat-map": {
+          "p95": {
+            "limit": 100,
+            "good": 123,
+            "total": 127,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 127,
+            "total": 127,
+            "status": "pass"
+          }
+        },
+        "pre-reserve": {
+          "p95": {
+            "limit": 100,
+            "good": 109,
+            "total": 127,
+            "status": "fail"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 125,
+            "total": 127,
+            "status": "fail"
+          }
+        },
+        "payment-verify": {
+          "p95": {
+            "limit": 200,
+            "good": 112,
+            "total": 112,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 500,
+            "good": 112,
+            "total": 112,
+            "status": "pass"
+          }
+        }
+      },
+      "correctResponses": {
+        "good": 717,
+        "total": 717,
+        "status": "pass"
+      },
+      "droppedIterations": {
+        "count": 0,
+        "status": "pass"
+      },
+      "confirmation": {
+        "status": "fail",
+        "latencySeconds": {
+          "p95": {
+            "limit": 10,
+            "good": 6,
+            "total": 112,
+            "status": "fail"
+          },
+          "p99": {
+            "limit": 60,
+            "good": 112,
+            "total": 112,
+            "status": "pass"
+          }
+        },
+        "accepted": 112,
+        "expected": 112,
+        "boundary": "event creation before commit to first gateway acceptance"
+      },
+      "integrity": {
+        "status": "pass"
+      }
+    },
+    {
+      "run": "20261205T120829.375584KST_musical-low_single-attempt_baseline_run-01",
+      "bookingStatus": "fail",
+      "bookingLatencyMs": {
+        "seat-map": {
+          "p95": {
+            "limit": 100,
+            "good": 123,
+            "total": 127,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 127,
+            "total": 127,
+            "status": "pass"
+          }
+        },
+        "pre-reserve": {
+          "p95": {
+            "limit": 100,
+            "good": 80,
+            "total": 127,
+            "status": "fail"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 126,
+            "total": 127,
+            "status": "pass"
+          }
+        },
+        "payment-verify": {
+          "p95": {
+            "limit": 200,
+            "good": 106,
+            "total": 112,
+            "status": "fail"
+          },
+          "p99": {
+            "limit": 500,
+            "good": 112,
+            "total": 112,
+            "status": "pass"
+          }
+        }
+      },
+      "correctResponses": {
+        "good": 717,
+        "total": 717,
+        "status": "pass"
+      },
+      "droppedIterations": {
+        "count": 0,
+        "status": "pass"
+      },
+      "confirmation": {
+        "status": "fail",
+        "latencySeconds": {
+          "p95": {
+            "limit": 10,
+            "good": 1,
+            "total": 112,
+            "status": "fail"
+          },
+          "p99": {
+            "limit": 60,
+            "good": 58,
+            "total": 112,
+            "status": "fail"
+          }
+        },
+        "accepted": 112,
+        "expected": 112,
+        "boundary": "event creation before commit to first gateway acceptance"
+      },
+      "integrity": {
+        "status": "pass"
+      }
+    },
+    {
+      "run": "20261205T121139.635227KST_musical-low_single-attempt_baseline_run-01",
+      "bookingStatus": "pass",
+      "bookingLatencyMs": {
+        "seat-map": {
+          "p95": {
+            "limit": 100,
+            "good": 127,
+            "total": 127,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 127,
+            "total": 127,
+            "status": "pass"
+          }
+        },
+        "pre-reserve": {
+          "p95": {
+            "limit": 100,
+            "good": 122,
+            "total": 127,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 127,
+            "total": 127,
+            "status": "pass"
+          }
+        },
+        "payment-verify": {
+          "p95": {
+            "limit": 200,
+            "good": 112,
+            "total": 112,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 500,
+            "good": 112,
+            "total": 112,
+            "status": "pass"
+          }
+        }
+      },
+      "correctResponses": {
+        "good": 717,
+        "total": 717,
+        "status": "pass"
+      },
+      "droppedIterations": {
+        "count": 0,
+        "status": "pass"
+      },
+      "confirmation": {
+        "status": "pass",
+        "latencySeconds": {
+          "p95": {
+            "limit": 10,
+            "good": 112,
+            "total": 112,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 60,
+            "good": 112,
+            "total": 112,
+            "status": "pass"
+          }
+        },
+        "accepted": 112,
+        "expected": 112,
+        "boundary": "event creation before commit to first gateway acceptance"
+      },
+      "integrity": {
+        "status": "pass"
+      }
+    }
+  ]
+}

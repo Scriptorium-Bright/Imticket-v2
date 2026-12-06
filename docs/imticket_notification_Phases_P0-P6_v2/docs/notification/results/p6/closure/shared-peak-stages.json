@@ -1,0 +1,761 @@
+{
+  "workload": [
+    {
+      "metric": "hikaricp_connections_acquire_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "pool": "HikariPool-1"
+      },
+      "count": 23580,
+      "unit": "ms",
+      "mean": 37.493,
+      "p50UpperBucket": 1.0,
+      "p95UpperBucket": 357.914,
+      "p99UpperBucket": 715.828
+    },
+    {
+      "metric": "hikaricp_connections_creation_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "pool": "HikariPool-1"
+      },
+      "count": 20,
+      "unit": "ms",
+      "mean": 62.0,
+      "p50UpperBucket": null,
+      "p95UpperBucket": null,
+      "p99UpperBucket": null
+    },
+    {
+      "metric": "hikaricp_connections_usage_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "pool": "HikariPool-1"
+      },
+      "count": 23580,
+      "unit": "ms",
+      "mean": 89.65,
+      "p50UpperBucket": null,
+      "p95UpperBucket": null,
+      "p99UpperBucket": null
+    },
+    {
+      "metric": "notification_consumer_contact_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "EMAIL",
+        "kind": "confirmation"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 21.842,
+      "p50UpperBucket": 3.146,
+      "p95UpperBucket": 111.848,
+      "p99UpperBucket": 357.914
+    },
+    {
+      "metric": "notification_consumer_contact_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "SMS",
+        "kind": "confirmation"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 51.808,
+      "p50UpperBucket": 27.962,
+      "p95UpperBucket": 178.957,
+      "p99UpperBucket": 447.392
+    },
+    {
+      "metric": "notification_consumer_delivery_insert_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "EMAIL"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 6.773,
+      "p50UpperBucket": 1.398,
+      "p95UpperBucket": 39.147,
+      "p99UpperBucket": 89.478
+    },
+    {
+      "metric": "notification_consumer_delivery_insert_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "SMS"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 18.243,
+      "p50UpperBucket": 8.389,
+      "p95UpperBucket": 67.109,
+      "p99UpperBucket": 134.218
+    },
+    {
+      "metric": "notification_consumer_delivery_lookup_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "EMAIL"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 3.692,
+      "p50UpperBucket": 1.0,
+      "p95UpperBucket": 16.777,
+      "p99UpperBucket": 44.739
+    },
+    {
+      "metric": "notification_consumer_delivery_lookup_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "SMS"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 8.599,
+      "p50UpperBucket": 3.845,
+      "p95UpperBucket": 33.554,
+      "p99UpperBucket": 89.478
+    },
+    {
+      "metric": "notification_consumer_intake_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "EMAIL",
+        "kind": "confirmation"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 64.058,
+      "p50UpperBucket": 16.777,
+      "p95UpperBucket": 357.914,
+      "p99UpperBucket": 626.349
+    },
+    {
+      "metric": "notification_consumer_intake_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "SMS",
+        "kind": "confirmation"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 143.792,
+      "p50UpperBucket": 89.478,
+      "p95UpperBucket": 536.871,
+      "p99UpperBucket": 805.306
+    },
+    {
+      "metric": "notification_consumer_receive_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "EMAIL",
+        "kind": "confirmation"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 42.135,
+      "p50UpperBucket": 13.981,
+      "p95UpperBucket": 178.957,
+      "p99UpperBucket": 536.871
+    },
+    {
+      "metric": "notification_consumer_receive_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "SMS",
+        "kind": "confirmation"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 91.774,
+      "p50UpperBucket": 61.516,
+      "p95UpperBucket": 357.914,
+      "p99UpperBucket": 536.871
+    },
+    {
+      "metric": "notification_consumer_received_age_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "EMAIL",
+        "kind": "confirmation"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 61048.073,
+      "p50UpperBucket": null,
+      "p95UpperBucket": null,
+      "p99UpperBucket": null
+    },
+    {
+      "metric": "notification_consumer_received_age_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "SMS",
+        "kind": "confirmation"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 35594.8,
+      "p50UpperBucket": null,
+      "p95UpperBucket": null,
+      "p99UpperBucket": null
+    },
+    {
+      "metric": "notification_outbox_await_seconds",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 0.066,
+      "p50UpperBucket": 1.0,
+      "p95UpperBucket": 1.0,
+      "p99UpperBucket": 1.0
+    },
+    {
+      "metric": "notification_outbox_batch_size",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 130,
+      "unit": "items",
+      "mean": 7.023,
+      "p50UpperBucket": 1.0,
+      "p95UpperBucket": 16.0,
+      "p99UpperBucket": 16.0
+    },
+    {
+      "metric": "notification_outbox_claim_age_seconds",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 32116.952,
+      "p50UpperBucket": null,
+      "p95UpperBucket": null,
+      "p99UpperBucket": null
+    },
+    {
+      "metric": "notification_outbox_claim_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "batch": "empty"
+      },
+      "count": 71,
+      "unit": "ms",
+      "mean": 9.928,
+      "p50UpperBucket": 4.194,
+      "p95UpperBucket": 50.332,
+      "p99UpperBucket": 134.218
+    },
+    {
+      "metric": "notification_outbox_claim_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "batch": "nonempty"
+      },
+      "count": 59,
+      "unit": "ms",
+      "mean": 249.544,
+      "p50UpperBucket": 178.957,
+      "p95UpperBucket": 894.785,
+      "p99UpperBucket": 1789.57
+    },
+    {
+      "metric": "notification_outbox_finish_seconds",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 63.63,
+      "p50UpperBucket": 44.739,
+      "p95UpperBucket": 201.327,
+      "p99UpperBucket": 357.914
+    },
+    {
+      "metric": "notification_outbox_poll_duration_seconds",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 130,
+      "unit": "ms",
+      "mean": 703.824,
+      "p50UpperBucket": 15.379,
+      "p95UpperBucket": 3221.225,
+      "p99UpperBucket": 4294.967
+    },
+    {
+      "metric": "notification_outbox_poll_interval_seconds",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 130,
+      "unit": "ms",
+      "mean": 958.147,
+      "p50UpperBucket": 357.914,
+      "p95UpperBucket": 3579.139,
+      "p99UpperBucket": 5726.623
+    },
+    {
+      "metric": "notification_publisher_attempt_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "outcome": "ack"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 41.314,
+      "p50UpperBucket": 33.554,
+      "p95UpperBucket": 111.848,
+      "p99UpperBucket": 178.957
+    },
+    {
+      "metric": "notification_publisher_confirm_wait_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "outcome": "ack"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 23.898,
+      "p50UpperBucket": 22.37,
+      "p95UpperBucket": 67.109,
+      "p99UpperBucket": 111.848
+    },
+    {
+      "metric": "notification_publisher_submit_seconds",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 17.324,
+      "p50UpperBucket": 5.592,
+      "p95UpperBucket": 89.478,
+      "p99UpperBucket": 156.587
+    }
+  ],
+  "drain": [
+    {
+      "metric": "hikaricp_connections_acquire_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "pool": "HikariPool-1"
+      },
+      "count": 9,
+      "unit": "ms",
+      "mean": 0.001,
+      "p50UpperBucket": 1.0,
+      "p95UpperBucket": 1.0,
+      "p99UpperBucket": 1.0
+    },
+    {
+      "metric": "hikaricp_connections_usage_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "pool": "HikariPool-1"
+      },
+      "count": 9,
+      "unit": "ms",
+      "mean": 1.556,
+      "p50UpperBucket": null,
+      "p95UpperBucket": null,
+      "p99UpperBucket": null
+    },
+    {
+      "metric": "notification_outbox_batch_size",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 3,
+      "unit": "items",
+      "mean": 0.0,
+      "p50UpperBucket": 1.0,
+      "p95UpperBucket": 1.0,
+      "p99UpperBucket": 1.0
+    },
+    {
+      "metric": "notification_outbox_claim_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "batch": "empty"
+      },
+      "count": 3,
+      "unit": "ms",
+      "mean": 2.365,
+      "p50UpperBucket": 2.447,
+      "p95UpperBucket": 2.796,
+      "p99UpperBucket": 2.796
+    },
+    {
+      "metric": "notification_outbox_poll_duration_seconds",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 3,
+      "unit": "ms",
+      "mean": 2.388,
+      "p50UpperBucket": 2.447,
+      "p95UpperBucket": 3.146,
+      "p99UpperBucket": 3.146
+    },
+    {
+      "metric": "notification_outbox_poll_interval_seconds",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 3,
+      "unit": "ms",
+      "mean": 252.375,
+      "p50UpperBucket": 268.435,
+      "p95UpperBucket": 268.435,
+      "p99UpperBucket": 268.435
+    }
+  ],
+  "full": [
+    {
+      "metric": "hikaricp_connections_acquire_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "pool": "HikariPool-1"
+      },
+      "count": 23589,
+      "unit": "ms",
+      "mean": 37.478,
+      "p50UpperBucket": 1.0,
+      "p95UpperBucket": 357.914,
+      "p99UpperBucket": 715.828
+    },
+    {
+      "metric": "hikaricp_connections_creation_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "pool": "HikariPool-1"
+      },
+      "count": 20,
+      "unit": "ms",
+      "mean": 62.0,
+      "p50UpperBucket": null,
+      "p95UpperBucket": null,
+      "p99UpperBucket": null
+    },
+    {
+      "metric": "hikaricp_connections_usage_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "pool": "HikariPool-1"
+      },
+      "count": 23589,
+      "unit": "ms",
+      "mean": 89.616,
+      "p50UpperBucket": null,
+      "p95UpperBucket": null,
+      "p99UpperBucket": null
+    },
+    {
+      "metric": "notification_consumer_contact_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "EMAIL",
+        "kind": "confirmation"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 21.842,
+      "p50UpperBucket": 3.146,
+      "p95UpperBucket": 111.848,
+      "p99UpperBucket": 357.914
+    },
+    {
+      "metric": "notification_consumer_contact_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "SMS",
+        "kind": "confirmation"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 51.808,
+      "p50UpperBucket": 27.962,
+      "p95UpperBucket": 178.957,
+      "p99UpperBucket": 447.392
+    },
+    {
+      "metric": "notification_consumer_delivery_insert_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "EMAIL"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 6.773,
+      "p50UpperBucket": 1.398,
+      "p95UpperBucket": 39.147,
+      "p99UpperBucket": 89.478
+    },
+    {
+      "metric": "notification_consumer_delivery_insert_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "SMS"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 18.243,
+      "p50UpperBucket": 8.389,
+      "p95UpperBucket": 67.109,
+      "p99UpperBucket": 134.218
+    },
+    {
+      "metric": "notification_consumer_delivery_lookup_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "EMAIL"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 3.692,
+      "p50UpperBucket": 1.0,
+      "p95UpperBucket": 16.777,
+      "p99UpperBucket": 44.739
+    },
+    {
+      "metric": "notification_consumer_delivery_lookup_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "SMS"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 8.599,
+      "p50UpperBucket": 3.845,
+      "p95UpperBucket": 33.554,
+      "p99UpperBucket": 89.478
+    },
+    {
+      "metric": "notification_consumer_intake_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "EMAIL",
+        "kind": "confirmation"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 64.058,
+      "p50UpperBucket": 16.777,
+      "p95UpperBucket": 357.914,
+      "p99UpperBucket": 626.349
+    },
+    {
+      "metric": "notification_consumer_intake_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "SMS",
+        "kind": "confirmation"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 143.792,
+      "p50UpperBucket": 89.478,
+      "p95UpperBucket": 536.871,
+      "p99UpperBucket": 805.306
+    },
+    {
+      "metric": "notification_consumer_receive_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "EMAIL",
+        "kind": "confirmation"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 42.135,
+      "p50UpperBucket": 13.981,
+      "p95UpperBucket": 178.957,
+      "p99UpperBucket": 536.871
+    },
+    {
+      "metric": "notification_consumer_receive_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "SMS",
+        "kind": "confirmation"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 91.774,
+      "p50UpperBucket": 61.516,
+      "p95UpperBucket": 357.914,
+      "p99UpperBucket": 536.871
+    },
+    {
+      "metric": "notification_consumer_received_age_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "EMAIL",
+        "kind": "confirmation"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 61048.073,
+      "p50UpperBucket": null,
+      "p95UpperBucket": null,
+      "p99UpperBucket": null
+    },
+    {
+      "metric": "notification_consumer_received_age_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "channel": "SMS",
+        "kind": "confirmation"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 35594.8,
+      "p50UpperBucket": null,
+      "p95UpperBucket": null,
+      "p99UpperBucket": null
+    },
+    {
+      "metric": "notification_outbox_await_seconds",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 0.066,
+      "p50UpperBucket": 1.0,
+      "p95UpperBucket": 1.0,
+      "p99UpperBucket": 1.0
+    },
+    {
+      "metric": "notification_outbox_batch_size",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 133,
+      "unit": "items",
+      "mean": 6.865,
+      "p50UpperBucket": 1.0,
+      "p95UpperBucket": 16.0,
+      "p99UpperBucket": 16.0
+    },
+    {
+      "metric": "notification_outbox_claim_age_seconds",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 32116.952,
+      "p50UpperBucket": null,
+      "p95UpperBucket": null,
+      "p99UpperBucket": null
+    },
+    {
+      "metric": "notification_outbox_claim_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "batch": "empty"
+      },
+      "count": 74,
+      "unit": "ms",
+      "mean": 9.621,
+      "p50UpperBucket": 3.495,
+      "p95UpperBucket": 50.332,
+      "p99UpperBucket": 134.218
+    },
+    {
+      "metric": "notification_outbox_claim_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "batch": "nonempty"
+      },
+      "count": 59,
+      "unit": "ms",
+      "mean": 249.544,
+      "p50UpperBucket": 178.957,
+      "p95UpperBucket": 894.785,
+      "p99UpperBucket": 1789.57
+    },
+    {
+      "metric": "notification_outbox_finish_seconds",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 63.63,
+      "p50UpperBucket": 44.739,
+      "p95UpperBucket": 201.327,
+      "p99UpperBucket": 357.914
+    },
+    {
+      "metric": "notification_outbox_poll_duration_seconds",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 133,
+      "unit": "ms",
+      "mean": 688.002,
+      "p50UpperBucket": 13.981,
+      "p95UpperBucket": 3221.225,
+      "p99UpperBucket": 4294.967
+    },
+    {
+      "metric": "notification_outbox_poll_interval_seconds",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 133,
+      "unit": "ms",
+      "mean": 942.227,
+      "p50UpperBucket": 357.914,
+      "p95UpperBucket": 3579.139,
+      "p99UpperBucket": 5726.623
+    },
+    {
+      "metric": "notification_publisher_attempt_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "outcome": "ack"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 41.314,
+      "p50UpperBucket": 33.554,
+      "p95UpperBucket": 111.848,
+      "p99UpperBucket": 178.957
+    },
+    {
+      "metric": "notification_publisher_confirm_wait_seconds",
+      "labels": {
+        "application": "imticket-v2",
+        "outcome": "ack"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 23.898,
+      "p50UpperBucket": 22.37,
+      "p95UpperBucket": 67.109,
+      "p99UpperBucket": 111.848
+    },
+    {
+      "metric": "notification_publisher_submit_seconds",
+      "labels": {
+        "application": "imticket-v2"
+      },
+      "count": 913,
+      "unit": "ms",
+      "mean": 17.324,
+      "p50UpperBucket": 5.592,
+      "p95UpperBucket": 89.478,
+      "p99UpperBucket": 156.587
+    }
+  ]
+}

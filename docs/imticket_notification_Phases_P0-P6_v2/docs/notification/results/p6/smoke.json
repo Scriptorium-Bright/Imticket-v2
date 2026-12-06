@@ -1,0 +1,197 @@
+{
+  "audit": {
+    "integrityPassed": true,
+    "bookingConfirmedApplied": 61,
+    "gatewayBookingEvents": 61,
+    "smsAccepted": 61,
+    "inboxConfirmations": 61,
+    "reservedSeats": 93,
+    "capacity": 1000,
+    "k6ConfirmedSeats": 93,
+    "journeyStarts": 64,
+    "journeyFinished": 64,
+    "violations": [],
+    "missingAppliedPayment": 0,
+    "seatViolations": 0,
+    "bulkAccepted": 0,
+    "bulkSent": 0,
+    "k6SystemFailures": 0,
+    "bookingTps": 7.315025782467921,
+    "bookingStartMs": 1796460644392,
+    "bookingEndMs": 1796460652731
+  },
+  "durationsMs": {
+    "seat-map": {
+      "p50": 44.87,
+      "p95": 87.646,
+      "p99": 93.236,
+      "count": 64
+    },
+    "selection-summary": {
+      "p50": 31.98,
+      "p95": 56.845,
+      "p99": 108.284,
+      "count": 64
+    },
+    "pre-reserve": {
+      "p50": 51.812,
+      "p95": 87.031,
+      "p99": 102.432,
+      "count": 64
+    },
+    "payment-prepare": {
+      "p50": 42.629,
+      "p95": 66.884,
+      "p99": 86.639,
+      "count": 61
+    },
+    "payment-verify": {
+      "p50": 54.65,
+      "p95": 87.92,
+      "p99": 93.212,
+      "count": 61
+    },
+    "reservation-detail": {
+      "p50": 32.214,
+      "p95": 59.118,
+      "p99": 69.336,
+      "count": 61
+    }
+  },
+  "drain": {
+    "finished": true,
+    "atMs": 1796460653270
+  },
+  "prerequisites": {
+    "k6ExitCode": 0
+  },
+  "bookingSlo": {
+    "run": "baseline",
+    "bookingStatus": "pass",
+    "bookingLatencyMs": {
+      "seat-map": {
+        "p95": {
+          "limit": 100,
+          "good": 64,
+          "total": 64,
+          "status": "pass"
+        },
+        "p99": {
+          "limit": 300,
+          "good": 64,
+          "total": 64,
+          "status": "pass"
+        }
+      },
+      "pre-reserve": {
+        "p95": {
+          "limit": 100,
+          "good": 63,
+          "total": 64,
+          "status": "pass"
+        },
+        "p99": {
+          "limit": 300,
+          "good": 64,
+          "total": 64,
+          "status": "pass"
+        }
+      },
+      "payment-verify": {
+        "p95": {
+          "limit": 200,
+          "good": 61,
+          "total": 61,
+          "status": "pass"
+        },
+        "p99": {
+          "limit": 500,
+          "good": 61,
+          "total": 61,
+          "status": "pass"
+        }
+      }
+    },
+    "correctResponses": {
+      "good": 375,
+      "total": 375,
+      "status": "pass"
+    },
+    "droppedIterations": {
+      "count": 0,
+      "status": "pass"
+    },
+    "confirmation": {
+      "status": "pass",
+      "latencySeconds": {
+        "p95": {
+          "limit": 10,
+          "good": 61,
+          "total": 61,
+          "status": "pass"
+        },
+        "p99": {
+          "limit": 60,
+          "good": 61,
+          "total": 61,
+          "status": "pass"
+        }
+      },
+      "accepted": 61,
+      "expected": 61,
+      "boundary": "event creation before commit to first gateway acceptance"
+    },
+    "integrity": {
+      "status": "pass"
+    }
+  },
+  "email": {
+    "status": "pass",
+    "quantilesMs": {
+      "p50": 210,
+      "p95": 348,
+      "p99": 366
+    },
+    "withinTarget": {
+      "p95": 61,
+      "p99": 61
+    },
+    "accepted": 61,
+    "expected": 61,
+    "boundary": "delivery ACCEPTED commit, following test gateway return"
+  },
+  "sms": {
+    "status": "pass",
+    "quantilesMs": {
+      "p50": 207,
+      "p95": 346,
+      "p99": 404
+    },
+    "withinTarget": {
+      "p95": 61,
+      "p99": 61
+    },
+    "accepted": 61,
+    "expected": 61,
+    "boundary": "delivery ACCEPTED commit, following test gateway return"
+  },
+  "brokerSampleCount": 9,
+  "queuePeak": {
+    "ready": {
+      "notification.email.sms": 0,
+      "notification.email": 0,
+      "notification.email.dlq": 0,
+      "notification.email.in-app.dlq": 0,
+      "notification.email.in-app": 0,
+      "notification.email.sms.dlq": 0
+    },
+    "unacked": {
+      "notification.email.sms": 0,
+      "notification.email": 0,
+      "notification.email.dlq": 0,
+      "notification.email.in-app.dlq": 0,
+      "notification.email.in-app": 0,
+      "notification.email.sms.dlq": 0
+    }
+  }
+}

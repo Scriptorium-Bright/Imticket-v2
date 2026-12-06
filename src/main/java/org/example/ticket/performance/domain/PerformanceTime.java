@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.example.ticket.venue.domain.VenueHall;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 @Entity
@@ -23,4 +24,15 @@ public class PerformanceTime {
     private VenueHall venueHall;
     @Column(name = "starts_at", nullable = false)
     private LocalDateTime startsAt;
+    private Instant saleOpensAt;
+    private Long saleVersion;
+
+    public long saleVersion() {
+        return saleVersion == null ? 0 : saleVersion;
+    }
+
+    public void rescheduleSale(Instant opensAt) {
+        saleOpensAt = opensAt;
+        saleVersion = saleVersion() + 1;
+    }
 }

@@ -1,0 +1,12 @@
+{
+  "before": [
+    "payment_order_id\tNO",
+    "reservation_id\tNO"
+  ],
+  "after": [
+    "payment_order_id\tYES",
+    "reservation_id\tYES"
+  ],
+  "legacyEventId": "b286a6f9-9638-4cab-86ae-db22149c722e",
+  "legacyDeliveryRetained": true
+}

@@ -1,0 +1,6 @@
+services:
+  app:
+    environment:
+      JAVA_TOOL_OPTIONS: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
+      NOTIFICATION_OUTBOX_LEASE: ${P3_OUTBOX_LEASE:-12s}
+    ports: ['127.0.0.1:35005:5005']

@@ -5,15 +5,21 @@ import org.example.ticket.common.exception.BusinessException;
 import org.example.ticket.payment.domain.*;
 import org.example.ticket.payment.dto.*;
 import org.example.ticket.payment.repository.*;
+import org.example.ticket.notification.event.ReservationConfirmedEvent;
+import org.example.ticket.notification.event.InAppEvent;
+import org.example.ticket.notification.outbox.OutboxWriter;
 import org.example.ticket.reservation.domain.*;
 import org.example.ticket.reservation.repository.*;
+import org.example.ticket.reservation.service.ReservationExpiryTransition;
 import org.example.ticket.seat.domain.Seat;
 import org.example.ticket.seat.repository.SeatRepository;
 import org.springframework.http.HttpStatus;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 
 @Service
@@ -24,6 +30,9 @@ public class PaymentCompletionService {
     private final ReservationRepository reservationRepository;
     private final ReservedSeatRepository reservedSeatRepository;
     private final SeatRepository seatRepository;
+    private final ApplicationEventPublisher applicationEventPublisher;
+    private final OutboxWriter outboxWriter;
+    private final ReservationExpiryTransition expiryTransition;
 
     @Transactional
     public PaymentVerificationResponse complete(Long memberId, Long paymentOrderId, VerifiedPayment verified) {
@@ -58,14 +67,18 @@ public class PaymentCompletionService {
 
         if (expired) {
             if (reservation.getStatus() == ReservationStatus.PENDING_PAYMENT) {
-                reservation.expire();
-                seats.forEach(Seat::release);
+                expiryTransition.expire(reservation, seats);
             }
             order.requestRefund();
+            outboxWriter.enqueue(InAppEvent.reservation(InAppEvent.Type.REFUND_PENDING, memberId,
+                    reservation.getId(), Instant.now()), order.getId());
         } else {
             reservation.confirm();
             seats.forEach(Seat::reserve);
             order.apply();
+            var event = ReservationConfirmedEvent.create(reservation.getId(), reservation.getMember().getId());
+            outboxWriter.enqueue(event, order.getId());
+            applicationEventPublisher.publishEvent(event);
         }
         return PaymentVerificationResponse.of(order, reservation, verified.providerTransactionId());
     }

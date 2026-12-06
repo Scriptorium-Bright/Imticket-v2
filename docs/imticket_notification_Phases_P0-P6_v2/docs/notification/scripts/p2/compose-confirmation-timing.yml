@@ -1,0 +1,4 @@
+services:
+  app:
+    environment:
+      LOGGING_LEVEL_ORG_EXAMPLE_TICKET_NOTIFICATION_PUBLISHER: DEBUG

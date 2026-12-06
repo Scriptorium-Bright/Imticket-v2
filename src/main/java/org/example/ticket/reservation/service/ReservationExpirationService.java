@@ -11,6 +11,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -18,6 +20,7 @@ public class ReservationExpirationService {
     private final ReservationRepository reservationRepository;
     private final ReservedSeatRepository reservedSeatRepository;
     private final SeatRepository seatRepository;
+    private final ReservationExpiryTransition expiryTransition;
 
     @Transactional
     public int expire(LocalDateTime now, int batchSize) {
@@ -33,11 +36,15 @@ public class ReservationExpirationService {
         if (expired.isEmpty()) return 0;
 
         List<Long> expiredIds = expired.stream().map(Reservation::getId).toList();
-        List<Long> seatIds = reservedSeatRepository.findSeatIdsByReservationIds(expiredIds);
+        var links = reservedSeatRepository.findSeatLinks(expiredIds);
+        var seatIds = links.stream().map(ReservedSeatRepository.SeatLink::getSeatId).distinct().toList();
         List<Seat> seats = seatIds.isEmpty() ? List.of() : seatRepository.findByIdsForUpdate(seatIds);
-
-        expired.forEach(Reservation::expire);
-        seats.forEach(Seat::release);
+        var seatsById = seats.stream().collect(Collectors.toMap(Seat::getId, Function.identity()));
+        var seatsByReservation = links.stream().collect(Collectors.groupingBy(
+                ReservedSeatRepository.SeatLink::getReservationId,
+                Collectors.mapping(link -> seatsById.get(link.getSeatId()), Collectors.toList())));
+        expired.forEach(reservation -> expiryTransition.expire(reservation,
+                seatsByReservation.getOrDefault(reservation.getId(), List.of())));
         return expired.size();
     }
 }

@@ -1,0 +1,19 @@
+{
+  "eventId": "9fae3c3b-72f5-4ab9-be1a-d6e9ed5c1f2d",
+  "barrier": {
+    "eventId": "9fae3c3b-72f5-4ab9-be1a-d6e9ed5c1f2d",
+    "reservationId": null,
+    "atUnixMs": 1796444246000
+  },
+  "killSignal": 9,
+  "killedAtMs": 1796444246202,
+  "before": {
+    "status": "PROCESSING"
+  },
+  "after": {
+    "status": "PROCESSING"
+  },
+  "gatewayBefore": [],
+  "gatewayAfter": [],
+  "brokerRedeliveryOrDuplicateMetric": 1.0
+}

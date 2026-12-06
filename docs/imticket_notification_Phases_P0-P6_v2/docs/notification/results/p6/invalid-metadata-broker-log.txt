@@ -1,0 +1,9 @@
+2026-12-05T08:54:07.312Z  WARN 1 --- [imticket-v2] [ntContainer#1-1] ingErrorHandler$DefaultExceptionStrategy : Fatal message conversion error; message rejected; it will be dropped or routed to a dead letter exchange, if so configured: (Body:'[B@e89329b(byte[147])' MessageProperties [headers={}, contentType=application/json, contentLength=0, receivedDeliveryMode=PERSISTENT, redelivered=false, receivedExchange=notification.events, receivedRoutingKey=reservation.confirmed, deliveryTag=316, consumerTag=amq.ctag-BovXao6Cvc-D-4jtbbFtmg, consumerQueue=notification.email.in-app])
+2026-12-05T08:54:07.311Z  WARN 1 --- [imticket-v2] [ntContainer#1-2] ingErrorHandler$DefaultExceptionStrategy : Fatal message conversion error; message rejected; it will be dropped or routed to a dead letter exchange, if so configured: (Body:'[B@433abc67(byte[147])' MessageProperties [headers={}, contentType=application/json, contentLength=0, receivedDeliveryMode=PERSISTENT, redelivered=false, receivedExchange=notification.events, receivedRoutingKey=reservation.confirmed, deliveryTag=303, consumerTag=amq.ctag-3BQSvhvdiuxhxzX5y36uIw, consumerQueue=notification.email.in-app])
+2026-12-05T08:54:07.311Z  WARN 1 --- [imticket-v2] [ntContainer#1-3] ingErrorHandler$DefaultExceptionStrategy : Fatal message conversion error; message rejected; it will be dropped or routed to a dead letter exchange, if so configured: (Body:'[B@40496a61(byte[147])' MessageProperties [headers={}, contentType=application/json, contentLength=0, receivedDeliveryMode=PERSISTENT, redelivered=false, receivedExchange=notification.events, receivedRoutingKey=reservation.confirmed, deliveryTag=273, consumerTag=amq.ctag-cHITLM6DzXFp-C9bP_qvaA, consumerQueue=notification.email.in-app])
+notification.email.in-app	0	0
+notification.email	8615	30
+notification.email.sms.dlq	0	0
+notification.email.in-app.dlq	52000	0
+notification.email.sms	0	0
+notification.email.dlq	0	0
