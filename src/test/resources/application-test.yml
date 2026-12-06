@@ -4,6 +4,8 @@ spring:
     username: sa
     password:
     driver-class-name: org.h2.Driver
+    hikari:
+      connection-init-sql: null
   jpa:
     hibernate:
       ddl-auto: create-drop
@@ -15,5 +17,13 @@ security:
     access-token-ttl: 30m
 
 reservation:
+  optimization:
+    bulk-seat-status: true
+    bulk-reserved-seats: true
   expiration:
     scheduler-enabled: false
+
+notification:
+  enabled: false
+  email:
+    test-recipient-enabled: true

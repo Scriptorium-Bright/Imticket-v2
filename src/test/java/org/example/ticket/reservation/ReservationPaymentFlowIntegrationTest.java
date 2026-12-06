@@ -1,5 +1,7 @@
 package org.example.ticket.reservation;
 
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.Timer;
 import org.example.ticket.common.exception.BusinessException;
 import org.example.ticket.member.domain.Member;
 import org.example.ticket.member.domain.MemberRole;
@@ -16,6 +18,7 @@ import org.example.ticket.reservation.domain.ReservationStatus;
 import org.example.ticket.reservation.dto.ReservationDetailResponse;
 import org.example.ticket.reservation.dto.ReservationRequest;
 import org.example.ticket.reservation.dto.ReservationResponse;
+import org.example.ticket.reservation.repository.ReservationRepository;
 import org.example.ticket.reservation.service.ReservationBookingService;
 import org.example.ticket.reservation.service.ReservationQueryService;
 import org.example.ticket.seat.domain.Seat;
@@ -48,6 +51,8 @@ class ReservationPaymentFlowIntegrationTest {
     @Autowired private PerformanceRepository performanceRepository;
     @Autowired private PerformanceTimeRepository performanceTimeRepository;
     @Autowired private SeatRepository seatRepository;
+    @Autowired private ReservationRepository reservationRepository;
+    @Autowired private MeterRegistry meterRegistry;
     @Autowired private SeatSelectionService seatSelectionService;
     @Autowired private ReservationBookingService bookingService;
     @Autowired private ReservationQueryService reservationQueryService;
@@ -117,6 +122,89 @@ class ReservationPaymentFlowIntegrationTest {
                 .isInstanceOf(BusinessException.class)
                 .extracting("code")
                 .isEqualTo("SEAT_UNAVAILABLE");
+    }
+
+    @Test
+    void 좌석을_선점하면_좌석_상태와_버전이_함께_증가한다() {
+        Fixture fixture = createFixture();
+        Timer transactionTimer = meterRegistry.find("reservation.creation.transaction")
+                .tag("outcome", "committed").timer();
+        long committedTransactionsBefore = transactionTimer == null ? 0 : transactionTimer.count();
+        Timer seatLockTimer = meterRegistry.find("reservation.creation.phase")
+                .tag("phase", "seat_lock_query").timer();
+        long seatLockCallsBefore = seatLockTimer == null ? 0 : seatLockTimer.count();
+        Timer seatLockHoldTimer = meterRegistry.find("reservation.creation.seat_lock_hold")
+                .tag("outcome", "committed").timer();
+        long seatLockHoldCallsBefore = seatLockHoldTimer == null ? 0 : seatLockHoldTimer.count();
+        Timer memberReferenceTimer = meterRegistry.find("reservation.creation.phase")
+                .tag("phase", "member_reference").timer();
+        long memberReferenceCallsBefore = memberReferenceTimer == null ? 0 : memberReferenceTimer.count();
+
+        bookingService.preReserve(
+                fixture.member().getId(),
+                "reservation-lock-" + UUID.randomUUID(),
+                new ReservationRequest(fixture.performanceTime().getId(), List.of(fixture.seat().getId()))
+        );
+
+        Seat lockedSeat = seatRepository.findById(fixture.seat().getId()).orElseThrow();
+        assertThat(lockedSeat.getStatus()).isEqualTo(SeatStatus.LOCKED);
+        assertThat(lockedSeat.getVersion()).isEqualTo(1L);
+        assertThat(meterRegistry.find("reservation.creation.transaction")
+                .tag("outcome", "committed").timer().count()).isEqualTo(committedTransactionsBefore + 1);
+        assertThat(meterRegistry.find("reservation.creation.phase")
+                .tag("phase", "seat_lock_query").timer().count()).isEqualTo(seatLockCallsBefore + 1);
+        assertThat(meterRegistry.find("reservation.creation.seat_lock_hold")
+                .tag("outcome", "committed").timer().count()).isEqualTo(seatLockHoldCallsBefore + 1);
+        assertThat(meterRegistry.find("reservation.creation.phase")
+                .tag("phase", "member_reference").timer().count()).isEqualTo(memberReferenceCallsBefore + 1);
+    }
+
+    @Test
+    void 여러_좌석을_선점하면_모든_좌석이_예약에_연결된다() {
+        Fixture fixture = createFixture();
+        Seat secondSeat = createSecondSeat(fixture);
+
+        ReservationResponse reservation = bookingService.preReserve(
+                fixture.member().getId(),
+                "bulk-reserved-seats-" + UUID.randomUUID(),
+                new ReservationRequest(fixture.performanceTime().getId(),
+                        List.of(fixture.seat().getId(), secondSeat.getId()))
+        );
+
+        ReservationDetailResponse detail = reservationQueryService.find(
+                fixture.member().getId(), reservation.id());
+
+        assertThat(detail.seats()).extracting(seat -> seat.id())
+                .containsExactly(fixture.seat().getId(), secondSeat.getId());
+        assertThat(seatRepository.findAllById(List.of(fixture.seat().getId(), secondSeat.getId())))
+                .allMatch(seat -> seat.getStatus() == SeatStatus.LOCKED && seat.getVersion() == 1L);
+    }
+
+    @Test
+    void 여러_좌석_중_하나라도_이미_선점되었으면_예약_전체를_롤백한다() {
+        Fixture fixture = createFixture();
+        Seat availableSeat = createSecondSeat(fixture);
+        bookingService.preReserve(
+                fixture.member().getId(),
+                "first-claim-" + UUID.randomUUID(),
+                new ReservationRequest(fixture.performanceTime().getId(), List.of(fixture.seat().getId()))
+        );
+        long reservationsBeforeConflict = reservationRepository.count();
+
+        assertThatThrownBy(() -> bookingService.preReserve(
+                createMember().getId(),
+                "partial-claim-" + UUID.randomUUID(),
+                new ReservationRequest(fixture.performanceTime().getId(),
+                        List.of(fixture.seat().getId(), availableSeat.getId()))
+        ))
+                .isInstanceOf(BusinessException.class)
+                .extracting("code")
+                .isEqualTo("SEAT_UNAVAILABLE");
+
+        Seat unchangedSeat = seatRepository.findById(availableSeat.getId()).orElseThrow();
+        assertThat(unchangedSeat.getStatus()).isEqualTo(SeatStatus.AVAILABLE);
+        assertThat(unchangedSeat.getVersion()).isEqualTo(0L);
+        assertThat(reservationRepository.count()).isEqualTo(reservationsBeforeConflict);
     }
 
     @Test
