@@ -1,0 +1,39 @@
+{
+  "insertFailureHttpStatus": 403,
+  "insertFailurePreservedState": [
+    "PENDING_PAYMENT",
+    "READY",
+    "LOCKED"
+  ],
+  "insertRecovery": {
+    "eventId": "00e170e8-a1e3-4202-920f-e37c08efa51e",
+    "status": "PUBLISHED",
+    "attempts": 1,
+    "failure": "-",
+    "lease": "-"
+  },
+  "afterAckButStateUpdateFailed": {
+    "eventId": "5fa165fe-e808-416b-85b9-34b94c4d34f2",
+    "status": "PROCESSING",
+    "attempts": 1,
+    "failure": "-",
+    "lease": "2026-12-05 03:44:24.947791"
+  },
+  "afterLeaseRetry": {
+    "eventId": "5fa165fe-e808-416b-85b9-34b94c4d34f2",
+    "status": "PUBLISHED",
+    "attempts": 2,
+    "failure": "-",
+    "lease": "-"
+  },
+  "acceptedOnce": [
+    {
+      "eventId": "5fa165fe-e808-416b-85b9-34b94c4d34f2",
+      "reservationId": 7,
+      "atUnixMs": 1796442254978,
+      "elapsedMs": 0.047,
+      "duplicate": false,
+      "status": 202
+    }
+  ]
+}

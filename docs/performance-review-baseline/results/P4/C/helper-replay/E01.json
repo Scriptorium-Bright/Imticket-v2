@@ -1,0 +1,200 @@
+{
+  "comparisons": [
+    {
+      "baseline_run": "A",
+      "candidate_run": "B",
+      "metrics": [
+        {
+          "absolute_change": -21210.0,
+          "baseline": 21533.0,
+          "candidate": 323.0,
+          "metric": "join_p95",
+          "percent_change": -98.49997677982631,
+          "statistic": "p95",
+          "unit": "ms"
+        },
+        {
+          "absolute_change": -6071.0,
+          "baseline": 10677.0,
+          "candidate": 4606.0,
+          "metric": "payment_p95",
+          "percent_change": -56.86054135056664,
+          "statistic": "p95",
+          "unit": "ms"
+        },
+        {
+          "absolute_change": -79791.0,
+          "baseline": 153974.0,
+          "candidate": 74183.0,
+          "metric": "queue_wait_p95",
+          "percent_change": -51.82108667697144,
+          "statistic": "p95",
+          "unit": "ms"
+        },
+        {
+          "absolute_change": -2740.0,
+          "baseline": 6011.0,
+          "candidate": 3271.0,
+          "metric": "seat_read_p95",
+          "percent_change": -45.583097654300445,
+          "statistic": "p95",
+          "unit": "ms"
+        },
+        {
+          "absolute_change": -5195.0,
+          "baseline": 9634.0,
+          "candidate": 4439.0,
+          "metric": "seat_reserve_p95",
+          "percent_change": -53.9236039028441,
+          "statistic": "p95",
+          "unit": "ms"
+        },
+        {
+          "absolute_change": -7533.0,
+          "baseline": 8661.0,
+          "candidate": 1128.0,
+          "metric": "status_p95",
+          "percent_change": -86.97609975753377,
+          "statistic": "p95",
+          "unit": "ms"
+        }
+      ],
+      "note": "change is descriptive; direction and causality are not inferred"
+    }
+  ],
+  "config_differences": [
+    {
+      "baseline_run": "A",
+      "candidate_run": "B",
+      "changed": [
+        {
+          "baseline": 25,
+          "candidate": 300,
+          "key": "admission_per_s"
+        },
+        {
+          "baseline": 2,
+          "candidate": null,
+          "key": "app_cpu_vcpu_limit"
+        },
+        {
+          "baseline": 1.25,
+          "candidate": null,
+          "key": "mysql_cpu_vcpu_limit"
+        }
+      ],
+      "config_equal": false
+    }
+  ],
+  "histograms": [],
+  "limitations": [
+    "Run-level percentiles are not pooled across runs.",
+    "Summary-only SLO checks do not provide event-level SLI ratios.",
+    "Observed differences and config changes do not prove causality.",
+    "No missing samples, events, or metrics are imputed."
+  ],
+  "reconciliations": [],
+  "reported_value_checks": [],
+  "run_summaries": [
+    {
+      "config": {
+        "active_permits": 200,
+        "admission_per_s": 25,
+        "app_cpu_vcpu_limit": 2,
+        "load_path": "ssh-tunnel-12",
+        "mysql_cpu_vcpu_limit": 1.25
+      },
+      "counters": {},
+      "id": "A",
+      "metrics": {
+        "join_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 21533.0
+        },
+        "payment_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 10677.0
+        },
+        "queue_wait_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 153974.0
+        },
+        "seat_read_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 6011.0
+        },
+        "seat_reserve_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 9634.0
+        },
+        "status_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 8661.0
+        }
+      }
+    },
+    {
+      "config": {
+        "active_permits": 200,
+        "admission_per_s": 300,
+        "app_cpu_vcpu_limit": null,
+        "load_path": "ssh-tunnel-12",
+        "mysql_cpu_vcpu_limit": null
+      },
+      "counters": {},
+      "id": "B",
+      "metrics": {
+        "join_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 323.0
+        },
+        "payment_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 4606.0
+        },
+        "queue_wait_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 74183.0
+        },
+        "seat_read_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 3271.0
+        },
+        "seat_reserve_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 4439.0
+        },
+        "status_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 1128.0
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "slo_checks": []
+}

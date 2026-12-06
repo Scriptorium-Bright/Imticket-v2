@@ -1,0 +1,13 @@
+2026-12-05T17:18:46Z
+name	consumers	messages_ready	messages_unacknowledged
+notification.email.in-app	3	0	0
+notification.email	1	0	1
+notification.email.sms.dlq	0	1	0
+notification.email.bulk	3	15146	30
+notification.email.in-app.dlq	0	0	0
+notification.email.sms	3	0	0
+notification.email.dlq	0	1	0
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 5.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.5257399103139013

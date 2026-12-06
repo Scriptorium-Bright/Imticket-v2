@@ -1,0 +1,43 @@
+{
+  "version": "1.0-draft",
+  "rollingWindowDays": 28,
+  "booking": {
+    "normal": {
+      "arrivalPerSecond": 8,
+      "correctResponseMinimum": 0.999,
+      "droppedIterationsMaximum": 0,
+      "latencyMs": {
+        "seat-map": {"p95": 100, "p99": 300},
+        "pre-reserve": {"p95": 100, "p99": 300},
+        "payment-verify": {"p95": 200, "p99": 500}
+      }
+    },
+    "peak": {
+      "concurrentJourneyStarts": 3000,
+      "seatCount": 1500,
+      "correctResponseMinimum": 0.999,
+      "droppedIterationsMaximum": 0,
+      "latencyMs": {
+        "seat-map": {"p95": 500, "p99": 1000},
+        "pre-reserve": {"p95": 500, "p99": 1000},
+        "payment-verify": {"p95": 1000, "p99": 2000}
+      }
+    }
+  },
+  "admission": {
+    "joinLatencyMs": {"p95": 500},
+    "statusLatencyMs": {"p95": 200, "p99": 1000},
+    "admitOrSoldOutSeconds": {"p95": 120},
+    "invariantViolationsMaximum": 0
+  },
+  "notification": {
+    "confirmation": {"acceptanceSeconds": {"p95": 10, "p99": 60}, "finalAcceptanceMinimum": 0.999},
+    "bulk": {"acceptanceSeconds": {"p95": 300, "p99": 600}, "finalAcceptanceMinimum": 0.999},
+    "bulkNormalEventsPerSecond": 300,
+    "bulkBurstEventsPerSecond": 1000,
+    "bulkBurstSeconds": 40,
+    "lostEventsMaximum": 0,
+    "duplicateAcceptanceMaximum": 0
+  },
+  "dataIntegrityViolationsMaximum": 0
+}

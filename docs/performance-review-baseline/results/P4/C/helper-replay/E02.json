@@ -1,0 +1,237 @@
+{
+  "comparisons": [
+    {
+      "baseline_run": "pool-30-valid-summary",
+      "candidate_run": "pool-60-valid-summary",
+      "metrics": [
+        {
+          "absolute_change": 61.20000000000002,
+          "baseline": 139.7,
+          "candidate": 200.9,
+          "metric": "lock_to_commit_p95",
+          "percent_change": 43.80816034359343,
+          "statistic": "p95",
+          "unit": "ms"
+        },
+        {
+          "absolute_change": 76.5,
+          "baseline": 175.6,
+          "candidate": 252.1,
+          "metric": "transaction_p95",
+          "percent_change": 43.56492027334852,
+          "statistic": "p95",
+          "unit": "ms"
+        },
+        {
+          "absolute_change": -207.0,
+          "baseline": 1153.0,
+          "candidate": 946.0,
+          "metric": "reserve_api_p95",
+          "percent_change": -17.95316565481353,
+          "statistic": "p95",
+          "unit": "ms"
+        }
+      ],
+      "note": "change is descriptive; direction and causality are not inferred"
+    }
+  ],
+  "config_differences": [
+    {
+      "baseline_run": "pool-30-valid-summary",
+      "candidate_run": "pool-45-valid-summary",
+      "changed": [
+        {
+          "baseline": 30,
+          "candidate": 45,
+          "key": "hikari_max_pool"
+        }
+      ],
+      "config_equal": false
+    },
+    {
+      "baseline_run": "pool-30-valid-summary",
+      "candidate_run": "pool-60-valid-summary",
+      "changed": [
+        {
+          "baseline": 30,
+          "candidate": 60,
+          "key": "hikari_max_pool"
+        }
+      ],
+      "config_equal": false
+    },
+    {
+      "baseline_run": "pool-30-valid-summary",
+      "candidate_run": "pool-60-cold-start-attempt-excluded",
+      "changed": [
+        {
+          "baseline": null,
+          "candidate": true,
+          "key": "cold_start"
+        },
+        {
+          "baseline": 30,
+          "candidate": 60,
+          "key": "hikari_max_pool"
+        },
+        {
+          "baseline": "median-of-3-valid-runs",
+          "candidate": null,
+          "key": "summary"
+        },
+        {
+          "baseline": null,
+          "candidate": false,
+          "key": "valid_measurement"
+        }
+      ],
+      "config_equal": false
+    }
+  ],
+  "histograms": [],
+  "limitations": [
+    "Run-level percentiles are not pooled across runs.",
+    "Summary-only SLO checks do not provide event-level SLI ratios.",
+    "Observed differences and config changes do not prove causality.",
+    "No missing samples, events, or metrics are imputed."
+  ],
+  "reconciliations": [],
+  "reported_value_checks": [],
+  "run_summaries": [
+    {
+      "config": {
+        "hikari_max_pool": 30,
+        "summary": "median-of-3-valid-runs"
+      },
+      "counters": {},
+      "id": "pool-30-valid-summary",
+      "metrics": {
+        "hikari_acquire_avg": {
+          "source": "reported_run_statistic",
+          "statistic": "avg",
+          "unit": "ms",
+          "value": 119.4
+        },
+        "lock_to_commit_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 139.7
+        },
+        "pending_max": {
+          "source": "reported_run_statistic",
+          "statistic": "max",
+          "unit": "count",
+          "value": 96.0
+        },
+        "reserve_api_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 1153.0
+        },
+        "transaction_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 175.6
+        }
+      }
+    },
+    {
+      "config": {
+        "hikari_max_pool": 45,
+        "summary": "median-of-3-valid-runs"
+      },
+      "counters": {},
+      "id": "pool-45-valid-summary",
+      "metrics": {
+        "hikari_acquire_avg": {
+          "source": "reported_run_statistic",
+          "statistic": "avg",
+          "unit": "ms",
+          "value": 51.9
+        },
+        "lock_to_commit_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 189.6
+        },
+        "pending_max": {
+          "source": "reported_run_statistic",
+          "statistic": "max",
+          "unit": "count",
+          "value": 62.0
+        },
+        "reserve_api_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 1169.0
+        },
+        "transaction_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 233.3
+        }
+      }
+    },
+    {
+      "config": {
+        "hikari_max_pool": 60,
+        "summary": "median-of-3-valid-runs"
+      },
+      "counters": {},
+      "id": "pool-60-valid-summary",
+      "metrics": {
+        "hikari_acquire_avg": {
+          "source": "reported_run_statistic",
+          "statistic": "avg",
+          "unit": "ms",
+          "value": 11.0
+        },
+        "lock_to_commit_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 200.9
+        },
+        "pending_max": {
+          "source": "reported_run_statistic",
+          "statistic": "max",
+          "unit": "count",
+          "value": 3.0
+        },
+        "reserve_api_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 946.0
+        },
+        "transaction_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 252.1
+        }
+      }
+    },
+    {
+      "config": {
+        "cold_start": true,
+        "hikari_max_pool": 60,
+        "valid_measurement": false
+      },
+      "counters": {
+        "hikari_timeout": 5,
+        "reserved_seats": 1497
+      },
+      "id": "pool-60-cold-start-attempt-excluded",
+      "metrics": {}
+    }
+  ],
+  "schema_version": 1,
+  "slo_checks": []
+}

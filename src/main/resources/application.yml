@@ -1,0 +1,152 @@
+spring:
+  application:
+    name: imticket-v2
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/imticket?serverTimezone=UTC&characterEncoding=UTF-8}
+    username: ${DB_USERNAME:imticket}
+    password: ${DB_PASSWORD:imticket}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:30}
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+      connection-timeout: ${DB_CONNECTION_TIMEOUT_MS:3000}
+      connection-init-sql: ${DB_HIKARI_CONNECTION_INIT_SQL:SET SESSION innodb_lock_wait_timeout = 3}
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:imticket}
+    password: ${RABBITMQ_PASSWORD:imticket}
+    connection-timeout: ${RABBITMQ_CONNECTION_TIMEOUT:3s}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    listener:
+      simple:
+        acknowledge-mode: manual
+        concurrency: ${NOTIFICATION_CONSUMER_CONCURRENCY:3}
+        max-concurrency: ${NOTIFICATION_CONSUMER_CONCURRENCY:3}
+        prefetch: ${NOTIFICATION_CONSUMER_PREFETCH:10}
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    properties:
+      mail.smtp.auth: false
+      mail.smtp.starttls.enable: false
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: ${SERVER_PORT:8080}
+  tomcat:
+    mbeanregistry:
+      enabled: true
+    threads:
+      max: ${TOMCAT_MAX_THREADS:200}
+      min-spare: ${TOMCAT_MIN_SPARE_THREADS:10}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+        jvm.gc.pause: true
+        "reservation.creation.transaction": true
+        "reservation.creation.phase": true
+        "reservation.creation.seat_lock_hold": true
+        "notification.outbox": true
+        "notification.publisher": true
+        "notification.consumer": true
+        "hikaricp.connections.acquire": true
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:imticket-v2-local-secret-key-change-me-2026}
+    access-token-ttl: ${JWT_ACCESS_TOKEN_TTL:2h}
+
+reservation:
+  hold-duration: ${RESERVATION_HOLD_DURATION:7m}
+  optimization:
+    bulk-seat-status: ${RESERVATION_BULK_SEAT_STATUS:false}
+    bulk-reserved-seats: ${RESERVATION_BULK_RESERVED_SEATS:false}
+  expiration:
+    scheduler-enabled: ${RESERVATION_EXPIRATION_SCHEDULER_ENABLED:true}
+    fixed-delay: ${RESERVATION_EXPIRATION_FIXED_DELAY:30s}
+
+payment:
+  gateway:
+    provider: ${PAYMENT_GATEWAY_PROVIDER:fake}
+
+notification:
+  enabled: ${NOTIFICATION_ENABLED:true}
+  outbox:
+    relay-enabled: ${NOTIFICATION_OUTBOX_RELAY_ENABLED:true}
+    batch-size: ${NOTIFICATION_OUTBOX_BATCH_SIZE:16}
+    poll-delay: ${NOTIFICATION_OUTBOX_POLL_DELAY:250ms}
+    lease: ${NOTIFICATION_OUTBOX_LEASE:60s}
+    confirm-timeout: ${NOTIFICATION_OUTBOX_CONFIRM_TIMEOUT:2s}
+    routing-key: ${NOTIFICATION_OUTBOX_ROUTING_KEY:${notification.routing-key}}
+  exchange: ${NOTIFICATION_EXCHANGE:notification.events}
+  queue: ${NOTIFICATION_EMAIL_QUEUE:notification.email}
+  routing-key: ${NOTIFICATION_EMAIL_ROUTING_KEY:reservation.confirmed}
+  dead-letter-exchange: ${NOTIFICATION_DEAD_LETTER_EXCHANGE:notification.dlx}
+  dead-letter-queue: ${NOTIFICATION_EMAIL_DLQ:notification.email.dlq}
+  dead-letter-routing-key: ${NOTIFICATION_EMAIL_DLX_ROUTING_KEY:reservation.confirmed.failed}
+  in-app:
+    queue: ${NOTIFICATION_IN_APP_QUEUE:${notification.queue}.in-app}
+    routing-key: ${NOTIFICATION_IN_APP_ROUTING_KEY:notification.in-app}
+    dead-letter-queue: ${NOTIFICATION_IN_APP_DLQ:${notification.in-app.queue}.dlq}
+    dead-letter-routing-key: notification.in-app.failed
+    schedule-poll-delay: ${NOTIFICATION_SCHEDULE_POLL_DELAY:1s}
+  sms:
+    queue: ${NOTIFICATION_SMS_QUEUE:${notification.queue}.sms}
+    dead-letter-queue: ${NOTIFICATION_SMS_DLQ:${notification.sms.queue}.dlq}
+    dead-letter-routing-key: reservation.confirmed.sms.failed
+    gateway: ${NOTIFICATION_SMS_GATEWAY:fake}
+    http:
+      url: ${NOTIFICATION_SMS_HTTP_GATEWAY_URL:http://localhost:18182/send}
+      timeout-ms: ${NOTIFICATION_SMS_HTTP_GATEWAY_TIMEOUT_MS:10000}
+      idempotency-supported: ${NOTIFICATION_SMS_HTTP_GATEWAY_IDEMPOTENCY_SUPPORTED:false}
+  email:
+    confirmation-concurrency: ${NOTIFICATION_CONFIRMATION_EMAIL_CONCURRENCY:${spring.rabbitmq.listener.simple.concurrency}}
+    bulk:
+      queue: ${NOTIFICATION_BULK_EMAIL_QUEUE:${notification.queue}.bulk}
+      routing-key: ${NOTIFICATION_BULK_EMAIL_ROUTING_KEY:notification.bulk}
+      concurrency: ${NOTIFICATION_BULK_EMAIL_CONCURRENCY:2}
+    gateway: ${NOTIFICATION_EMAIL_GATEWAY:fake}
+    recipient: ${NOTIFICATION_TEST_RECIPIENT:notification-test@example.test}
+    test-recipient-enabled: ${NOTIFICATION_EMAIL_TEST_RECIPIENT_ENABLED:false}
+    from: ${NOTIFICATION_EMAIL_FROM:notifications@imticket.local}
+    fake-delay-ms: ${NOTIFICATION_FAKE_DELAY_MS:0}
+    fake-fail: ${NOTIFICATION_FAKE_FAIL:false}
+    delivery:
+      lease: ${NOTIFICATION_EMAIL_DELIVERY_LEASE:60s}
+      max-attempts: ${NOTIFICATION_EMAIL_DELIVERY_MAX_ATTEMPTS:3}
+      poll-delay: ${NOTIFICATION_EMAIL_DELIVERY_POLL_DELAY:250ms}
+    http:
+      url: ${NOTIFICATION_HTTP_GATEWAY_URL:http://localhost:18181/send}
+      connect-timeout-ms: ${NOTIFICATION_HTTP_GATEWAY_CONNECT_TIMEOUT_MS:2000}
+      timeout-ms: ${NOTIFICATION_HTTP_GATEWAY_TIMEOUT_MS:10000}
+      idempotency-supported: ${NOTIFICATION_HTTP_GATEWAY_IDEMPOTENCY_SUPPORTED:false}
+
+portone:
+  api-secret: ${PORTONE_API_SECRET:}
+  api-base-url: ${PORTONE_API_BASE_URL:https://api.portone.io}

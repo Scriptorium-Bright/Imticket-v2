@@ -1,0 +1,29 @@
+{
+  "observedAt": "2026-12-05T04:15:55.722346+09:00",
+  "suites": [
+    {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite": "org.example.ticket.notification.ReservationEmailBrokerE2ETest",
+      "cases": [
+        "one_hundred_confirmations_reconcile_and_replayed_events_do_not_send_again()",
+        "unroutable_publish_is_returned_separately_from_broker_confirm()",
+        "fresh_confirmation_is_confirmed_by_rabbitmq_and_captured_by_mailpit()"
+      ]
+    },
+    {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite": "org.example.ticket.notification.ReservationHttpLatencyBrokerE2ETest",
+      "cases": [
+        "payment_http_response_does_not_wait_for_three_second_email_gateway()"
+      ]
+    }
+  ],
+  "httpVerifyMs": 20,
+  "gatewayDelayMs": 3000
+}

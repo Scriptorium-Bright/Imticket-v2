@@ -1,0 +1,16 @@
+{
+  "failure": {
+    "eventId": "5e0ab723-0818-4a31-bfa3-d2f1d1698eca",
+    "status": "PENDING",
+    "attempts": 1,
+    "failure": "SEND_ERROR",
+    "lease": "-"
+  },
+  "after": {
+    "eventId": "5e0ab723-0818-4a31-bfa3-d2f1d1698eca",
+    "status": "PUBLISHED",
+    "attempts": 2,
+    "failure": "-",
+    "lease": "-"
+  }
+}

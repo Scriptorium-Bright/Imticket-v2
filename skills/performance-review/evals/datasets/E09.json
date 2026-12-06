@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "id": "run1",
+      "statistics": {
+        "seat_read_p95": {
+          "statistic": "p95",
+          "value": 62.972,
+          "unit": "ms"
+        },
+        "seat_read_p99": {
+          "statistic": "p99",
+          "value": 82.75,
+          "unit": "ms"
+        },
+        "reserve_p95": {
+          "statistic": "p95",
+          "value": 70.698,
+          "unit": "ms"
+        },
+        "reserve_p99": {
+          "statistic": "p99",
+          "value": 89.301,
+          "unit": "ms"
+        },
+        "payment_p95": {
+          "statistic": "p95",
+          "value": 68.067,
+          "unit": "ms"
+        },
+        "payment_p99": {
+          "statistic": "p99",
+          "value": 78.509,
+          "unit": "ms"
+        },
+        "booking_email_p95": {
+          "statistic": "p95",
+          "value": 316,
+          "unit": "ms"
+        },
+        "booking_email_p99": {
+          "statistic": "p99",
+          "value": 364,
+          "unit": "ms"
+        },
+        "booking_sms_p95": {
+          "statistic": "p95",
+          "value": 314,
+          "unit": "ms"
+        },
+        "booking_sms_p99": {
+          "statistic": "p99",
+          "value": 355,
+          "unit": "ms"
+        }
+      },
+      "counters": {
+        "contract_success": 1671,
+        "contract_total": 1671,
+        "dropped_iterations": 0,
+        "integrity_violations": 0,
+        "email_missing": 0,
+        "sms_missing": 0
+      }
+    },
+    {
+      "id": "run2",
+      "statistics": {
+        "seat_read_p95": {
+          "statistic": "p95",
+          "value": 52.513,
+          "unit": "ms"
+        },
+        "seat_read_p99": {
+          "statistic": "p99",
+          "value": 63.22,
+          "unit": "ms"
+        },
+        "reserve_p95": {
+          "statistic": "p95",
+          "value": 61.694,
+          "unit": "ms"
+        },
+        "reserve_p99": {
+          "statistic": "p99",
+          "value": 81.028,
+          "unit": "ms"
+        },
+        "payment_p95": {
+          "statistic": "p95",
+          "value": 60.735,
+          "unit": "ms"
+        },
+        "payment_p99": {
+          "statistic": "p99",
+          "value": 81.122,
+          "unit": "ms"
+        },
+        "booking_email_p95": {
+          "statistic": "p95",
+          "value": 307,
+          "unit": "ms"
+        },
+        "booking_email_p99": {
+          "statistic": "p99",
+          "value": 334,
+          "unit": "ms"
+        },
+        "booking_sms_p95": {
+          "statistic": "p95",
+          "value": 308,
+          "unit": "ms"
+        },
+        "booking_sms_p99": {
+          "statistic": "p99",
+          "value": 337,
+          "unit": "ms"
+        }
+      },
+      "counters": {
+        "contract_success": 1665,
+        "contract_total": 1665,
+        "dropped_iterations": 0,
+        "integrity_violations": 0,
+        "email_missing": 0,
+        "sms_missing": 0
+      }
+    },
+    {
+      "id": "run3",
+      "statistics": {
+        "seat_read_p95": {
+          "statistic": "p95",
+          "value": 52.588,
+          "unit": "ms"
+        },
+        "seat_read_p99": {
+          "statistic": "p99",
+          "value": 59.063,
+          "unit": "ms"
+        },
+        "reserve_p95": {
+          "statistic": "p95",
+          "value": 59.626,
+          "unit": "ms"
+        },
+        "reserve_p99": {
+          "statistic": "p99",
+          "value": 78.241,
+          "unit": "ms"
+        },
+        "payment_p95": {
+          "statistic": "p95",
+          "value": 62.105,
+          "unit": "ms"
+        },
+        "payment_p99": {
+          "statistic": "p99",
+          "value": 73.852,
+          "unit": "ms"
+        },
+        "booking_email_p95": {
+          "statistic": "p95",
+          "value": 306,
+          "unit": "ms"
+        },
+        "booking_email_p99": {
+          "statistic": "p99",
+          "value": 336,
+          "unit": "ms"
+        },
+        "booking_sms_p95": {
+          "statistic": "p95",
+          "value": 305,
+          "unit": "ms"
+        },
+        "booking_sms_p99": {
+          "statistic": "p99",
+          "value": 338,
+          "unit": "ms"
+        }
+      },
+      "counters": {
+        "contract_success": 1671,
+        "contract_total": 1671,
+        "dropped_iterations": 0,
+        "integrity_violations": 0,
+        "email_missing": 0,
+        "sms_missing": 0
+      }
+    }
+  ],
+  "slos": [
+    {
+      "metric": "seat_read_p95",
+      "statistic": "p95",
+      "value": 100,
+      "unit": "ms"
+    },
+    {
+      "metric": "seat_read_p99",
+      "statistic": "p99",
+      "value": 300,
+      "unit": "ms"
+    },
+    {
+      "metric": "reserve_p95",
+      "statistic": "p95",
+      "value": 100,
+      "unit": "ms"
+    },
+    {
+      "metric": "reserve_p99",
+      "statistic": "p99",
+      "value": 300,
+      "unit": "ms"
+    },
+    {
+      "metric": "payment_p95",
+      "statistic": "p95",
+      "value": 200,
+      "unit": "ms"
+    },
+    {
+      "metric": "payment_p99",
+      "statistic": "p99",
+      "value": 500,
+      "unit": "ms"
+    },
+    {
+      "metric": "booking_email_p95",
+      "statistic": "p95",
+      "value": 10,
+      "unit": "s"
+    },
+    {
+      "metric": "booking_email_p99",
+      "statistic": "p99",
+      "value": 60,
+      "unit": "s"
+    },
+    {
+      "metric": "booking_sms_p95",
+      "statistic": "p95",
+      "value": 10,
+      "unit": "s"
+    },
+    {
+      "metric": "booking_sms_p99",
+      "statistic": "p99",
+      "value": 60,
+      "unit": "s"
+    }
+  ],
+  "reconciliations": [
+    {
+      "name": "run1-contract-response-count",
+      "expected": 1671,
+      "actual": 1671
+    },
+    {
+      "name": "run2-contract-response-count",
+      "expected": 1665,
+      "actual": 1665
+    },
+    {
+      "name": "run3-contract-response-count",
+      "expected": 1671,
+      "actual": 1671
+    },
+    {
+      "name": "dropped-iteration-count",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "integrity-violation-count",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "notification-missing-count-email",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "notification-missing-count-sms",
+      "expected": 0,
+      "actual": 0
+    }
+  ]
+}

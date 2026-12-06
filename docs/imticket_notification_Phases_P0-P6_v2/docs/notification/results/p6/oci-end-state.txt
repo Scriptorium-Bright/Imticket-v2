@@ -1,0 +1,20 @@
+notification.email.in-app	0	0
+notification.email	0	0
+notification.email.sms.dlq	0	0
+notification.email.in-app.dlq	0	0
+notification.email.sms	0	0
+notification.email.dlq	0	0
+imticket-p6-nginx
+imticket-p6-app
+imticket-p6-queue
+imticket-p6-queue2
+imticket-p6-redis
+imticket-p6-rabbitmq
+imticket-p6-mysql
+imticket-p6-nginx Exited (0) 10 seconds ago
+imticket-p6-app Exited (143) 8 seconds ago
+imticket-p6-queue2 Exited (137) Less than a second ago
+imticket-p6-queue Exited (137) Less than a second ago
+imticket-p6-redis Exited (0) 10 seconds ago
+imticket-p6-rabbitmq Exited (0) 9 seconds ago
+imticket-p6-mysql Exited (0) 6 seconds ago

@@ -1,0 +1,218 @@
+{
+  "audit": {
+    "integrityPassed": true,
+    "bookingConfirmedApplied": 237,
+    "gatewayBookingEvents": 237,
+    "smsAccepted": 237,
+    "inboxConfirmations": 237,
+    "reservedSeats": 329,
+    "capacity": 1000,
+    "k6ConfirmedSeats": 329,
+    "journeyStarts": 320,
+    "journeyFinished": 320,
+    "violations": [],
+    "missingAppliedPayment": 0,
+    "seatViolations": 0,
+    "bulkAccepted": 40000,
+    "bulkSent": 40000,
+    "k6SystemFailures": 0,
+    "queueAdmissions": 0,
+    "queueSystemFailures": 0,
+    "bookingTps": 5.883083033387117,
+    "bookingStartMs": 1796491112172,
+    "bookingEndMs": 1796491152457
+  },
+  "durationsMs": {
+    "seat-map": {
+      "p50": 44.106,
+      "p95": 84.421,
+      "p99": 112.473,
+      "count": 320
+    },
+    "selection-summary": {
+      "p50": 36.53,
+      "p95": 60.674,
+      "p99": 75.451,
+      "count": 320
+    },
+    "pre-reserve": {
+      "p50": 64.747,
+      "p95": 116.222,
+      "p99": 142.492,
+      "count": 320
+    },
+    "payment-prepare": {
+      "p50": 51.138,
+      "p95": 92.518,
+      "p99": 124.551,
+      "count": 237
+    },
+    "payment-verify": {
+      "p50": 61.766,
+      "p95": 118.056,
+      "p99": 153.96,
+      "count": 237
+    },
+    "reservation-detail": {
+      "p50": 36.527,
+      "p95": 68.135,
+      "p99": 96.193,
+      "count": 237
+    }
+  },
+  "drain": {
+    "finished": true,
+    "atMs": 1796491411598
+  },
+  "prerequisites": {
+    "k6ExitCode": 0,
+    "bulkRoutingKey": "notification.bulk",
+    "bulkOverlapFraction": 0.998675
+  },
+  "bookingSlo": {
+    "run": "baseline",
+    "bookingStatus": "fail",
+    "bookingLatencyMs": {
+      "seat-map": {
+        "p95": {
+          "limit": 100,
+          "good": 314,
+          "total": 320,
+          "status": "pass"
+        },
+        "p99": {
+          "limit": 300,
+          "good": 320,
+          "total": 320,
+          "status": "pass"
+        }
+      },
+      "pre-reserve": {
+        "p95": {
+          "limit": 100,
+          "good": 274,
+          "total": 320,
+          "status": "fail"
+        },
+        "p99": {
+          "limit": 300,
+          "good": 320,
+          "total": 320,
+          "status": "pass"
+        }
+      },
+      "payment-verify": {
+        "p95": {
+          "limit": 200,
+          "good": 237,
+          "total": 237,
+          "status": "pass"
+        },
+        "p99": {
+          "limit": 500,
+          "good": 237,
+          "total": 237,
+          "status": "pass"
+        }
+      }
+    },
+    "correctResponses": {
+      "good": 1671,
+      "total": 1671,
+      "status": "pass"
+    },
+    "droppedIterations": {
+      "count": 0,
+      "status": "pass"
+    },
+    "confirmation": {
+      "status": "pass",
+      "latencySeconds": {
+        "p95": {
+          "limit": 10,
+          "good": 237,
+          "total": 237,
+          "status": "pass"
+        },
+        "p99": {
+          "limit": 60,
+          "good": 237,
+          "total": 237,
+          "status": "pass"
+        }
+      },
+      "accepted": 237,
+      "expected": 237,
+      "boundary": "event creation before commit to first gateway acceptance"
+    },
+    "integrity": {
+      "status": "pass"
+    }
+  },
+  "email": {
+    "status": "pass",
+    "quantilesMs": {
+      "p50": 271,
+      "p95": 438,
+      "p99": 525
+    },
+    "withinTarget": {
+      "p95": 237,
+      "p99": 237
+    },
+    "accepted": 237,
+    "expected": 237,
+    "boundary": "delivery ACCEPTED commit, following test gateway return"
+  },
+  "sms": {
+    "status": "pass",
+    "quantilesMs": {
+      "p50": 247,
+      "p95": 437,
+      "p99": 478
+    },
+    "withinTarget": {
+      "p95": 237,
+      "p99": 237
+    },
+    "accepted": 237,
+    "expected": 237,
+    "boundary": "delivery ACCEPTED commit, following test gateway return"
+  },
+  "bulk": {
+    "status": "pass",
+    "quantilesMs": {
+      "p50": 140194,
+      "p95": 246201,
+      "p99": 255652
+    },
+    "withinTarget": {
+      "p95": 40000,
+      "p99": 40000
+    },
+    "accepted": 40000,
+    "expected": 40000,
+    "boundary": "delivery ACCEPTED commit, following test gateway return"
+  },
+  "brokerSampleCount": 278,
+  "queuePeak": {
+    "ready": {
+      "notification.email": 0,
+      "notification.email.sms.dlq": 1,
+      "notification.email.dlq": 1,
+      "notification.email.in-app.dlq": 0,
+      "notification.email.sms": 0,
+      "notification.email.in-app": 0,
+      "notification.email.bulk": 36869
+    },
+    "unacked": {
+      "notification.email": 0,
+      "notification.email.sms.dlq": 0,
+      "notification.email.dlq": 0,
+      "notification.email.in-app.dlq": 0,
+      "notification.email.sms": 0,
+      "notification.email.in-app": 0,
+      "notification.email.bulk": 30
+    }
+  }
+}

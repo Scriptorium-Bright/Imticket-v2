@@ -1,0 +1,27 @@
+{
+  "scheduledExpiry": {
+    "reservationState": [
+      "EXPIRED",
+      "READY",
+      "AVAILABLE"
+    ],
+    "event": "88950c73-a31a-4ea2-a451-caae1b280569",
+    "subscribedInbox": 1,
+    "unsubscribedInbox": 0,
+    "afterReplay": 1
+  },
+  "latePayment": {
+    "reservationState": [
+      "EXPIRED",
+      "REFUND_PENDING",
+      "AVAILABLE"
+    ],
+    "refundInbox": 1,
+    "unsubscribedBeforeConsume": 0,
+    "activeSubscriber": 1
+  },
+  "returnedThenLocked": {
+    "event": "1c7e3d52-01a6-4598-9f7c-daa727ffdeee",
+    "inboxCount": 0
+  }
+}

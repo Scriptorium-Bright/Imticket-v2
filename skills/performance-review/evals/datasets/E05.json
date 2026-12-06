@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "id": "per-row",
+      "config": {
+        "outbox_completion_mode": "per-row"
+      },
+      "statistics": {
+        "completion_tx_count": {
+          "statistic": "count",
+          "value": 896,
+          "unit": "count"
+        },
+        "completion_write_cumulative": {
+          "statistic": "sum",
+          "value": 63.2,
+          "unit": "s"
+        },
+        "created_to_published_record_p95": {
+          "statistic": "p95",
+          "value": 52.919,
+          "unit": "s"
+        },
+        "published_record_to_first_delivery_p95": {
+          "statistic": "p95",
+          "value": 51.112,
+          "unit": "s"
+        },
+        "email_e2e_p95": {
+          "statistic": "p95",
+          "value": 85.046,
+          "unit": "s"
+        },
+        "reserve_api_p95": {
+          "statistic": "p95",
+          "value": 2.174,
+          "unit": "s"
+        },
+        "ready_sample_max": {
+          "statistic": "max",
+          "value": 454,
+          "unit": "count"
+        }
+      },
+      "counters": {
+        "journeys_completed": 3000,
+        "seats_sold": 1500,
+        "api_system_errors": 0
+      }
+    },
+    {
+      "id": "batch",
+      "config": {
+        "outbox_completion_mode": "batch"
+      },
+      "statistics": {
+        "completion_tx_count": {
+          "statistic": "count",
+          "value": 60,
+          "unit": "count"
+        },
+        "completion_write_cumulative": {
+          "statistic": "sum",
+          "value": 28.416,
+          "unit": "s"
+        },
+        "created_to_published_record_p95": {
+          "statistic": "p95",
+          "value": 24.244,
+          "unit": "s"
+        },
+        "published_record_to_first_delivery_p95": {
+          "statistic": "p95",
+          "value": 77.326,
+          "unit": "s"
+        },
+        "email_e2e_p95": {
+          "statistic": "p95",
+          "value": 95.757,
+          "unit": "s"
+        },
+        "reserve_api_p95": {
+          "statistic": "p95",
+          "value": 2.636,
+          "unit": "s"
+        },
+        "ready_sample_max": {
+          "statistic": "max",
+          "value": 691,
+          "unit": "count"
+        }
+      },
+      "counters": {
+        "journeys_completed": 3000,
+        "seats_sold": 1500,
+        "api_system_errors": 0
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "baseline_run": "per-row",
+      "candidate_run": "batch",
+      "statistic": "p95",
+      "metrics": [
+        "created_to_published_record_p95",
+        "published_record_to_first_delivery_p95",
+        "email_e2e_p95",
+        "reserve_api_p95"
+      ]
+    }
+  ]
+}

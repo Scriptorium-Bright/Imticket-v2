@@ -1,0 +1,47 @@
+{
+  "eventId": "6ad7a9f4-2241-457b-8212-fd539e4ec5dd",
+  "container": "imticket-notify-p4-rabbitmq",
+  "queueBefore": {
+    "count": 1,
+    "first": {
+      "eventId": "6ad7a9f4-2241-457b-8212-fd539e4ec5dd",
+      "eventType": "RESERVATION_CONFIRMED",
+      "eventVersion": 1,
+      "reservationId": 16,
+      "memberId": 4,
+      "occurredAt": 1796444468.775918
+    }
+  },
+  "queueAfter": {
+    "count": 1,
+    "first": {
+      "eventId": "6ad7a9f4-2241-457b-8212-fd539e4ec5dd",
+      "eventType": "RESERVATION_CONFIRMED",
+      "eventVersion": 1,
+      "reservationId": 16,
+      "memberId": 4,
+      "occurredAt": 1796444468.775918
+    }
+  },
+  "gateway": [
+    {
+      "eventId": "6ad7a9f4-2241-457b-8212-fd539e4ec5dd",
+      "reservationId": 16,
+      "atUnixMs": 1796444485771,
+      "elapsedMs": 0.742,
+      "duplicate": false,
+      "accepted": true,
+      "status": 202,
+      "attempt": 1,
+      "fault": null
+    }
+  ],
+  "delivery": {
+    "status": "ACCEPTED",
+    "attempts": 1,
+    "failure": "-",
+    "nextActionMs": 0,
+    "deadLetterPending": false,
+    "providerMessageId": "fake-6ad7a9f4-2241-457b-8212-fd539e4ec5dd"
+  }
+}

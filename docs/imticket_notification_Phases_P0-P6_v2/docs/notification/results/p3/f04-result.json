@@ -1,0 +1,72 @@
+{
+  "barrier": {
+    "eventId": "03fce943-c7cc-4da9-9e10-7fe10af6b5de",
+    "reservationId": 410,
+    "atUnixMs": 1796440466820
+  },
+  "paymentOrderId": 410,
+  "seatId": 6002,
+  "databaseBeforeKill": [
+    "CONFIRMED",
+    "APPLIED",
+    "RESERVED"
+  ],
+  "queueBeforeKill": [
+    "notification.email.bulk.dlq\t0\t0",
+    "notification.email\t0\t0",
+    "notification.email.bulk\t0\t0",
+    "notification.email.dlq\t0\t0"
+  ],
+  "killedAtMs": 1796440467864,
+  "exitCode": 137,
+  "firstVerify": [
+    "CONFIRMED",
+    "APPLIED"
+  ],
+  "databaseAfterRestart": [
+    "CONFIRMED",
+    "APPLIED",
+    "RESERVED"
+  ],
+  "reverifyResponses": [
+    [
+      "CONFIRMED",
+      "APPLIED"
+    ],
+    [
+      "CONFIRMED",
+      "APPLIED"
+    ],
+    [
+      "CONFIRMED",
+      "APPLIED"
+    ]
+  ],
+  "publishBeforeKill": false,
+  "publishAfterRestart": false,
+  "deliveryRowAfterRestart": false,
+  "gatewayEntriesForInterruptedBooking": [],
+  "controlGatewayEntry": {
+    "eventId": "344f0a9e-ceda-4fe5-ac8d-a56c2ae85b94",
+    "reservationId": 409,
+    "atUnixMs": 1796440458780,
+    "elapsedMs": 2.445,
+    "duplicate": false,
+    "status": 202
+  },
+  "healthyAfterRestartGatewayEntry": {
+    "eventId": "9f7107d9-cc58-4057-af24-67ee4963ab10",
+    "reservationId": 411,
+    "atUnixMs": 1796440489843,
+    "elapsedMs": 1.843,
+    "duplicate": false,
+    "status": 202
+  },
+  "queueAfterRestart": [
+    "notification.email.bulk.dlq\t0\t0",
+    "notification.email\t0\t0",
+    "notification.email.bulk\t0\t0",
+    "notification.email.dlq\t0\t0"
+  ],
+  "observedUntilMs": 1796440491029
+}

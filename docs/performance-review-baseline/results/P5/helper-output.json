@@ -1,0 +1,758 @@
+{
+  "comparisons": [
+    {
+      "baseline_run": "run-1",
+      "candidate_run": "run-2",
+      "metrics": [
+        {
+          "absolute_change": -5533.259,
+          "baseline": 5533.259,
+          "candidate": 0.0,
+          "metric": "socket_write_sample_p95",
+          "percent_change": -100.0,
+          "statistic": "p95",
+          "unit": "ms"
+        }
+      ],
+      "note": "change is descriptive; direction and causality are not inferred"
+    },
+    {
+      "baseline_run": "run-1",
+      "candidate_run": "run-2",
+      "metrics": [
+        {
+          "absolute_change": -1267.0,
+          "baseline": 1537.0,
+          "candidate": 270.0,
+          "metric": "system_failures",
+          "percent_change": -82.43331164606376,
+          "statistic": "count",
+          "unit": "count"
+        },
+        {
+          "absolute_change": 214.0,
+          "baseline": 29.0,
+          "candidate": 243.0,
+          "metric": "client_resets",
+          "percent_change": 737.9310344827586,
+          "statistic": "count",
+          "unit": "count"
+        }
+      ],
+      "note": "change is descriptive; direction and causality are not inferred"
+    },
+    {
+      "baseline_run": "run-4",
+      "candidate_run": "run-3",
+      "metrics": [
+        {
+          "absolute_change": -5236.961,
+          "baseline": 5236.961,
+          "candidate": 0.0,
+          "metric": "socket_write_sample_p95",
+          "percent_change": -100.0,
+          "statistic": "p95",
+          "unit": "ms"
+        }
+      ],
+      "note": "change is descriptive; direction and causality are not inferred"
+    },
+    {
+      "baseline_run": "run-4",
+      "candidate_run": "run-3",
+      "metrics": [
+        {
+          "absolute_change": -1379.0,
+          "baseline": 1589.0,
+          "candidate": 210.0,
+          "metric": "system_failures",
+          "percent_change": -86.78414096916299,
+          "statistic": "count",
+          "unit": "count"
+        },
+        {
+          "absolute_change": 28.0,
+          "baseline": 111.0,
+          "candidate": 139.0,
+          "metric": "client_resets",
+          "percent_change": 25.225225225225223,
+          "statistic": "count",
+          "unit": "count"
+        }
+      ],
+      "note": "change is descriptive; direction and causality are not inferred"
+    },
+    {
+      "baseline_run": "run-3",
+      "candidate_run": "run-5",
+      "metrics": [
+        {
+          "absolute_change": -81.0,
+          "baseline": 210.0,
+          "candidate": 129.0,
+          "metric": "system_failures",
+          "percent_change": -38.57142857142858,
+          "statistic": "count",
+          "unit": "count"
+        },
+        {
+          "absolute_change": -139.0,
+          "baseline": 139.0,
+          "candidate": 0.0,
+          "metric": "client_resets",
+          "percent_change": -100.0,
+          "statistic": "count",
+          "unit": "count"
+        }
+      ],
+      "note": "change is descriptive; direction and causality are not inferred"
+    },
+    {
+      "baseline_run": "run-3",
+      "candidate_run": "run-5",
+      "metrics": [
+        {
+          "absolute_change": 282.14900000000034,
+          "baseline": 6347.862,
+          "candidate": 6630.011,
+          "metric": "queue_offer_to_worker_p95",
+          "percent_change": 4.444787867159058,
+          "statistic": "p95",
+          "unit": "ms"
+        }
+      ],
+      "note": "change is descriptive; direction and causality are not inferred"
+    },
+    {
+      "baseline_run": "run-2",
+      "candidate_run": "run-6",
+      "metrics": [
+        {
+          "absolute_change": -238.0,
+          "baseline": 270.0,
+          "candidate": 32.0,
+          "metric": "system_failures",
+          "percent_change": -88.14814814814815,
+          "statistic": "count",
+          "unit": "count"
+        },
+        {
+          "absolute_change": -243.0,
+          "baseline": 243.0,
+          "candidate": 0.0,
+          "metric": "client_resets",
+          "percent_change": -100.0,
+          "statistic": "count",
+          "unit": "count"
+        }
+      ],
+      "note": "change is descriptive; direction and causality are not inferred"
+    },
+    {
+      "baseline_run": "run-2",
+      "candidate_run": "run-6",
+      "metrics": [
+        {
+          "absolute_change": 226.02800000000025,
+          "baseline": 4997.565,
+          "candidate": 5223.593,
+          "metric": "queue_offer_to_worker_p95",
+          "percent_change": 4.522762585379085,
+          "statistic": "p95",
+          "unit": "ms"
+        }
+      ],
+      "note": "change is descriptive; direction and causality are not inferred"
+    }
+  ],
+  "config_differences": [
+    {
+      "baseline_run": "run-1",
+      "candidate_run": "run-2",
+      "changed": [
+        {
+          "baseline": false,
+          "candidate": true,
+          "key": "gzip"
+        }
+      ],
+      "config_equal": false
+    },
+    {
+      "baseline_run": "run-1",
+      "candidate_run": "run-3",
+      "changed": [
+        {
+          "baseline": false,
+          "candidate": true,
+          "key": "gzip"
+        }
+      ],
+      "config_equal": false
+    },
+    {
+      "baseline_run": "run-1",
+      "candidate_run": "run-4",
+      "changed": [],
+      "config_equal": true
+    },
+    {
+      "baseline_run": "run-1",
+      "candidate_run": "run-5",
+      "changed": [
+        {
+          "baseline": 100,
+          "candidate": 4096,
+          "key": "accept_count"
+        },
+        {
+          "baseline": false,
+          "candidate": true,
+          "key": "gzip"
+        }
+      ],
+      "config_equal": false
+    },
+    {
+      "baseline_run": "run-1",
+      "candidate_run": "run-6",
+      "changed": [
+        {
+          "baseline": 100,
+          "candidate": 4096,
+          "key": "accept_count"
+        },
+        {
+          "baseline": false,
+          "candidate": true,
+          "key": "gzip"
+        }
+      ],
+      "config_equal": false
+    }
+  ],
+  "histograms": [],
+  "limitations": [
+    "Run-level percentiles are not pooled across runs.",
+    "Summary-only SLO checks do not provide event-level SLI ratios.",
+    "Observed differences and config changes do not prove causality.",
+    "No missing samples, events, or metrics are imputed."
+  ],
+  "reconciliations": [
+    {
+      "actual": 2000.0,
+      "delta": 0.0,
+      "expected": 2000.0,
+      "match": true,
+      "name": "run-1-journey-outcomes"
+    },
+    {
+      "actual": 2000.0,
+      "delta": 0.0,
+      "expected": 2000.0,
+      "match": true,
+      "name": "run-1-journey-started-ended"
+    },
+    {
+      "actual": 2000.0,
+      "delta": 0.0,
+      "expected": 2000.0,
+      "match": true,
+      "name": "run-2-journey-outcomes"
+    },
+    {
+      "actual": 2000.0,
+      "delta": 0.0,
+      "expected": 2000.0,
+      "match": true,
+      "name": "run-2-journey-started-ended"
+    },
+    {
+      "actual": 2000.0,
+      "delta": 0.0,
+      "expected": 2000.0,
+      "match": true,
+      "name": "run-3-journey-outcomes"
+    },
+    {
+      "actual": 2000.0,
+      "delta": 0.0,
+      "expected": 2000.0,
+      "match": true,
+      "name": "run-3-journey-started-ended"
+    },
+    {
+      "actual": 2000.0,
+      "delta": 0.0,
+      "expected": 2000.0,
+      "match": true,
+      "name": "run-4-journey-outcomes"
+    },
+    {
+      "actual": 2000.0,
+      "delta": 0.0,
+      "expected": 2000.0,
+      "match": true,
+      "name": "run-4-journey-started-ended"
+    },
+    {
+      "actual": 2000.0,
+      "delta": 0.0,
+      "expected": 2000.0,
+      "match": true,
+      "name": "run-5-journey-outcomes"
+    },
+    {
+      "actual": 2000.0,
+      "delta": 0.0,
+      "expected": 2000.0,
+      "match": true,
+      "name": "run-5-journey-started-ended"
+    },
+    {
+      "actual": 2000.0,
+      "delta": 0.0,
+      "expected": 2000.0,
+      "match": true,
+      "name": "run-6-journey-outcomes"
+    },
+    {
+      "actual": 2000.0,
+      "delta": 0.0,
+      "expected": 2000.0,
+      "match": true,
+      "name": "run-6-journey-started-ended"
+    }
+  ],
+  "reported_value_checks": [],
+  "run_summaries": [
+    {
+      "config": {
+        "accept_count": 100,
+        "gzip": false,
+        "hikari_max_pool": 30,
+        "seats": 1500,
+        "vus": 2000,
+        "worker_threads": 200
+      },
+      "counters": {
+        "dropped_iterations": 0,
+        "guard_stops": 0,
+        "journeys_ended": 2000,
+        "journeys_started": 2000
+      },
+      "id": "run-1",
+      "metrics": {
+        "booking_completed": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 463.0
+        },
+        "client_resets": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 29.0
+        },
+        "confirmed_seats": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 765.0
+        },
+        "queue_offer_to_worker_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 10111.15
+        },
+        "request_timeouts": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 1452.0
+        },
+        "socket_write_sample_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 5533.259
+        },
+        "sold_out": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 0.0
+        },
+        "system_failures": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 1537.0
+        }
+      }
+    },
+    {
+      "config": {
+        "accept_count": 100,
+        "gzip": true,
+        "hikari_max_pool": 30,
+        "seats": 1500,
+        "vus": 2000,
+        "worker_threads": 200
+      },
+      "counters": {
+        "dropped_iterations": 0,
+        "guard_stops": 0,
+        "journeys_ended": 2000,
+        "journeys_started": 2000
+      },
+      "id": "run-2",
+      "metrics": {
+        "booking_completed": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 1047.0
+        },
+        "client_resets": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 243.0
+        },
+        "confirmed_seats": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 1500.0
+        },
+        "queue_offer_to_worker_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 4997.565
+        },
+        "request_timeouts": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 25.0
+        },
+        "socket_write_sample_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 0.0
+        },
+        "sold_out": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 683.0
+        },
+        "system_failures": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 270.0
+        }
+      }
+    },
+    {
+      "config": {
+        "accept_count": 100,
+        "gzip": true,
+        "hikari_max_pool": 30,
+        "seats": 1500,
+        "vus": 2000,
+        "worker_threads": 200
+      },
+      "counters": {
+        "dropped_iterations": 0,
+        "guard_stops": 0,
+        "journeys_ended": 2000,
+        "journeys_started": 2000
+      },
+      "id": "run-3",
+      "metrics": {
+        "booking_completed": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 1055.0
+        },
+        "client_resets": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 139.0
+        },
+        "confirmed_seats": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 1500.0
+        },
+        "queue_offer_to_worker_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 6347.862
+        },
+        "request_timeouts": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 71.0
+        },
+        "socket_write_sample_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 0.0
+        },
+        "sold_out": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 735.0
+        },
+        "system_failures": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 210.0
+        }
+      }
+    },
+    {
+      "config": {
+        "accept_count": 100,
+        "gzip": false,
+        "hikari_max_pool": 30,
+        "seats": 1500,
+        "vus": 2000,
+        "worker_threads": 200
+      },
+      "counters": {
+        "dropped_iterations": 0,
+        "guard_stops": 0,
+        "journeys_ended": 2000,
+        "journeys_started": 2000
+      },
+      "id": "run-4",
+      "metrics": {
+        "booking_completed": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 411.0
+        },
+        "client_resets": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 111.0
+        },
+        "confirmed_seats": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 669.0
+        },
+        "queue_offer_to_worker_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 10471.478
+        },
+        "request_timeouts": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 1475.0
+        },
+        "socket_write_sample_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 5236.961
+        },
+        "sold_out": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 0.0
+        },
+        "system_failures": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 1589.0
+        }
+      }
+    },
+    {
+      "config": {
+        "accept_count": 4096,
+        "gzip": true,
+        "hikari_max_pool": 30,
+        "seats": 1500,
+        "vus": 2000,
+        "worker_threads": 200
+      },
+      "counters": {
+        "dropped_iterations": 0,
+        "guard_stops": 0,
+        "journeys_ended": 2000,
+        "journeys_started": 2000
+      },
+      "id": "run-5",
+      "metrics": {
+        "booking_completed": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 1063.0
+        },
+        "client_resets": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 0.0
+        },
+        "confirmed_seats": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 1498.0
+        },
+        "hikari_acquire_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 1243.953
+        },
+        "jdbc_execute_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 62.992
+        },
+        "queue_offer_to_worker_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 6630.011
+        },
+        "request_timeouts": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 128.0
+        },
+        "socket_write_sample_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 0.0
+        },
+        "sold_out": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 808.0
+        },
+        "system_failures": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 129.0
+        }
+      }
+    },
+    {
+      "config": {
+        "accept_count": 4096,
+        "gzip": true,
+        "hikari_max_pool": 30,
+        "seats": 1500,
+        "vus": 2000,
+        "worker_threads": 200
+      },
+      "counters": {
+        "dropped_iterations": 0,
+        "guard_stops": 0,
+        "journeys_ended": 2000,
+        "journeys_started": 2000
+      },
+      "id": "run-6",
+      "metrics": {
+        "booking_completed": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 1069.0
+        },
+        "client_resets": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 0.0
+        },
+        "confirmed_seats": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 1500.0
+        },
+        "hikari_acquire_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 941.81
+        },
+        "jdbc_execute_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 60.662
+        },
+        "queue_offer_to_worker_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 5223.593
+        },
+        "request_timeouts": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 31.0
+        },
+        "socket_write_sample_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 0.0
+        },
+        "sold_out": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 899.0
+        },
+        "system_failures": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 32.0
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "slo_checks": []
+}

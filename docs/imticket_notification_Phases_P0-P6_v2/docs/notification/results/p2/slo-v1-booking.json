@@ -1,0 +1,573 @@
+{
+  "version": "1.0-draft",
+  "profile": "normal",
+  "runs": [
+    {
+      "run": "A1",
+      "bookingStatus": "pass",
+      "bookingLatencyMs": {
+        "seat-map": {
+          "p95": {
+            "limit": 100,
+            "good": 320,
+            "total": 320,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 320,
+            "total": 320,
+            "status": "pass"
+          }
+        },
+        "pre-reserve": {
+          "p95": {
+            "limit": 100,
+            "good": 320,
+            "total": 320,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 320,
+            "total": 320,
+            "status": "pass"
+          }
+        },
+        "payment-verify": {
+          "p95": {
+            "limit": 200,
+            "good": 237,
+            "total": 237,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 500,
+            "good": 237,
+            "total": 237,
+            "status": "pass"
+          }
+        }
+      },
+      "correctResponses": {
+        "good": 1671,
+        "total": 1671,
+        "status": "pass"
+      },
+      "droppedIterations": {
+        "count": 0,
+        "status": "pass"
+      },
+      "confirmation": {
+        "status": "unverified"
+      },
+      "integrity": {
+        "status": "pass"
+      }
+    },
+    {
+      "run": "A2",
+      "bookingStatus": "pass",
+      "bookingLatencyMs": {
+        "seat-map": {
+          "p95": {
+            "limit": 100,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          }
+        },
+        "pre-reserve": {
+          "p95": {
+            "limit": 100,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          }
+        },
+        "payment-verify": {
+          "p95": {
+            "limit": 200,
+            "good": 236,
+            "total": 236,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 500,
+            "good": 236,
+            "total": 236,
+            "status": "pass"
+          }
+        }
+      },
+      "correctResponses": {
+        "good": 1665,
+        "total": 1665,
+        "status": "pass"
+      },
+      "droppedIterations": {
+        "count": 0,
+        "status": "pass"
+      },
+      "confirmation": {
+        "status": "unverified"
+      },
+      "integrity": {
+        "status": "pass"
+      }
+    },
+    {
+      "run": "A3",
+      "bookingStatus": "pass",
+      "bookingLatencyMs": {
+        "seat-map": {
+          "p95": {
+            "limit": 100,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          }
+        },
+        "pre-reserve": {
+          "p95": {
+            "limit": 100,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          }
+        },
+        "payment-verify": {
+          "p95": {
+            "limit": 200,
+            "good": 236,
+            "total": 236,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 500,
+            "good": 236,
+            "total": 236,
+            "status": "pass"
+          }
+        }
+      },
+      "correctResponses": {
+        "good": 1665,
+        "total": 1665,
+        "status": "pass"
+      },
+      "droppedIterations": {
+        "count": 0,
+        "status": "pass"
+      },
+      "confirmation": {
+        "status": "unverified"
+      },
+      "integrity": {
+        "status": "pass"
+      }
+    },
+    {
+      "run": "B1",
+      "bookingStatus": "pass",
+      "bookingLatencyMs": {
+        "seat-map": {
+          "p95": {
+            "limit": 100,
+            "good": 320,
+            "total": 320,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 320,
+            "total": 320,
+            "status": "pass"
+          }
+        },
+        "pre-reserve": {
+          "p95": {
+            "limit": 100,
+            "good": 314,
+            "total": 320,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 320,
+            "total": 320,
+            "status": "pass"
+          }
+        },
+        "payment-verify": {
+          "p95": {
+            "limit": 200,
+            "good": 237,
+            "total": 237,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 500,
+            "good": 237,
+            "total": 237,
+            "status": "pass"
+          }
+        }
+      },
+      "correctResponses": {
+        "good": 1671,
+        "total": 1671,
+        "status": "pass"
+      },
+      "droppedIterations": {
+        "count": 0,
+        "status": "pass"
+      },
+      "confirmation": {
+        "status": "unverified"
+      },
+      "integrity": {
+        "status": "pass"
+      }
+    },
+    {
+      "run": "B2",
+      "bookingStatus": "pass",
+      "bookingLatencyMs": {
+        "seat-map": {
+          "p95": {
+            "limit": 100,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          }
+        },
+        "pre-reserve": {
+          "p95": {
+            "limit": 100,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          }
+        },
+        "payment-verify": {
+          "p95": {
+            "limit": 200,
+            "good": 236,
+            "total": 236,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 500,
+            "good": 236,
+            "total": 236,
+            "status": "pass"
+          }
+        }
+      },
+      "correctResponses": {
+        "good": 1665,
+        "total": 1665,
+        "status": "pass"
+      },
+      "droppedIterations": {
+        "count": 0,
+        "status": "pass"
+      },
+      "confirmation": {
+        "status": "unverified"
+      },
+      "integrity": {
+        "status": "pass"
+      }
+    },
+    {
+      "run": "B3",
+      "bookingStatus": "pass",
+      "bookingLatencyMs": {
+        "seat-map": {
+          "p95": {
+            "limit": 100,
+            "good": 320,
+            "total": 320,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 320,
+            "total": 320,
+            "status": "pass"
+          }
+        },
+        "pre-reserve": {
+          "p95": {
+            "limit": 100,
+            "good": 320,
+            "total": 320,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 320,
+            "total": 320,
+            "status": "pass"
+          }
+        },
+        "payment-verify": {
+          "p95": {
+            "limit": 200,
+            "good": 237,
+            "total": 237,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 500,
+            "good": 237,
+            "total": 237,
+            "status": "pass"
+          }
+        }
+      },
+      "correctResponses": {
+        "good": 1671,
+        "total": 1671,
+        "status": "pass"
+      },
+      "droppedIterations": {
+        "count": 0,
+        "status": "pass"
+      },
+      "confirmation": {
+        "status": "unverified"
+      },
+      "integrity": {
+        "status": "pass"
+      }
+    },
+    {
+      "run": "C1",
+      "bookingStatus": "pass",
+      "bookingLatencyMs": {
+        "seat-map": {
+          "p95": {
+            "limit": 100,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          }
+        },
+        "pre-reserve": {
+          "p95": {
+            "limit": 100,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          }
+        },
+        "payment-verify": {
+          "p95": {
+            "limit": 200,
+            "good": 236,
+            "total": 236,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 500,
+            "good": 236,
+            "total": 236,
+            "status": "pass"
+          }
+        }
+      },
+      "correctResponses": {
+        "good": 1665,
+        "total": 1665,
+        "status": "pass"
+      },
+      "droppedIterations": {
+        "count": 0,
+        "status": "pass"
+      },
+      "confirmation": {
+        "status": "unverified"
+      },
+      "integrity": {
+        "status": "pass"
+      }
+    },
+    {
+      "run": "C2",
+      "bookingStatus": "pass",
+      "bookingLatencyMs": {
+        "seat-map": {
+          "p95": {
+            "limit": 100,
+            "good": 320,
+            "total": 320,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 320,
+            "total": 320,
+            "status": "pass"
+          }
+        },
+        "pre-reserve": {
+          "p95": {
+            "limit": 100,
+            "good": 319,
+            "total": 320,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 320,
+            "total": 320,
+            "status": "pass"
+          }
+        },
+        "payment-verify": {
+          "p95": {
+            "limit": 200,
+            "good": 237,
+            "total": 237,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 500,
+            "good": 237,
+            "total": 237,
+            "status": "pass"
+          }
+        }
+      },
+      "correctResponses": {
+        "good": 1671,
+        "total": 1671,
+        "status": "pass"
+      },
+      "droppedIterations": {
+        "count": 0,
+        "status": "pass"
+      },
+      "confirmation": {
+        "status": "unverified"
+      },
+      "integrity": {
+        "status": "pass"
+      }
+    },
+    {
+      "run": "C3",
+      "bookingStatus": "pass",
+      "bookingLatencyMs": {
+        "seat-map": {
+          "p95": {
+            "limit": 100,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          }
+        },
+        "pre-reserve": {
+          "p95": {
+            "limit": 100,
+            "good": 318,
+            "total": 319,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 300,
+            "good": 319,
+            "total": 319,
+            "status": "pass"
+          }
+        },
+        "payment-verify": {
+          "p95": {
+            "limit": 200,
+            "good": 236,
+            "total": 236,
+            "status": "pass"
+          },
+          "p99": {
+            "limit": 500,
+            "good": 236,
+            "total": 236,
+            "status": "pass"
+          }
+        }
+      },
+      "correctResponses": {
+        "good": 1665,
+        "total": 1665,
+        "status": "pass"
+      },
+      "droppedIterations": {
+        "count": 0,
+        "status": "pass"
+      },
+      "confirmation": {
+        "status": "unverified"
+      },
+      "integrity": {
+        "status": "pass"
+      }
+    }
+  ]
+}
