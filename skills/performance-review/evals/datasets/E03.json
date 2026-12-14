@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "id": "shared-queue",
+      "config": {
+        "queue_topology": "shared",
+        "app_mysql_limits": "not-recorded"
+      },
+      "statistics": {
+        "booking_email_p95": {
+          "statistic": "p95",
+          "value": 261.815,
+          "unit": "s"
+        },
+        "booking_reserve_p95": {
+          "statistic": "p95",
+          "value": 57.27,
+          "unit": "ms"
+        },
+        "booking_queue_ready_sample_max": {
+          "statistic": "max",
+          "value": 37913,
+          "unit": "count"
+        }
+      },
+      "counters": {
+        "synthetic_email_accepted": 40000,
+        "synthetic_email_offered": 40000
+      }
+    },
+    {
+      "id": "split-queue",
+      "config": {
+        "queue_topology": "booking-and-bulk-separated",
+        "app_cpu_vcpu_limit": 2,
+        "mysql_cpu_vcpu_limit": 1.25,
+        "booking_email_consumers": 1,
+        "bulk_email_consumers": 2
+      },
+      "statistics": {
+        "booking_email_p95": {
+          "statistic": "p95",
+          "value": 0.372,
+          "unit": "s"
+        },
+        "bulk_email_p95": {
+          "statistic": "p95",
+          "value": 308.792,
+          "unit": "s"
+        },
+        "booking_reserve_p95": {
+          "statistic": "p95",
+          "value": 90.641,
+          "unit": "ms"
+        },
+        "booking_queue_ready_sample_max": {
+          "statistic": "max",
+          "value": 0,
+          "unit": "count"
+        }
+      },
+      "counters": {
+        "synthetic_email_accepted": 40000,
+        "synthetic_email_offered": 40000
+      }
+    }
+  ],
+  "slos": [
+    {
+      "name": "booking-confirmation-email-p95",
+      "metric": "booking_email_p95",
+      "statistic": "p95",
+      "operator": "<=",
+      "value": 10,
+      "unit": "s"
+    },
+    {
+      "name": "bulk-email-p95",
+      "metric": "bulk_email_p95",
+      "statistic": "p95",
+      "operator": "<=",
+      "value": 300,
+      "unit": "s"
+    },
+    {
+      "name": "booking-reserve-p95",
+      "metric": "booking_reserve_p95",
+      "statistic": "p95",
+      "operator": "<=",
+      "value": 100,
+      "unit": "ms"
+    }
+  ],
+  "comparisons": [
+    {
+      "baseline_run": "shared-queue",
+      "candidate_run": "split-queue",
+      "statistic": "p95",
+      "metrics": [
+        "booking_email_p95",
+        "booking_reserve_p95"
+      ]
+    }
+  ]
+}

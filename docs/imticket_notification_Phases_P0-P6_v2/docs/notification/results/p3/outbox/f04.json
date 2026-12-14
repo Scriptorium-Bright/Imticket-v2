@@ -1,0 +1,39 @@
+{
+  "barrier": {
+    "eventId": "417f6ac0-5c87-4a78-9cf7-1d71061da468",
+    "reservationId": 1,
+    "atUnixMs": 1796442178746
+  },
+  "paymentOrderId": 1,
+  "beforeState": [
+    "CONFIRMED",
+    "APPLIED",
+    "RESERVED"
+  ],
+  "claimed": {
+    "eventId": "417f6ac0-5c87-4a78-9cf7-1d71061da468",
+    "status": "PROCESSING",
+    "attempts": 1,
+    "failure": "-",
+    "lease": "2026-12-05 03:43:08.584682"
+  },
+  "after": {
+    "eventId": "417f6ac0-5c87-4a78-9cf7-1d71061da468",
+    "status": "PUBLISHED",
+    "attempts": 2,
+    "failure": "-",
+    "lease": "-"
+  },
+  "killSignal": 9,
+  "killedAtMs": 1796442178813,
+  "accepted": [
+    {
+      "eventId": "417f6ac0-5c87-4a78-9cf7-1d71061da468",
+      "reservationId": 1,
+      "atUnixMs": 1796442188839,
+      "elapsedMs": 0.615,
+      "duplicate": false,
+      "status": 202
+    }
+  ]
+}

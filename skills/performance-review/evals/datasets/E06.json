@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "id": "peak-x100-y300",
+      "config": {
+        "active_permits": 100,
+        "admission_per_s": 300,
+        "vus": 3000,
+        "seats": 1500
+      },
+      "statistics": {
+        "queue_join_p95": {
+          "statistic": "p95",
+          "value": 0.565,
+          "unit": "s"
+        },
+        "queue_status_p95": {
+          "statistic": "p95",
+          "value": 2.511,
+          "unit": "s"
+        },
+        "admission_wait_p95": {
+          "statistic": "p95",
+          "value": 90.276,
+          "unit": "s"
+        },
+        "seat_read_p95": {
+          "statistic": "p95",
+          "value": 1.403,
+          "unit": "s"
+        },
+        "reserve_p95": {
+          "statistic": "p95",
+          "value": 2.917,
+          "unit": "s"
+        },
+        "payment_p95": {
+          "statistic": "p95",
+          "value": 3.146,
+          "unit": "s"
+        },
+        "booking_email_p95": {
+          "statistic": "p95",
+          "value": 95.294,
+          "unit": "s"
+        }
+      },
+      "counters": {
+        "journeys_started": 3000,
+        "journeys_completed": 3000,
+        "contract_success": 8745,
+        "contract_total": 8745,
+        "http_503": 0,
+        "dropped_iterations": 0,
+        "integrity_violations": 0,
+        "seats_sold": 1500
+      }
+    }
+  ],
+  "slos": [
+    {
+      "metric": "queue_join_p95",
+      "statistic": "p95",
+      "operator": "<=",
+      "value": 0.5,
+      "unit": "s"
+    },
+    {
+      "metric": "queue_status_p95",
+      "statistic": "p95",
+      "operator": "<=",
+      "value": 0.2,
+      "unit": "s"
+    },
+    {
+      "metric": "admission_wait_p95",
+      "statistic": "p95",
+      "operator": "<=",
+      "value": 120,
+      "unit": "s"
+    },
+    {
+      "metric": "seat_read_p95",
+      "statistic": "p95",
+      "operator": "<=",
+      "value": 0.5,
+      "unit": "s"
+    },
+    {
+      "metric": "reserve_p95",
+      "statistic": "p95",
+      "operator": "<=",
+      "value": 0.5,
+      "unit": "s"
+    },
+    {
+      "metric": "payment_p95",
+      "statistic": "p95",
+      "operator": "<=",
+      "value": 1,
+      "unit": "s"
+    },
+    {
+      "metric": "booking_email_p95",
+      "statistic": "p95",
+      "operator": "<=",
+      "value": 10,
+      "unit": "s"
+    }
+  ],
+  "reconciliations": [
+    {
+      "name": "journey-count",
+      "expected": 3000,
+      "actual": 3000
+    },
+    {
+      "name": "contract-response-count",
+      "expected": 8745,
+      "actual": 8745
+    },
+    {
+      "name": "http-503-count",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "dropped-iteration-count",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "integrity-violation-count",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "seat-capacity",
+      "expected": 1500,
+      "actual": 1500
+    }
+  ]
+}

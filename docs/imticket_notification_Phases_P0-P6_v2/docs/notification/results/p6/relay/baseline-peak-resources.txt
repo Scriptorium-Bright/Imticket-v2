@@ -1,0 +1,330 @@
+2026-12-06T02:41:44Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.0075431034482758615
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:41:46Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 1.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.03757575757575758
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 2.0
+2026-12-06T02:41:48Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 27.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 50.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.3156596794081381
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 84.0
+2026-12-06T02:41:51Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 29.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 13.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.3869346733668342
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 63.0
+2026-12-06T02:41:54Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 29.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 58.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.2915042868277475
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 80.0
+2026-12-06T02:41:57Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 27.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.33303491495076093
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 29.0
+2026-12-06T02:42:00Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 30.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 47.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.23478260869565218
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 84.0
+2026-12-06T02:42:03Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 30.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 39.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.24530386740331492
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 75.0
+2026-12-06T02:42:07Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 27.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 3.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.18926553672316382
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 16.0
+2026-12-06T02:42:10Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 29.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 21.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.18135158254918732
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 37.0
+2026-12-06T02:42:14Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 12.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.16791044776119401
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 9.0
+2026-12-06T02:42:16Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 9.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.1840628507295174
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 6.0
+2026-12-06T02:42:19Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 7.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.1590909090909091
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 6.0
+2026-12-06T02:42:22Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 26.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.18134171907756813
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 25.0
+2026-12-06T02:42:25Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 10.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.19723502304147467
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 8.0
+2026-12-06T02:42:27Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 10.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.16918103448275862
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 16.0
+2026-12-06T02:42:31Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 14.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.18152350081037277
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 14.0
+2026-12-06T02:42:34Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 30.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 2.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.162406015037594
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 29.0
+2026-12-06T02:42:38Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 27.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.15373961218836565
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 29.0
+2026-12-06T02:42:42Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 29.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 21.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.17735042735042733
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 50.0
+2026-12-06T02:42:45Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 30.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 4.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.16237942122186494
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 34.0
+2026-12-06T02:42:49Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 25.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 2.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.1653290529695024
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 38.0
+2026-12-06T02:42:52Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 26.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.16470588235294117
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 21.0
+2026-12-06T02:42:56Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 29.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 18.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.1845574387947269
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 59.0
+2026-12-06T02:42:59Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 23.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.18687258687258687
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 18.0
+2026-12-06T02:43:02Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 20.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.1500449236298293
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 20.0
+2026-12-06T02:43:05Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 21.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.19914346895074947
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 17.0
+2026-12-06T02:43:08Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 13.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.1994106090373281
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 10.0
+2026-12-06T02:43:10Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 10.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.2845953002610966
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 4.0
+2026-12-06T02:43:12Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 2.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.2237330037082818
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 3.0
+2026-12-06T02:43:14Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 12.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.19336384439359267
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 8.0
+2026-12-06T02:43:17Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 3.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.23243801652892562
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:43:19Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 6.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.2084942084942085
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 3.0
+2026-12-06T02:43:21Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 11.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.3048192771084337
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 3.0
+2026-12-06T02:43:24Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 8.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.22722283205268937
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 3.0
+2026-12-06T02:43:26Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 6.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.3529411764705882
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 2.0
+2026-12-06T02:43:28Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 1.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.2953105196451204
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:43:31Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 6.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.28369704749679076
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 4.0
+2026-12-06T02:43:33Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 2.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.28125
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:43:35Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 2.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.2277992277992278
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 2.0
+2026-12-06T02:43:37Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 1.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.1375
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:43:39Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 1.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.12724935732647813
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:43:41Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.060682680151706705
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:43:43Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.1770334928229665
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:43:45Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.017369727047146403
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:43:47Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.013630731102850062
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:43:49Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.016129032258064516
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:43:51Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.016149068322981366
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:43:53Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.007425742574257426
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:43:55Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.009950248756218905
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:43:57Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.008641975308641974
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:43:59Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.007425742574257425
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:44:01Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.02481389578163772
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:44:03Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.011152416356877325
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-06T02:44:05Z
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.0049504950495049506
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0

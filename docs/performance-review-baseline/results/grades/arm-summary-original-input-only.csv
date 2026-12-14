@@ -1,0 +1,29 @@
+arm,metric,numerator,denominator,outputs_scored,rate
+P1-baseline,finding_recall,152,156,30,0.974359
+P1-baseline,finding_precision,165,167,30,0.988024
+P1-baseline,slo_accuracy,189,195,24,0.969231
+P1-baseline,calculation_accuracy,159,162,28,0.981481
+P1-baseline,evidence_accuracy,216,219,30,0.986301
+P1-baseline,decision_accuracy,42,42,30,1.000000
+P1-baseline,unsupported_claims_count,2,,24,count; incomplete cells N/A
+P4-A,finding_recall,153,156,30,0.980769
+P4-A,finding_precision,170,170,30,1.000000
+P4-A,slo_accuracy,198,198,24,1.000000
+P4-A,calculation_accuracy,185,185,30,1.000000
+P4-A,evidence_accuracy,217,220,30,0.986364
+P4-A,decision_accuracy,42,42,30,1.000000
+P4-A,unsupported_claims_count,3,,24,count; incomplete cells N/A
+P4-B,finding_recall,156,156,30,1.000000
+P4-B,finding_precision,155,156,30,0.993590
+P4-B,slo_accuracy,214,216,27,0.990741
+P4-B,calculation_accuracy,132,132,25,1.000000
+P4-B,evidence_accuracy,214,215,30,0.995349
+P4-B,decision_accuracy,42,42,30,1.000000
+P4-B,unsupported_claims_count,0,,24,count; incomplete cells N/A
+P4-C,finding_recall,156,156,30,1.000000
+P4-C,finding_precision,161,165,30,0.975758
+P4-C,slo_accuracy,220,220,27,1.000000
+P4-C,calculation_accuracy,189,189,30,1.000000
+P4-C,evidence_accuracy,211,323,30,0.653251
+P4-C,decision_accuracy,42,42,30,1.000000
+P4-C,unsupported_claims_count,104,,24,count; incomplete cells N/A

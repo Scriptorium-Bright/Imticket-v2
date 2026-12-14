@@ -1,0 +1,325 @@
+{
+  "unverified": {
+    "eventId": "800bcee2-ebb4-449c-91d3-1679821a380c",
+    "deliveryCount": 0
+  },
+  "normal": [
+    {
+      "eventId": "dec1b486-9063-49bf-8dfd-bada93e6242b",
+      "delivery": [
+        {
+          "channel": "EMAIL",
+          "status": "ACCEPTED",
+          "attempts": "1",
+          "recipientKey": "3"
+        },
+        {
+          "channel": "SMS",
+          "status": "ACCEPTED",
+          "attempts": "1",
+          "recipientKey": "3"
+        }
+      ],
+      "reservationId": 3
+    },
+    {
+      "eventId": "b4dd8289-938d-4242-95c6-a7029b65d90f",
+      "delivery": [
+        {
+          "channel": "EMAIL",
+          "status": "ACCEPTED",
+          "attempts": "1",
+          "recipientKey": "3"
+        },
+        {
+          "channel": "SMS",
+          "status": "ACCEPTED",
+          "attempts": "1",
+          "recipientKey": "3"
+        }
+      ],
+      "reservationId": 4
+    },
+    {
+      "eventId": "6739c981-4b3e-4e54-9324-4dd4172d6559",
+      "delivery": [
+        {
+          "channel": "EMAIL",
+          "status": "ACCEPTED",
+          "attempts": "1",
+          "recipientKey": "3"
+        },
+        {
+          "channel": "SMS",
+          "status": "ACCEPTED",
+          "attempts": "1",
+          "recipientKey": "3"
+        }
+      ],
+      "reservationId": 5
+    },
+    {
+      "eventId": "73673e8a-7f4c-464e-aa6c-7919f91003fa",
+      "delivery": [
+        {
+          "channel": "EMAIL",
+          "status": "ACCEPTED",
+          "attempts": "1",
+          "recipientKey": "3"
+        },
+        {
+          "channel": "SMS",
+          "status": "ACCEPTED",
+          "attempts": "1",
+          "recipientKey": "3"
+        }
+      ],
+      "reservationId": 6
+    },
+    {
+      "eventId": "cd14f3c1-cd90-4d1d-872e-40e0771706f6",
+      "delivery": [
+        {
+          "channel": "EMAIL",
+          "status": "ACCEPTED",
+          "attempts": "1",
+          "recipientKey": "3"
+        },
+        {
+          "channel": "SMS",
+          "status": "ACCEPTED",
+          "attempts": "1",
+          "recipientKey": "3"
+        }
+      ],
+      "reservationId": 7
+    },
+    {
+      "eventId": "757ebbfe-6f3b-4cb2-8b37-049fffa04b46",
+      "delivery": [
+        {
+          "channel": "EMAIL",
+          "status": "ACCEPTED",
+          "attempts": "1",
+          "recipientKey": "3"
+        },
+        {
+          "channel": "SMS",
+          "status": "ACCEPTED",
+          "attempts": "1",
+          "recipientKey": "3"
+        }
+      ],
+      "reservationId": 8
+    }
+  ],
+  "replay": {
+    "eventId": "dec1b486-9063-49bf-8dfd-bada93e6242b",
+    "delivery": [
+      {
+        "channel": "EMAIL",
+        "status": "ACCEPTED",
+        "attempts": "1",
+        "recipientKey": "3"
+      },
+      {
+        "channel": "SMS",
+        "status": "ACCEPTED",
+        "attempts": "1",
+        "recipientKey": "3"
+      }
+    ],
+    "gatewayRequestsPerChannel": 1,
+    "inboxCount": 1
+  },
+  "emailOutage": {
+    "eventId": "de25d4fc-dda5-4bef-9e29-dd70c34db4be",
+    "delivery": [
+      {
+        "channel": "EMAIL",
+        "status": "UNKNOWN",
+        "attempts": "3",
+        "recipientKey": "3"
+      },
+      {
+        "channel": "SMS",
+        "status": "ACCEPTED",
+        "attempts": "1",
+        "recipientKey": "3"
+      }
+    ],
+    "email": [
+      {
+        "eventId": "de25d4fc-dda5-4bef-9e29-dd70c34db4be",
+        "reservationId": 9,
+        "atUnixMs": 1796448853136,
+        "elapsedMs": 0.117,
+        "duplicate": false,
+        "accepted": false,
+        "status": 503,
+        "attempt": 1,
+        "fault": null
+      },
+      {
+        "eventId": "de25d4fc-dda5-4bef-9e29-dd70c34db4be",
+        "reservationId": 9,
+        "atUnixMs": 1796448854522,
+        "elapsedMs": 0.187,
+        "duplicate": false,
+        "accepted": false,
+        "status": 503,
+        "attempt": 2,
+        "fault": null
+      },
+      {
+        "eventId": "de25d4fc-dda5-4bef-9e29-dd70c34db4be",
+        "reservationId": 9,
+        "atUnixMs": 1796448856863,
+        "elapsedMs": 0.289,
+        "duplicate": false,
+        "accepted": false,
+        "status": 503,
+        "attempt": 3,
+        "fault": null
+      }
+    ],
+    "sms": [
+      {
+        "eventId": "de25d4fc-dda5-4bef-9e29-dd70c34db4be",
+        "reservationId": 9,
+        "atUnixMs": 1796448853136,
+        "elapsedMs": 0.133,
+        "duplicate": false,
+        "accepted": true,
+        "status": 202,
+        "attempt": 1,
+        "fault": null
+      }
+    ]
+  },
+  "smsFaults": [
+    {
+      "eventId": "ee590bef-8d9d-427c-8d46-2cb809c3d149",
+      "fault": {
+        "status": 429,
+        "retryAfter": 1
+      },
+      "sms": [
+        {
+          "eventId": "ee590bef-8d9d-427c-8d46-2cb809c3d149",
+          "reservationId": 10,
+          "atUnixMs": 1796448857079,
+          "elapsedMs": 0.136,
+          "duplicate": false,
+          "accepted": false,
+          "status": 429,
+          "attempt": 1,
+          "fault": null
+        },
+        {
+          "eventId": "ee590bef-8d9d-427c-8d46-2cb809c3d149",
+          "reservationId": 10,
+          "atUnixMs": 1796448858402,
+          "elapsedMs": 0.263,
+          "duplicate": false,
+          "accepted": true,
+          "status": 202,
+          "attempt": 2,
+          "fault": null
+        }
+      ]
+    },
+    {
+      "eventId": "b0c098bf-d227-4053-8139-c2b39607c46b",
+      "fault": {
+        "status": 503
+      },
+      "sms": [
+        {
+          "eventId": "b0c098bf-d227-4053-8139-c2b39607c46b",
+          "reservationId": 11,
+          "atUnixMs": 1796448858661,
+          "elapsedMs": 0.11,
+          "duplicate": false,
+          "accepted": false,
+          "status": 503,
+          "attempt": 1,
+          "fault": null
+        },
+        {
+          "eventId": "b0c098bf-d227-4053-8139-c2b39607c46b",
+          "reservationId": 11,
+          "atUnixMs": 1796448859965,
+          "elapsedMs": 0.183,
+          "duplicate": false,
+          "accepted": true,
+          "status": 202,
+          "attempt": 2,
+          "fault": null
+        }
+      ]
+    },
+    {
+      "eventId": "28fe4a7b-efe6-43e4-b85e-995db805d02d",
+      "fault": {
+        "kind": "timeout",
+        "delayMs": 1700
+      },
+      "sms": [
+        {
+          "eventId": "28fe4a7b-efe6-43e4-b85e-995db805d02d",
+          "reservationId": 12,
+          "atUnixMs": 1796448862208,
+          "elapsedMs": 1705.28,
+          "duplicate": false,
+          "accepted": false,
+          "status": 0,
+          "attempt": 1,
+          "fault": "timeout"
+        },
+        {
+          "eventId": "28fe4a7b-efe6-43e4-b85e-995db805d02d",
+          "reservationId": 12,
+          "atUnixMs": 1796448862809,
+          "elapsedMs": 0.14,
+          "duplicate": false,
+          "accepted": true,
+          "status": 202,
+          "attempt": 2,
+          "fault": null
+        }
+      ]
+    },
+    {
+      "eventId": "90d1e0b3-6112-46f8-8882-d5afc31539a3",
+      "fault": {
+        "kind": "drop-accepted"
+      },
+      "sms": [
+        {
+          "eventId": "90d1e0b3-6112-46f8-8882-d5afc31539a3",
+          "reservationId": 13,
+          "atUnixMs": 1796448863107,
+          "elapsedMs": 0.152,
+          "duplicate": false,
+          "accepted": true,
+          "status": 202,
+          "attempt": 1,
+          "fault": "drop-accepted"
+        },
+        {
+          "eventId": "90d1e0b3-6112-46f8-8882-d5afc31539a3",
+          "reservationId": 13,
+          "atUnixMs": 1796448864387,
+          "elapsedMs": 0.261,
+          "duplicate": true,
+          "accepted": false,
+          "status": 202,
+          "attempt": 2,
+          "fault": null
+        }
+      ]
+    }
+  ],
+  "changedContactVerificationReset": true
+}

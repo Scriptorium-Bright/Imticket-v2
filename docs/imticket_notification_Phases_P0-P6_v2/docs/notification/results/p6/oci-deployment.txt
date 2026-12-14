@@ -1,0 +1,12 @@
+f8bd2b345241794a4d29c3933baf8efc6ee3ef486614b5a7acfe6d9ac05c132f  /home/ubuntu/imticket-notify-p6.E0K1Inh3/app.jar
+imticket-p6-nginx nginx:stable-alpine Up 7 minutes
+imticket-p6-app imticket-v2-app:latest Up 7 minutes
+imticket-p6-queue2 imticket-v2-queue:latest Up 7 minutes (healthy)
+imticket-p6-queue imticket-v2-queue:latest Up 7 minutes (healthy)
+imticket-p6-redis redis:7.4-alpine Up 7 minutes
+imticket-p6-rabbitmq rabbitmq:3.13-management Up 7 minutes
+imticket-p6-mysql mysql:8.4 Up 7 minutes
+{"status":"UP","groups":["liveness","readiness"]}
+{"status":"UP","groups":["liveness","readiness"]}
+payment_order_id	YES
+reservation_id	YES

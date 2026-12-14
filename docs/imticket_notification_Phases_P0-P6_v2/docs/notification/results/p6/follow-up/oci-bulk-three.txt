@@ -1,0 +1,13 @@
+imticket-p6-app-bulk-uncapped
+imticket-p6-app-bulk-three
+{"status":"UP","groups":["liveness","readiness"]}
+/imticket-p6-app-bulk-three NanoCPUs=2000000000
+/imticket-p6-mysql NanoCPUs=1250000000
+name	consumers	messages_ready	messages_unacknowledged
+notification.email.in-app	1	0	0
+notification.email	1	0	0
+notification.email.sms.dlq	0	1	0
+notification.email.bulk	3	0	0
+notification.email.in-app.dlq	0	0	0
+notification.email.sms	1	0	0
+notification.email.dlq	0	1	0

@@ -1,0 +1,21 @@
+{
+  "organizerRoleRequiredHttpStatus": 403,
+  "verifiedLeadMinutes": [
+    10,
+    60,
+    1440
+  ],
+  "previousSaleOpensAt": "2026-12-05T05:36:26.561328+00:00",
+  "updatedSaleOpensAt": "2026-12-05T05:36:48.528067+00:00",
+  "oldJobs": [
+    "1c6729ed-8b12-4c8d-8999-e13ba9230176",
+    "24b33adb-4966-4ae9-8f6d-9eba2e432cc7"
+  ],
+  "staleInboxCount": 0,
+  "unsubscribedInboxCount": 0,
+  "newEventId": "14a11f2f-df0c-4271-836e-63a8c928e335",
+  "killSignal": 9,
+  "publishedAfterRestartAttempts": 2,
+  "newInboxCountAfterReplay": 1,
+  "newOutboxRows": 1
+}

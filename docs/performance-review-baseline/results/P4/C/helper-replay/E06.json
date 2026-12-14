@@ -1,0 +1,222 @@
+{
+  "comparisons": [],
+  "config_differences": [],
+  "histograms": [],
+  "limitations": [
+    "Run-level percentiles are not pooled across runs.",
+    "Summary-only SLO checks do not provide event-level SLI ratios.",
+    "Observed differences and config changes do not prove causality.",
+    "No missing samples, events, or metrics are imputed."
+  ],
+  "reconciliations": [
+    {
+      "actual": 3000.0,
+      "delta": 0.0,
+      "expected": 3000.0,
+      "match": true,
+      "name": "journey-count"
+    },
+    {
+      "actual": 8745.0,
+      "delta": 0.0,
+      "expected": 8745.0,
+      "match": true,
+      "name": "contract-response-count"
+    },
+    {
+      "actual": 0.0,
+      "delta": 0.0,
+      "expected": 0.0,
+      "match": true,
+      "name": "http-503-count"
+    },
+    {
+      "actual": 0.0,
+      "delta": 0.0,
+      "expected": 0.0,
+      "match": true,
+      "name": "dropped-iteration-count"
+    },
+    {
+      "actual": 0.0,
+      "delta": 0.0,
+      "expected": 0.0,
+      "match": true,
+      "name": "integrity-violation-count"
+    },
+    {
+      "actual": 1500.0,
+      "delta": 0.0,
+      "expected": 1500.0,
+      "match": true,
+      "name": "seat-capacity"
+    }
+  ],
+  "reported_value_checks": [],
+  "run_summaries": [
+    {
+      "config": {
+        "active_permits": 100,
+        "admission_per_s": 300,
+        "seats": 1500,
+        "vus": 3000
+      },
+      "counters": {
+        "contract_success": 8745,
+        "contract_total": 8745,
+        "dropped_iterations": 0,
+        "http_503": 0,
+        "integrity_violations": 0,
+        "journeys_completed": 3000,
+        "journeys_started": 3000,
+        "seats_sold": 1500
+      },
+      "id": "peak-x100-y300",
+      "metrics": {
+        "admission_wait_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 90276.0
+        },
+        "booking_email_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 95294.0
+        },
+        "payment_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 3146.0
+        },
+        "queue_join_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 565.0
+        },
+        "queue_status_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 2511.0
+        },
+        "reserve_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 2917.0
+        },
+        "seat_read_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 1403.0
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "slo_checks": [
+    {
+      "name": "queue_join_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 565.0,
+      "run_id": "peak-x100-y300",
+      "source": "reported_run_statistic",
+      "status": "MISS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 500.0
+      }
+    },
+    {
+      "name": "queue_status_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 2511.0,
+      "run_id": "peak-x100-y300",
+      "source": "reported_run_statistic",
+      "status": "MISS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 200.0
+      }
+    },
+    {
+      "name": "admission_wait_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 90276.0,
+      "run_id": "peak-x100-y300",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 120000.0
+      }
+    },
+    {
+      "name": "seat_read_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 1403.0,
+      "run_id": "peak-x100-y300",
+      "source": "reported_run_statistic",
+      "status": "MISS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 500.0
+      }
+    },
+    {
+      "name": "reserve_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 2917.0,
+      "run_id": "peak-x100-y300",
+      "source": "reported_run_statistic",
+      "status": "MISS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 500.0
+      }
+    },
+    {
+      "name": "payment_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 3146.0,
+      "run_id": "peak-x100-y300",
+      "source": "reported_run_statistic",
+      "status": "MISS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 1000.0
+      }
+    },
+    {
+      "name": "booking_email_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 95294.0,
+      "run_id": "peak-x100-y300",
+      "source": "reported_run_statistic",
+      "status": "MISS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 10000.0
+      }
+    }
+  ]
+}

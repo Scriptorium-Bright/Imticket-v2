@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "id": "run14-interrupted",
+      "config": {
+        "load_path": "public-oci",
+        "candidate_code_deployed": "unknown",
+        "run_completed": false,
+        "exit_code": 130
+      },
+      "statistics": {
+        "nginx_join_request_p95": {
+          "statistic": "p95",
+          "value": 174,
+          "unit": "ms"
+        },
+        "nginx_join_upstream_p95": {
+          "statistic": "p95",
+          "value": 45,
+          "unit": "ms"
+        },
+        "nginx_status_request_p95": {
+          "statistic": "p95",
+          "value": 72,
+          "unit": "ms"
+        },
+        "nginx_status_upstream_p95": {
+          "statistic": "p95",
+          "value": 72,
+          "unit": "ms"
+        }
+      },
+      "counters": {
+        "vus_started": 3000,
+        "queue_admission_completed": 392,
+        "reservation_db_commit": 236,
+        "k6_reservation_success": 230,
+        "hikari_active_max": 2,
+        "hikari_pending_max": 0,
+        "k6_join_http_200": 2999,
+        "k6_join_http_total": 2999,
+        "k6_status_http_200": 85664,
+        "k6_status_http_total": 85664,
+        "server_tcp_capture_payload_verified_at_client": false
+      }
+    }
+  ]
+}

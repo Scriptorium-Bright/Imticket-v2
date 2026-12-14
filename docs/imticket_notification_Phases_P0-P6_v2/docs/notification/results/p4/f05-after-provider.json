@@ -1,0 +1,64 @@
+{
+  "eventId": "0a30b8a1-32d3-4be5-8749-acfc48214918",
+  "barrier": {
+    "eventId": "0a30b8a1-32d3-4be5-8749-acfc48214918",
+    "reservationId": 7,
+    "atUnixMs": 1796444377837
+  },
+  "killSignal": 9,
+  "killedAtMs": 1796444377954,
+  "before": {
+    "status": "PROCESSING",
+    "attempts": 1,
+    "failure": "-",
+    "nextActionMs": 1796444382827,
+    "deadLetterPending": false,
+    "providerMessageId": "-"
+  },
+  "after": {
+    "status": "ACCEPTED",
+    "attempts": 2,
+    "failure": "-",
+    "nextActionMs": 0,
+    "deadLetterPending": false,
+    "providerMessageId": "fake-0a30b8a1-32d3-4be5-8749-acfc48214918"
+  },
+  "gatewayBefore": [
+    {
+      "eventId": "0a30b8a1-32d3-4be5-8749-acfc48214918",
+      "reservationId": 7,
+      "atUnixMs": 1796444377831,
+      "elapsedMs": 0.121,
+      "duplicate": false,
+      "accepted": true,
+      "status": 202,
+      "attempt": 1,
+      "fault": null
+    }
+  ],
+  "gatewayAfter": [
+    {
+      "eventId": "0a30b8a1-32d3-4be5-8749-acfc48214918",
+      "reservationId": 7,
+      "atUnixMs": 1796444377831,
+      "elapsedMs": 0.121,
+      "duplicate": false,
+      "accepted": true,
+      "status": 202,
+      "attempt": 1,
+      "fault": null
+    },
+    {
+      "eventId": "0a30b8a1-32d3-4be5-8749-acfc48214918",
+      "reservationId": 7,
+      "atUnixMs": 1796444384995,
+      "elapsedMs": 0.407,
+      "duplicate": true,
+      "accepted": false,
+      "status": 202,
+      "attempt": 2,
+      "fault": null
+    }
+  ],
+  "brokerRedeliveryOrDuplicateMetric": 1.0
+}

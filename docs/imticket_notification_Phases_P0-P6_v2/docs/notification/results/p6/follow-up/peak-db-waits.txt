@@ -1,0 +1,60 @@
+2026-12-05T17:12:26Z
+Innodb_row_lock_current_waits	0
+Innodb_row_lock_time	46988
+Innodb_row_lock_waits	237
+Threads_running	2
+2026-12-05T17:12:28Z
+Innodb_row_lock_current_waits	0
+Innodb_row_lock_time	46988
+Innodb_row_lock_waits	237
+Threads_running	2
+2026-12-05T17:12:31Z
+Innodb_row_lock_current_waits	0
+Innodb_row_lock_time	46988
+Innodb_row_lock_waits	237
+Threads_running	2
+2026-12-05T17:12:33Z
+Innodb_row_lock_current_waits	0
+Innodb_row_lock_time	46988
+Innodb_row_lock_waits	237
+Threads_running	3
+2026-12-05T17:12:35Z
+Innodb_row_lock_current_waits	0
+Innodb_row_lock_time	46988
+Innodb_row_lock_waits	237
+Threads_running	3
+2026-12-05T17:12:38Z
+Innodb_row_lock_current_waits	0
+Innodb_row_lock_time	46988
+Innodb_row_lock_waits	237
+Threads_running	3
+2026-12-05T17:12:40Z
+Innodb_row_lock_current_waits	0
+Innodb_row_lock_time	46988
+Innodb_row_lock_waits	237
+Threads_running	10
+2026-12-05T17:12:42Z
+Innodb_row_lock_current_waits	0
+Innodb_row_lock_time	46988
+Innodb_row_lock_waits	237
+Threads_running	3
+2026-12-05T17:12:44Z
+Innodb_row_lock_current_waits	0
+Innodb_row_lock_time	46988
+Innodb_row_lock_waits	237
+Threads_running	7
+2026-12-05T17:12:46Z
+Innodb_row_lock_current_waits	0
+Innodb_row_lock_time	46988
+Innodb_row_lock_waits	237
+Threads_running	3
+2026-12-05T17:12:48Z
+Innodb_row_lock_current_waits	0
+Innodb_row_lock_time	46988
+Innodb_row_lock_waits	237
+Threads_running	2
+2026-12-05T17:12:50Z
+Innodb_row_lock_current_waits	0
+Innodb_row_lock_time	46988
+Innodb_row_lock_waits	237
+Threads_running	2

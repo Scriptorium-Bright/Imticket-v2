@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "profile": "musical-high",
+  "fixtureTemplate": "config/fixture-template.json",
+  "randomSeed": 20261202,
+  "requestTimeout": "30s",
+  "auth": {
+    "mode": "automatic",
+    "tokenPoolSize": 3000,
+    "accountWorkers": 4,
+    "tokenValidityMarginSeconds": 60
+  },
+  "measurement": {
+    "executor": "ramping-arrival-rate",
+    "timeUnit": "1s",
+    "startRate": 25,
+    "stages": [{"duration": "120s", "target": 25}],
+    "preAllocatedVUs": 200,
+    "maxVUs": 200,
+    "gracefulStop": "30s"
+  },
+  "warmup": {"enabled": false, "execution": null},
+  "prometheus": {
+    "job": "imticket-v2",
+    "application": "imticket-v2",
+    "scrapeIntervalSeconds": 5,
+    "stepSeconds": 5,
+    "rateWindow": "30s",
+    "contextBeforeSeconds": 30,
+    "contextAfterSeconds": 5,
+    "settleTimeoutSeconds": 15,
+    "queryTimeoutSeconds": 10
+  },
+  "validation": {
+    "arrivalCountTolerance": {"absoluteIterations": 2, "relative": 0.01},
+    "minimumApiSamples": 100
+  },
+  "inventory": {"mode": "db"},
+  "workloadModel": "reselection",
+  "reselection": {
+    "selectionPolicy": "preferred-region-then-other-then-all",
+    "thinkTime": {"enabled": false, "distribution": null, "duration": null, "min": null, "max": null},
+    "abandonment": {"enabled": false, "maxReselections": null, "maxDuration": null},
+    "safetyGuard": {"maxJourneyDuration": "60s"}
+  }
+}

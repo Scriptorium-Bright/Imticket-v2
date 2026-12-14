@@ -1,0 +1,5 @@
+imticket-p6-nginx-restored
+imticket-p6-app-relay-baseline
+imticket-p6-app-relay-baseline
+imticket-p6-nginx-restored
+{"status":"UP","groups":["liveness","readiness"]}

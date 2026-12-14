@@ -1,0 +1,32 @@
+{
+  "eventId": "9360d477-b5fa-45cd-9e23-53eff81b920b",
+  "intermediate": {
+    "status": "UNKNOWN",
+    "attempts": 1,
+    "failure": "IOException",
+    "nextActionMs": 0,
+    "deadLetterPending": false,
+    "providerMessageId": "-"
+  },
+  "gateway": [
+    {
+      "eventId": "9360d477-b5fa-45cd-9e23-53eff81b920b",
+      "reservationId": 15,
+      "atUnixMs": 1796444450885,
+      "elapsedMs": 0.477,
+      "duplicate": false,
+      "accepted": true,
+      "status": 202,
+      "attempt": 1,
+      "fault": "drop-accepted"
+    }
+  ],
+  "delivery": {
+    "status": "UNKNOWN",
+    "attempts": 1,
+    "failure": "IOException",
+    "nextActionMs": 0,
+    "deadLetterPending": false,
+    "providerMessageId": "-"
+  }
+}

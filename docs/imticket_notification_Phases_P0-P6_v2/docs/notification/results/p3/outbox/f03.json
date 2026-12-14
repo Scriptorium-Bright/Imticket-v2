@@ -1,0 +1,27 @@
+{
+  "failure": {
+    "eventId": "4752a6e0-9413-4939-b28f-14a6bcafe817",
+    "status": "PENDING",
+    "attempts": 1,
+    "failure": "TIMEOUT",
+    "lease": "-"
+  },
+  "after": {
+    "eventId": "4752a6e0-9413-4939-b28f-14a6bcafe817",
+    "status": "PUBLISHED",
+    "attempts": 2,
+    "failure": "-",
+    "lease": "-"
+  },
+  "suppressedConfirmFrames": 1,
+  "provider": [
+    {
+      "eventId": "4752a6e0-9413-4939-b28f-14a6bcafe817",
+      "reservationId": 4,
+      "atUnixMs": 1796442207784,
+      "elapsedMs": 0.035,
+      "duplicate": false,
+      "status": 202
+    }
+  ]
+}

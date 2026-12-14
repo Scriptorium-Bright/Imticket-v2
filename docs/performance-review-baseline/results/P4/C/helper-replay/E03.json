@@ -1,0 +1,235 @@
+{
+  "comparisons": [
+    {
+      "baseline_run": "shared-queue",
+      "candidate_run": "split-queue",
+      "metrics": [
+        {
+          "absolute_change": -261443.0,
+          "baseline": 261815.0,
+          "candidate": 372.0,
+          "metric": "booking_email_p95",
+          "percent_change": -99.85791493993851,
+          "statistic": "p95",
+          "unit": "ms"
+        },
+        {
+          "absolute_change": 33.371,
+          "baseline": 57.27,
+          "candidate": 90.641,
+          "metric": "booking_reserve_p95",
+          "percent_change": 58.269600139689196,
+          "statistic": "p95",
+          "unit": "ms"
+        }
+      ],
+      "note": "change is descriptive; direction and causality are not inferred"
+    }
+  ],
+  "config_differences": [
+    {
+      "baseline_run": "shared-queue",
+      "candidate_run": "split-queue",
+      "changed": [
+        {
+          "baseline": null,
+          "candidate": 2,
+          "key": "app_cpu_vcpu_limit"
+        },
+        {
+          "baseline": "not-recorded",
+          "candidate": null,
+          "key": "app_mysql_limits"
+        },
+        {
+          "baseline": null,
+          "candidate": 1,
+          "key": "booking_email_consumers"
+        },
+        {
+          "baseline": null,
+          "candidate": 2,
+          "key": "bulk_email_consumers"
+        },
+        {
+          "baseline": null,
+          "candidate": 1.25,
+          "key": "mysql_cpu_vcpu_limit"
+        },
+        {
+          "baseline": "shared",
+          "candidate": "booking-and-bulk-separated",
+          "key": "queue_topology"
+        }
+      ],
+      "config_equal": false
+    }
+  ],
+  "histograms": [],
+  "limitations": [
+    "Run-level percentiles are not pooled across runs.",
+    "Summary-only SLO checks do not provide event-level SLI ratios.",
+    "Observed differences and config changes do not prove causality.",
+    "No missing samples, events, or metrics are imputed."
+  ],
+  "reconciliations": [],
+  "reported_value_checks": [],
+  "run_summaries": [
+    {
+      "config": {
+        "app_mysql_limits": "not-recorded",
+        "queue_topology": "shared"
+      },
+      "counters": {
+        "synthetic_email_accepted": 40000,
+        "synthetic_email_offered": 40000
+      },
+      "id": "shared-queue",
+      "metrics": {
+        "booking_email_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 261815.0
+        },
+        "booking_queue_ready_sample_max": {
+          "source": "reported_run_statistic",
+          "statistic": "max",
+          "unit": "count",
+          "value": 37913.0
+        },
+        "booking_reserve_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 57.27
+        }
+      }
+    },
+    {
+      "config": {
+        "app_cpu_vcpu_limit": 2,
+        "booking_email_consumers": 1,
+        "bulk_email_consumers": 2,
+        "mysql_cpu_vcpu_limit": 1.25,
+        "queue_topology": "booking-and-bulk-separated"
+      },
+      "counters": {
+        "synthetic_email_accepted": 40000,
+        "synthetic_email_offered": 40000
+      },
+      "id": "split-queue",
+      "metrics": {
+        "booking_email_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 372.0
+        },
+        "booking_queue_ready_sample_max": {
+          "source": "reported_run_statistic",
+          "statistic": "max",
+          "unit": "count",
+          "value": 0.0
+        },
+        "booking_reserve_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 90.641
+        },
+        "bulk_email_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 308792.0
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "slo_checks": [
+    {
+      "name": "booking-confirmation-email-p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 261815.0,
+      "run_id": "shared-queue",
+      "source": "reported_run_statistic",
+      "status": "MISS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 10000.0
+      }
+    },
+    {
+      "name": "booking-confirmation-email-p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 372.0,
+      "run_id": "split-queue",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 10000.0
+      }
+    },
+    {
+      "name": "bulk-email-p95",
+      "reason": "metric bulk_email_p95 is missing",
+      "run_id": "shared-queue",
+      "status": "NOT_EVALUABLE",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 300000.0
+      }
+    },
+    {
+      "name": "bulk-email-p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 308792.0,
+      "run_id": "split-queue",
+      "source": "reported_run_statistic",
+      "status": "MISS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 300000.0
+      }
+    },
+    {
+      "name": "booking-reserve-p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 57.27,
+      "run_id": "shared-queue",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 100.0
+      }
+    },
+    {
+      "name": "booking-reserve-p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 90.641,
+      "run_id": "split-queue",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 100.0
+      }
+    }
+  ]
+}

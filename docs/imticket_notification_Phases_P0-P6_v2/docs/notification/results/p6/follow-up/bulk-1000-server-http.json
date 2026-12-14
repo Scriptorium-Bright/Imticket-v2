@@ -1,0 +1,21 @@
+{
+  "condition": "300/s drain completed to end of 1000/s measured k6 workload, including 1000/s warmup",
+  "source": "delta of app http_server_requests_seconds_bucket on isolated OCI",
+  "routes": {
+    "/api/payments/{paymentOrderId}/verify": {
+      "observations": 257,
+      "p95UpperBucketMs": 67.109,
+      "p99UpperBucketMs": 111.848
+    },
+    "/api/reservations/pre-reserve": {
+      "observations": 340,
+      "p95UpperBucketMs": 55.924,
+      "p99UpperBucketMs": 89.478
+    },
+    "/api/seats/{performanceTimeId}": {
+      "observations": 341,
+      "p95UpperBucketMs": 33.554,
+      "p99UpperBucketMs": 44.739
+    }
+  }
+}

@@ -1,0 +1,4032 @@
+[
+  {
+    "label": "A1",
+    "runId": "20261205T032226.515574KST_musical-low_single-attempt_baseline_run-01",
+    "rate": 0,
+    "startMs": 1796408549235.0,
+    "endMs": 1796408589303.681,
+    "runExitCode": 0,
+    "bookingTps": 5.914844064623998,
+    "journeysStarted": 320,
+    "bookings": 237,
+    "journeysCompleted": 320,
+    "dropped": 0,
+    "httpRequests": 1671,
+    "http5xx": 0,
+    "businessFailures": {
+      "seat-unavailable": 83
+    },
+    "systemFailures": {},
+    "httpLatency": {
+      "count": 1671,
+      "avg": 9.33376867444643,
+      "min": 2.335021,
+      "p50": 7.789189,
+      "p95": 19.096130000000002,
+      "p99": 27.069988899999988,
+      "max": 47.489542
+    },
+    "apiLatency": {
+      "seat-map": {
+        "count": 320,
+        "avg": 7.260647296874998,
+        "min": 5.223446,
+        "p50": 6.2136555,
+        "p95": 12.498207,
+        "p99": 20.894727350000007,
+        "max": 38.856905
+      },
+      "selection-summary": {
+        "count": 320,
+        "avg": 4.12796856875,
+        "min": 2.485582,
+        "p50": 3.457851,
+        "p95": 7.301261,
+        "p99": 10.595084,
+        "max": 18.773647
+      },
+      "pre-reserve": {
+        "count": 320,
+        "avg": 16.685770221875014,
+        "min": 10.827656,
+        "p50": 15.614159,
+        "p95": 25.16154740000001,
+        "p99": 35.36686933000001,
+        "max": 47.489542
+      },
+      "payment-prepare": {
+        "count": 237,
+        "avg": 9.71868372151899,
+        "min": 6.057454,
+        "p50": 8.791758,
+        "p95": 15.4952262,
+        "p99": 21.879141239999946,
+        "max": 39.29715
+      },
+      "payment-verify": {
+        "count": 237,
+        "avg": 13.12223075527426,
+        "min": 8.089111,
+        "p50": 12.251189,
+        "p95": 18.848983999999998,
+        "p99": 26.230434239999997,
+        "max": 43.899711
+      },
+      "reservation-detail": {
+        "count": 237,
+        "avg": 5.061718042194094,
+        "min": 2.335021,
+        "p50": 4.161037,
+        "p95": 10.560934,
+        "p99": 16.089322559999964,
+        "max": 19.901977
+      }
+    },
+    "apiSuccessLatency": {
+      "seat-map": {
+        "count": 320,
+        "p95": 12.498207,
+        "p99": 20.894727350000007
+      },
+      "selection-summary": {
+        "count": 320,
+        "p95": 7.301261,
+        "p99": 10.595084
+      },
+      "pre-reserve": {
+        "count": 237,
+        "p95": 27.338571199999997,
+        "p99": 36.61957235999998
+      },
+      "payment-prepare": {
+        "count": 237,
+        "p95": 15.4952262,
+        "p99": 21.879141239999946
+      },
+      "payment-verify": {
+        "count": 237,
+        "p95": 18.848983999999998,
+        "p99": 26.230434239999997
+      },
+      "reservation-detail": {
+        "count": 237,
+        "p95": 10.560934,
+        "p99": 16.089322559999964
+      }
+    },
+    "bookingLatency": {
+      "count": 237,
+      "avg": 82.73417721518987,
+      "min": 58,
+      "p50": 76.0,
+      "p95": 118.19999999999999,
+      "p99": 162.5999999999998,
+      "max": 257
+    },
+    "injector": null,
+    "achievedEmailPerSec": 0,
+    "audit": {
+      "bookingConfirmedApplied": 237,
+      "gatewayBookingEvents": 237,
+      "reservedSeats": 329,
+      "k6SeatsConfirmed": 329,
+      "reservationMismatch": [],
+      "seatMismatch": [],
+      "bookingMissing": [],
+      "bookingExtra": [],
+      "bookingDuplicate": [],
+      "syntheticSent": 0,
+      "syntheticAccepted": 0,
+      "syntheticMissingCount": 0,
+      "syntheticExtraCount": 0,
+      "deliveryStatuses": {
+        "ACCEPTED": 237
+      },
+      "gatewayDuplicate": 0,
+      "gatewayOnlyCount": 0,
+      "dbOnlyCount": 0,
+      "endQueue": {
+        "notification.email": [
+          0,
+          0
+        ],
+        "notification.email.dlq": [
+          0,
+          0
+        ]
+      },
+      "queueEmptyObservedAtMs": 1796408590300,
+      "k6PaymentApplied": 237,
+      "k6BookingCompleted": 237,
+      "k6ScenarioStartMs": 1796408549235,
+      "k6WorkloadEndMs": 1796408589303,
+      "injectorOverlapFraction": null,
+      "targetRateAndOverlapPassed": true,
+      "integrityPassed": true
+    },
+    "peaks": {
+      "app_cpu": 0.42,
+      "system_cpu": 0.42206975,
+      "tomcat_busy": 2.0,
+      "hikari_active": 2.0,
+      "hikari_pending": 0.0,
+      "executor_queue": 0.0
+    },
+    "queuePeaks": {
+      "queue_ready": 0.0,
+      "queue_unacked": 1.0
+    },
+    "publisherRejectedDelta": 0.0,
+    "hikariTimeoutDelta": 0.0,
+    "containerCpuMaxPct": {
+      "mysql": 24.75,
+      "rabbitmq": 83.94,
+      "app": 82.12
+    },
+    "containerCpuMedianPct": {
+      "mysql": 15.015,
+      "rabbitmq": 6.510000000000001,
+      "app": 29.175
+    },
+    "containerCpuSamples": {
+      "mysql": 12,
+      "rabbitmq": 12,
+      "app": 12
+    },
+    "gatewayMeanMs": 1.4387469649124653,
+    "gatewayCallsMeasured": 228.0,
+    "mysqlStatusDelta": {
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_data_writes": 9165,
+      "Innodb_row_lock_current_waits": 0,
+      "Innodb_row_lock_time": 0,
+      "Innodb_row_lock_waits": 0,
+      "Queries": 18703,
+      "Threads_running": 0
+    },
+    "queueRecovery": {
+      "lastNonzeroAfterPublishSec": 0,
+      "firstSustainedZeroAfterPublishSec": 1.8253190517425537,
+      "lastGatewayAcceptAfterPublishSec": 0.003319091796875,
+      "brokerEmptyObservedAfterPublishSec": 0.996319091796875,
+      "bookingEmailsAcceptedAfterPublish": 1,
+      "lastBookingEmailAfterPublishSec": 0.003319091796875
+    },
+    "prometheusSeriesCount": {
+      "executor_queue": 1,
+      "hikari_active": 1,
+      "jvm_gc": 3,
+      "gateway_time_count": 1,
+      "executor_rejected": 1,
+      "app_cpu": 1,
+      "tomcat_busy": 1,
+      "email_outcomes": 1,
+      "gateway_time_sum": 1,
+      "broker_ack": 3,
+      "hikari_pending": 1,
+      "scrape_up": 3,
+      "system_cpu": 1,
+      "queue_ready": 2,
+      "queue_unacked": 2,
+      "hikari_timeout": 1
+    },
+    "k6PrometheusStatus": "collected",
+    "loadValidation": "passed",
+    "previousDeliveryId": 14437
+  },
+  {
+    "label": "A1-preflight",
+    "runId": "20261205T031629.870555KST_musical-low_single-attempt_baseline_run-01",
+    "rate": 0,
+    "startMs": 1796408192613.0,
+    "endMs": 1796408232616.7158,
+    "runExitCode": 0,
+    "bookingTps": 5.899451942098322,
+    "journeysStarted": 319,
+    "bookings": 236,
+    "journeysCompleted": 319,
+    "dropped": 0,
+    "httpRequests": 1665,
+    "http5xx": 0,
+    "businessFailures": {
+      "seat-unavailable": 83
+    },
+    "systemFailures": {},
+    "httpLatency": {
+      "count": 1665,
+      "avg": 9.753564909309306,
+      "min": 2.788385,
+      "p50": 8.199353,
+      "p95": 19.370588799999997,
+      "p99": 29.81807567999997,
+      "max": 61.341347
+    },
+    "apiLatency": {
+      "seat-map": {
+        "count": 319,
+        "avg": 7.622699119122266,
+        "min": 5.54397,
+        "p50": 6.448817,
+        "p95": 11.876309199999998,
+        "p99": 23.372939919999997,
+        "max": 41.800733
+      },
+      "selection-summary": {
+        "count": 319,
+        "avg": 4.681753808777428,
+        "min": 3.003507,
+        "p50": 3.869235,
+        "p95": 8.218497099999997,
+        "p99": 12.656259219999999,
+        "max": 40.755923
+      },
+      "pre-reserve": {
+        "count": 319,
+        "avg": 16.942615498432595,
+        "min": 11.073858,
+        "p50": 15.544618,
+        "p95": 25.208645299999986,
+        "p99": 34.66769984,
+        "max": 61.341347
+      },
+      "payment-prepare": {
+        "count": 236,
+        "avg": 9.90449760169492,
+        "min": 6.588739,
+        "p50": 9.069081,
+        "p95": 16.65135775,
+        "p99": 22.273324750000008,
+        "max": 29.712465
+      },
+      "payment-verify": {
+        "count": 236,
+        "avg": 13.91026010593219,
+        "min": 9.139201,
+        "p50": 12.722233,
+        "p95": 19.12164,
+        "p99": 48.62510760000009,
+        "max": 58.144638
+      },
+      "reservation-detail": {
+        "count": 236,
+        "avg": 5.464355622881355,
+        "min": 2.788385,
+        "p50": 4.667301999999999,
+        "p95": 10.978088,
+        "p99": 15.342750950000003,
+        "max": 17.037032
+      }
+    },
+    "apiSuccessLatency": {
+      "seat-map": {
+        "count": 319,
+        "p95": 11.876309199999998,
+        "p99": 23.372939919999997
+      },
+      "selection-summary": {
+        "count": 319,
+        "p95": 8.218497099999997,
+        "p99": 12.656259219999999
+      },
+      "pre-reserve": {
+        "count": 236,
+        "p95": 25.9541715,
+        "p99": 34.6144623
+      },
+      "payment-prepare": {
+        "count": 236,
+        "p95": 16.65135775,
+        "p99": 22.273324750000008
+      },
+      "payment-verify": {
+        "count": 236,
+        "p95": 19.12164,
+        "p99": 48.62510760000009
+      },
+      "reservation-detail": {
+        "count": 236,
+        "p95": 10.978088,
+        "p99": 15.342750950000003
+      }
+    },
+    "bookingLatency": {
+      "count": 236,
+      "avg": 84.61016949152543,
+      "min": 62,
+      "p50": 78.0,
+      "p95": 119.5,
+      "p99": 179.50000000000006,
+      "max": 220
+    },
+    "injector": null,
+    "achievedEmailPerSec": 0,
+    "audit": {
+      "bookingConfirmedApplied": 236,
+      "gatewayBookingEvents": 236,
+      "reservedSeats": 327,
+      "k6SeatsConfirmed": 327,
+      "reservationMismatch": [],
+      "seatMismatch": [],
+      "bookingMissing": [],
+      "bookingExtra": [],
+      "bookingDuplicate": [],
+      "syntheticSent": 0,
+      "syntheticAccepted": 0,
+      "syntheticMissingCount": 0,
+      "syntheticExtraCount": 0,
+      "deliveryStatuses": {
+        "ACCEPTED": 236
+      },
+      "gatewayDuplicate": 0,
+      "gatewayOnlyCount": 0,
+      "dbOnlyCount": 0,
+      "endQueue": {
+        "notification.email": [
+          0,
+          0
+        ],
+        "notification.email.dlq": [
+          0,
+          0
+        ]
+      },
+      "queueEmptyObservedAtMs": 1796408233555,
+      "k6PaymentApplied": 236,
+      "k6BookingCompleted": 236,
+      "k6ScenarioStartMs": 1796408192613,
+      "k6WorkloadEndMs": 1796408232616,
+      "injectorOverlapFraction": null,
+      "targetRateAndOverlapPassed": true,
+      "integrityPassed": true
+    },
+    "peaks": {
+      "app_cpu": 0.2846153846153846,
+      "system_cpu": 0.30593884615384614,
+      "tomcat_busy": 2.0,
+      "hikari_active": 1.0,
+      "hikari_pending": 0.0,
+      "executor_queue": 0.0
+    },
+    "queuePeaks": {
+      "queue_ready": 0.0,
+      "queue_unacked": 1.0
+    },
+    "publisherRejectedDelta": 0.0,
+    "hikariTimeoutDelta": 0.0,
+    "containerCpuMaxPct": {},
+    "containerCpuMedianPct": {},
+    "containerCpuSamples": {},
+    "gatewayMeanMs": null,
+    "gatewayCallsMeasured": null,
+    "mysqlStatusDelta": {
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_data_writes": 8644,
+      "Innodb_row_lock_current_waits": 0,
+      "Innodb_row_lock_time": 0,
+      "Innodb_row_lock_waits": 0,
+      "Queries": 18533,
+      "Threads_running": 0
+    },
+    "queueRecovery": {
+      "lastNonzeroAfterPublishSec": 0,
+      "firstSustainedZeroAfterPublishSec": 1.875284194946289,
+      "lastGatewayAcceptAfterPublishSec": -0.0417158203125,
+      "brokerEmptyObservedAfterPublishSec": 0.9382841796875,
+      "bookingEmailsAcceptedAfterPublish": 0,
+      "lastBookingEmailAfterPublishSec": null
+    },
+    "prometheusSeriesCount": {
+      "executor_queue": 1,
+      "hikari_active": 1,
+      "jvm_gc": 3,
+      "executor_rejected": 1,
+      "app_cpu": 1,
+      "tomcat_busy": 1,
+      "email_outcomes": 1,
+      "broker_ack": 3,
+      "hikari_pending": 1,
+      "scrape_up": 3,
+      "system_cpu": 1,
+      "queue_ready": 2,
+      "queue_unacked": 2,
+      "hikari_timeout": 1
+    },
+    "k6PrometheusStatus": "collection-failed",
+    "loadValidation": "needs-review",
+    "previousDeliveryId": 1916
+  },
+  {
+    "label": "A2",
+    "runId": "20261205T034049.445497KST_musical-low_single-attempt_baseline_run-01",
+    "rate": 0,
+    "startMs": 1796409651608.0,
+    "endMs": 1796409691614.178,
+    "runExitCode": 0,
+    "bookingTps": 5.899088900139448,
+    "journeysStarted": 319,
+    "bookings": 236,
+    "journeysCompleted": 319,
+    "dropped": 0,
+    "httpRequests": 1665,
+    "http5xx": 0,
+    "businessFailures": {
+      "seat-unavailable": 83
+    },
+    "systemFailures": {},
+    "httpLatency": {
+      "count": 1665,
+      "avg": 7.9560326726726815,
+      "min": 1.903057,
+      "p50": 6.73514,
+      "p95": 15.818389,
+      "p99": 22.724576159999994,
+      "max": 43.235467
+    },
+    "apiLatency": {
+      "seat-map": {
+        "count": 319,
+        "avg": 6.397498144200623,
+        "min": 4.990765,
+        "p50": 5.638251,
+        "p95": 10.430665999999999,
+        "p99": 13.196132219999999,
+        "max": 21.335391
+      },
+      "selection-summary": {
+        "count": 319,
+        "avg": 3.5132283793103456,
+        "min": 2.137699,
+        "p50": 2.866865,
+        "p95": 7.242961099999995,
+        "p99": 9.494695239999992,
+        "max": 18.092242
+      },
+      "pre-reserve": {
+        "count": 319,
+        "avg": 14.201153949843253,
+        "min": 10.154931,
+        "p50": 13.141958,
+        "p95": 21.1269771,
+        "p99": 27.74135513999999,
+        "max": 39.376792
+      },
+      "payment-prepare": {
+        "count": 236,
+        "avg": 8.168631771186442,
+        "min": 5.438849,
+        "p50": 7.5022470000000006,
+        "p95": 11.9547565,
+        "p99": 16.920433550000006,
+        "max": 22.420881
+      },
+      "payment-verify": {
+        "count": 236,
+        "avg": 11.254289563559327,
+        "min": 7.430747,
+        "p50": 10.273171999999999,
+        "p95": 15.283847249999999,
+        "p99": 26.39421615000003,
+        "max": 43.235467
+      },
+      "reservation-detail": {
+        "count": 236,
+        "avg": 4.115657177966101,
+        "min": 1.903057,
+        "p50": 3.578492,
+        "p95": 7.3805162499999994,
+        "p99": 11.018287,
+        "max": 28.305413
+      }
+    },
+    "apiSuccessLatency": {
+      "seat-map": {
+        "count": 319,
+        "p95": 10.430665999999999,
+        "p99": 13.196132219999999
+      },
+      "selection-summary": {
+        "count": 319,
+        "p95": 7.242961099999995,
+        "p99": 9.494695239999992
+      },
+      "pre-reserve": {
+        "count": 236,
+        "p95": 20.7042755,
+        "p99": 26.04313495
+      },
+      "payment-prepare": {
+        "count": 236,
+        "p95": 11.9547565,
+        "p99": 16.920433550000006
+      },
+      "payment-verify": {
+        "count": 236,
+        "p95": 15.283847249999999,
+        "p99": 26.39421615000003
+      },
+      "reservation-detail": {
+        "count": 236,
+        "p95": 7.3805162499999994,
+        "p99": 11.018287
+      }
+    },
+    "bookingLatency": {
+      "count": 236,
+      "avg": 72.7542372881356,
+      "min": 56,
+      "p50": 67.5,
+      "p95": 103.5,
+      "p99": 149.4000000000002,
+      "max": 168
+    },
+    "injector": null,
+    "achievedEmailPerSec": 0,
+    "audit": {
+      "bookingConfirmedApplied": 236,
+      "gatewayBookingEvents": 236,
+      "reservedSeats": 327,
+      "k6SeatsConfirmed": 327,
+      "reservationMismatch": [],
+      "seatMismatch": [],
+      "bookingMissing": [],
+      "bookingExtra": [],
+      "bookingDuplicate": [],
+      "syntheticSent": 0,
+      "syntheticAccepted": 0,
+      "syntheticMissingCount": 0,
+      "syntheticExtraCount": 0,
+      "deliveryStatuses": {
+        "ACCEPTED": 236
+      },
+      "gatewayDuplicate": 0,
+      "gatewayOnlyCount": 0,
+      "dbOnlyCount": 0,
+      "endQueue": {
+        "notification.email": [
+          0,
+          0
+        ],
+        "notification.email.dlq": [
+          0,
+          0
+        ]
+      },
+      "queueEmptyObservedAtMs": 1796409693101,
+      "k6PaymentApplied": 236,
+      "k6BookingCompleted": 236,
+      "k6ScenarioStartMs": 1796409651608,
+      "k6WorkloadEndMs": 1796409691614,
+      "injectorOverlapFraction": null,
+      "targetRateAndOverlapPassed": true,
+      "integrityPassed": true
+    },
+    "peaks": {
+      "app_cpu": 0.1,
+      "system_cpu": 0.1005585,
+      "tomcat_busy": 2.0,
+      "hikari_active": 1.0,
+      "hikari_pending": 0.0,
+      "executor_queue": 0.0
+    },
+    "queuePeaks": {
+      "queue_ready": 0.0,
+      "queue_unacked": 1.0
+    },
+    "publisherRejectedDelta": 0.0,
+    "hikariTimeoutDelta": 0.0,
+    "containerCpuMaxPct": {
+      "mysql": 18.62,
+      "rabbitmq": 80.28,
+      "app": 22.62
+    },
+    "containerCpuMedianPct": {
+      "mysql": 14.23,
+      "rabbitmq": 4.745,
+      "app": 16.335
+    },
+    "containerCpuSamples": {
+      "mysql": 12,
+      "rabbitmq": 12,
+      "app": 12
+    },
+    "gatewayMeanMs": 1.292173570135575,
+    "gatewayCallsMeasured": 221.0,
+    "mysqlStatusDelta": {
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_data_writes": 10339,
+      "Innodb_row_lock_current_waits": 0,
+      "Innodb_row_lock_time": 0,
+      "Innodb_row_lock_waits": 0,
+      "Queries": 18676,
+      "Threads_running": 0
+    },
+    "queueRecovery": {
+      "lastNonzeroAfterPublishSec": 0,
+      "firstSustainedZeroAfterPublishSec": 1.9138221740722656,
+      "lastGatewayAcceptAfterPublishSec": -0.048177978515625,
+      "brokerEmptyObservedAfterPublishSec": 1.486822021484375,
+      "bookingEmailsAcceptedAfterPublish": 0,
+      "lastBookingEmailAfterPublishSec": null
+    },
+    "prometheusSeriesCount": {
+      "executor_queue": 1,
+      "hikari_active": 1,
+      "jvm_gc": 3,
+      "gateway_time_count": 1,
+      "executor_rejected": 1,
+      "app_cpu": 1,
+      "tomcat_busy": 1,
+      "email_outcomes": 1,
+      "gateway_time_sum": 1,
+      "broker_ack": 3,
+      "hikari_pending": 1,
+      "scrape_up": 3,
+      "system_cpu": 1,
+      "queue_ready": 2,
+      "queue_unacked": 2,
+      "hikari_timeout": 1
+    },
+    "k6PrometheusStatus": "collected",
+    "loadValidation": "passed",
+    "previousDeliveryId": 119737
+  },
+  {
+    "label": "A3",
+    "runId": "20261205T034813.691480KST_musical-low_single-attempt_baseline_run-01",
+    "rate": 0,
+    "startMs": 1796410096760.0,
+    "endMs": 1796410136763.748,
+    "runExitCode": 0,
+    "bookingTps": 5.899447230634299,
+    "journeysStarted": 319,
+    "bookings": 236,
+    "journeysCompleted": 319,
+    "dropped": 0,
+    "httpRequests": 1665,
+    "http5xx": 0,
+    "businessFailures": {
+      "seat-unavailable": 83
+    },
+    "systemFailures": {},
+    "httpLatency": {
+      "count": 1665,
+      "avg": 7.836672746546553,
+      "min": 2.063539,
+      "p50": 6.562458,
+      "p95": 15.674436,
+      "p99": 21.68110695999999,
+      "max": 87.676782
+    },
+    "apiLatency": {
+      "seat-map": {
+        "count": 319,
+        "avg": 6.039806965517235,
+        "min": 5.080325,
+        "p50": 5.578249,
+        "p95": 8.188953099999996,
+        "p99": 10.405217539999995,
+        "max": 13.732122
+      },
+      "selection-summary": {
+        "count": 319,
+        "avg": 3.3025355454545435,
+        "min": 2.161899,
+        "p50": 2.767785,
+        "p95": 6.018229999999997,
+        "p99": 8.75373463999999,
+        "max": 14.688731
+      },
+      "pre-reserve": {
+        "count": 319,
+        "avg": 14.079719442006267,
+        "min": 9.761207,
+        "p50": 13.068036,
+        "p95": 21.403342299999988,
+        "p99": 27.653354379999993,
+        "max": 30.783754
+      },
+      "payment-prepare": {
+        "count": 236,
+        "avg": 8.588440881355927,
+        "min": 5.63037,
+        "p50": 7.480707000000001,
+        "p95": 13.0570965,
+        "p99": 16.8553023,
+        "max": 87.676782
+      },
+      "payment-verify": {
+        "count": 236,
+        "avg": 10.943093605932198,
+        "min": 7.561747,
+        "p50": 10.188071,
+        "p95": 15.71137025,
+        "p99": 18.56504965,
+        "max": 23.718612
+      },
+      "reservation-detail": {
+        "count": 236,
+        "avg": 4.097373817796609,
+        "min": 2.063539,
+        "p50": 3.695353,
+        "p95": 7.330886,
+        "p99": 9.666393650000002,
+        "max": 9.889408
+      }
+    },
+    "apiSuccessLatency": {
+      "seat-map": {
+        "count": 319,
+        "p95": 8.188953099999996,
+        "p99": 10.405217539999995
+      },
+      "selection-summary": {
+        "count": 319,
+        "p95": 6.018229999999997,
+        "p99": 8.75373463999999
+      },
+      "pre-reserve": {
+        "count": 236,
+        "p95": 21.67123325,
+        "p99": 27.187322050000013
+      },
+      "payment-prepare": {
+        "count": 236,
+        "p95": 13.0570965,
+        "p99": 16.8553023
+      },
+      "payment-verify": {
+        "count": 236,
+        "p95": 15.71137025,
+        "p99": 18.56504965
+      },
+      "reservation-detail": {
+        "count": 236,
+        "p95": 7.330886,
+        "p99": 9.666393650000002
+      }
+    },
+    "bookingLatency": {
+      "count": 236,
+      "avg": 72.05932203389831,
+      "min": 55,
+      "p50": 69.0,
+      "p95": 95.25,
+      "p99": 115.50000000000006,
+      "max": 152
+    },
+    "injector": null,
+    "achievedEmailPerSec": 0,
+    "audit": {
+      "bookingConfirmedApplied": 236,
+      "gatewayBookingEvents": 236,
+      "reservedSeats": 327,
+      "k6SeatsConfirmed": 327,
+      "reservationMismatch": [],
+      "seatMismatch": [],
+      "bookingMissing": [],
+      "bookingExtra": [],
+      "bookingDuplicate": [],
+      "syntheticSent": 0,
+      "syntheticAccepted": 0,
+      "syntheticMissingCount": 0,
+      "syntheticExtraCount": 0,
+      "deliveryStatuses": {
+        "ACCEPTED": 236
+      },
+      "gatewayDuplicate": 0,
+      "gatewayOnlyCount": 0,
+      "dbOnlyCount": 0,
+      "endQueue": {
+        "notification.email": [
+          0,
+          0
+        ],
+        "notification.email.dlq": [
+          0,
+          0
+        ]
+      },
+      "queueEmptyObservedAtMs": 1796410138122,
+      "k6PaymentApplied": 236,
+      "k6BookingCompleted": 236,
+      "k6ScenarioStartMs": 1796410096760,
+      "k6WorkloadEndMs": 1796410136763,
+      "injectorOverlapFraction": null,
+      "targetRateAndOverlapPassed": true,
+      "integrityPassed": true
+    },
+    "peaks": {
+      "app_cpu": 0.105,
+      "system_cpu": 0.1059115,
+      "tomcat_busy": 1.0,
+      "hikari_active": 2.0,
+      "hikari_pending": 0.0,
+      "executor_queue": 0.0
+    },
+    "queuePeaks": {
+      "queue_ready": 0.0,
+      "queue_unacked": 1.0
+    },
+    "publisherRejectedDelta": 0.0,
+    "hikariTimeoutDelta": 0.0,
+    "containerCpuMaxPct": {
+      "mysql": 20.39,
+      "rabbitmq": 78.04,
+      "app": 21.4
+    },
+    "containerCpuMedianPct": {
+      "mysql": 15.92,
+      "rabbitmq": 20.69,
+      "app": 16.75
+    },
+    "containerCpuSamples": {
+      "mysql": 13,
+      "rabbitmq": 13,
+      "app": 13
+    },
+    "gatewayMeanMs": 1.2765009247786578,
+    "gatewayCallsMeasured": 226.0,
+    "mysqlStatusDelta": {
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_data_writes": 10287,
+      "Innodb_row_lock_current_waits": 0,
+      "Innodb_row_lock_time": 0,
+      "Innodb_row_lock_waits": 0,
+      "Queries": 18494,
+      "Threads_running": 0
+    },
+    "queueRecovery": {
+      "lastNonzeroAfterPublishSec": 1.8572521209716797,
+      "firstSustainedZeroAfterPublishSec": null,
+      "lastGatewayAcceptAfterPublishSec": -0.045748046875,
+      "brokerEmptyObservedAfterPublishSec": 1.358251953125,
+      "bookingEmailsAcceptedAfterPublish": 0,
+      "lastBookingEmailAfterPublishSec": null
+    },
+    "prometheusSeriesCount": {
+      "executor_queue": 1,
+      "hikari_active": 1,
+      "jvm_gc": 3,
+      "gateway_time_count": 1,
+      "executor_rejected": 1,
+      "app_cpu": 1,
+      "tomcat_busy": 1,
+      "email_outcomes": 1,
+      "gateway_time_sum": 1,
+      "broker_ack": 3,
+      "hikari_pending": 1,
+      "scrape_up": 3,
+      "system_cpu": 1,
+      "queue_ready": 2,
+      "queue_unacked": 2,
+      "hikari_timeout": 1
+    },
+    "k6PrometheusStatus": "collected",
+    "loadValidation": "passed",
+    "previousDeliveryId": 160257
+  },
+  {
+    "label": "B1",
+    "runId": "20261205T032335.998016KST_musical-low_single-attempt_baseline_run-01",
+    "rate": 300,
+    "startMs": 1796408618633.0,
+    "endMs": 1796408658730.7551,
+    "runExitCode": 0,
+    "bookingTps": 5.910555313011025,
+    "journeysStarted": 320,
+    "bookings": 237,
+    "journeysCompleted": 320,
+    "dropped": 0,
+    "httpRequests": 1671,
+    "http5xx": 0,
+    "businessFailures": {
+      "seat-unavailable": 83
+    },
+    "systemFailures": {},
+    "httpLatency": {
+      "count": 1671,
+      "avg": 19.151558147217237,
+      "min": 2.356461,
+      "p50": 15.74378,
+      "p95": 46.1236095,
+      "p99": 74.88058159999994,
+      "max": 169.89223
+    },
+    "apiLatency": {
+      "seat-map": {
+        "count": 320,
+        "avg": 15.648542368750006,
+        "min": 5.270007,
+        "p50": 12.152948,
+        "p95": 37.388109050000004,
+        "p99": 50.995971010000005,
+        "max": 74.000338
+      },
+      "selection-summary": {
+        "count": 320,
+        "avg": 8.611748768750001,
+        "min": 2.356461,
+        "p50": 6.427337,
+        "p95": 23.212026100000003,
+        "p99": 37.713515570000006,
+        "max": 42.83206
+      },
+      "pre-reserve": {
+        "count": 320,
+        "avg": 32.298648978125,
+        "min": 14.796932,
+        "p50": 27.577765,
+        "p95": 67.48090965000002,
+        "p99": 116.91867662000004,
+        "max": 169.89223
+      },
+      "payment-prepare": {
+        "count": 237,
+        "avg": 19.547450371308006,
+        "min": 8.648717,
+        "p50": 16.375226,
+        "p95": 39.02303519999993,
+        "p99": 57.27267215999998,
+        "max": 60.357816
+      },
+      "payment-verify": {
+        "count": 237,
+        "avg": 29.105514413502117,
+        "min": 10.217691,
+        "p50": 24.535938,
+        "p95": 64.3305718,
+        "p99": 79.83411783999992,
+        "max": 114.7477
+      },
+      "reservation-detail": {
+        "count": 237,
+        "avg": 10.011139970464138,
+        "min": 2.506262,
+        "p50": 6.990782,
+        "p95": 24.039278,
+        "p99": 34.81227284,
+        "max": 38.114179
+      }
+    },
+    "apiSuccessLatency": {
+      "seat-map": {
+        "count": 320,
+        "p95": 37.388109050000004,
+        "p99": 50.995971010000005
+      },
+      "selection-summary": {
+        "count": 320,
+        "p95": 23.212026100000003,
+        "p99": 37.713515570000006
+      },
+      "pre-reserve": {
+        "count": 237,
+        "p95": 70.03543799999994,
+        "p99": 103.84967492
+      },
+      "payment-prepare": {
+        "count": 237,
+        "p95": 39.02303519999993,
+        "p99": 57.27267215999998
+      },
+      "payment-verify": {
+        "count": 237,
+        "p95": 64.3305718,
+        "p99": 79.83411783999992
+      },
+      "reservation-detail": {
+        "count": 237,
+        "p95": 24.039278,
+        "p99": 34.81227284
+      }
+    },
+    "bookingLatency": {
+      "count": 237,
+      "avg": 156.41772151898735,
+      "min": 74,
+      "p50": 147.0,
+      "p95": 282.99999999999994,
+      "p99": 360.5999999999998,
+      "max": 459
+    },
+    "injector": {
+      "prefix": "p2-83d174fc85df-",
+      "targetPerSecond": 300,
+      "targetSeconds": 40,
+      "sent": 12000,
+      "startedMs": 1796408618478,
+      "endedMs": 1796408658475,
+      "confirmed": true,
+      "returned": 0,
+      "publishedPerSecond": {
+        "0": 300,
+        "1": 300,
+        "2": 300,
+        "3": 300,
+        "4": 300,
+        "5": 300,
+        "6": 300,
+        "7": 300,
+        "8": 300,
+        "9": 300,
+        "10": 300,
+        "11": 300,
+        "12": 300,
+        "13": 300,
+        "14": 300,
+        "15": 300,
+        "16": 300,
+        "17": 300,
+        "18": 300,
+        "19": 300,
+        "20": 300,
+        "21": 300,
+        "22": 300,
+        "23": 300,
+        "24": 300,
+        "25": 300,
+        "26": 300,
+        "27": 300,
+        "28": 300,
+        "29": 300,
+        "30": 300,
+        "31": 300,
+        "32": 300,
+        "33": 300,
+        "34": 300,
+        "35": 300,
+        "36": 300,
+        "37": 300,
+        "38": 300,
+        "39": 300
+      }
+    },
+    "achievedEmailPerSec": 300.0225016876266,
+    "audit": {
+      "bookingConfirmedApplied": 237,
+      "gatewayBookingEvents": 237,
+      "reservedSeats": 329,
+      "k6SeatsConfirmed": 329,
+      "reservationMismatch": [],
+      "seatMismatch": [],
+      "bookingMissing": [],
+      "bookingExtra": [],
+      "bookingDuplicate": [],
+      "syntheticSent": 12000,
+      "syntheticAccepted": 12000,
+      "syntheticMissingCount": 0,
+      "syntheticExtraCount": 0,
+      "deliveryStatuses": {
+        "ACCEPTED": 12237
+      },
+      "gatewayDuplicate": 0,
+      "gatewayOnlyCount": 0,
+      "dbOnlyCount": 0,
+      "endQueue": {
+        "notification.email": [
+          0,
+          0
+        ],
+        "notification.email.dlq": [
+          0,
+          0
+        ]
+      },
+      "queueEmptyObservedAtMs": 1796408740142,
+      "k6PaymentApplied": 237,
+      "k6BookingCompleted": 237,
+      "k6ScenarioStartMs": 1796408618633,
+      "k6WorkloadEndMs": 1796408658730,
+      "injectorOverlapFraction": 0.99605,
+      "targetRateAndOverlapPassed": true,
+      "integrityPassed": true
+    },
+    "peaks": {
+      "app_cpu": 0.36,
+      "system_cpu": 0.3590655,
+      "tomcat_busy": 3.0,
+      "hikari_active": 5.0,
+      "hikari_pending": 0.0,
+      "executor_queue": 0.0
+    },
+    "queuePeaks": {
+      "queue_ready": 8545.0,
+      "queue_unacked": 30.0
+    },
+    "publisherRejectedDelta": 0.0,
+    "hikariTimeoutDelta": 0.0,
+    "containerCpuMaxPct": {
+      "mysql": 63.35,
+      "rabbitmq": 96.9,
+      "app": 111.21
+    },
+    "containerCpuMedianPct": {
+      "mysql": 60.19,
+      "rabbitmq": 67.44,
+      "app": 73.77
+    },
+    "containerCpuSamples": {
+      "mysql": 11,
+      "rabbitmq": 11,
+      "app": 11
+    },
+    "gatewayMeanMs": 2.79147317240301,
+    "gatewayCallsMeasured": 3196.0,
+    "mysqlStatusDelta": {
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_data_writes": 35925,
+      "Innodb_row_lock_current_waits": 0,
+      "Innodb_row_lock_time": 0,
+      "Innodb_row_lock_waits": 0,
+      "Queries": 84972,
+      "Threads_running": 3
+    },
+    "queueRecovery": {
+      "lastNonzeroAfterPublishSec": 82.0,
+      "firstSustainedZeroAfterPublishSec": null,
+      "lastGatewayAcceptAfterPublishSec": 79.056,
+      "brokerEmptyObservedAfterPublishSec": 81.667,
+      "bookingEmailsAcceptedAfterPublish": 159,
+      "lastBookingEmailAfterPublishSec": 79.056
+    },
+    "prometheusSeriesCount": {
+      "executor_queue": 1,
+      "hikari_active": 1,
+      "jvm_gc": 3,
+      "gateway_time_count": 1,
+      "executor_rejected": 1,
+      "app_cpu": 1,
+      "tomcat_busy": 1,
+      "email_outcomes": 1,
+      "gateway_time_sum": 1,
+      "broker_ack": 3,
+      "hikari_pending": 1,
+      "scrape_up": 3,
+      "system_cpu": 1,
+      "queue_ready": 2,
+      "queue_unacked": 2,
+      "hikari_timeout": 1
+    },
+    "k6PrometheusStatus": "collected",
+    "loadValidation": "passed",
+    "previousDeliveryId": 14697
+  },
+  {
+    "label": "B1-preflight",
+    "runId": "20261205T031735.016439KST_musical-low_single-attempt_baseline_run-01",
+    "rate": 300,
+    "startMs": 1796408257669.0,
+    "endMs": 1796408297762.367,
+    "runExitCode": 0,
+    "bookingTps": 5.911202204850665,
+    "journeysStarted": 320,
+    "bookings": 237,
+    "journeysCompleted": 320,
+    "dropped": 0,
+    "httpRequests": 1671,
+    "http5xx": 0,
+    "businessFailures": {
+      "seat-unavailable": 83
+    },
+    "systemFailures": {},
+    "httpLatency": {
+      "count": 1671,
+      "avg": 15.876423390783955,
+      "min": 2.630944,
+      "p50": 13.201438,
+      "p95": 38.535743,
+      "p99": 60.744996599999936,
+      "max": 100.355654
+    },
+    "apiLatency": {
+      "seat-map": {
+        "count": 320,
+        "avg": 12.74060863125,
+        "min": 5.590969,
+        "p50": 9.467644499999999,
+        "p95": 31.064404600000014,
+        "p99": 44.15773027,
+        "max": 76.099158
+      },
+      "selection-summary": {
+        "count": 320,
+        "avg": 7.210169706249995,
+        "min": 2.648664,
+        "p50": 5.2218465,
+        "p95": 17.67642905,
+        "p99": 32.79185829000001,
+        "max": 44.859599
+      },
+      "pre-reserve": {
+        "count": 320,
+        "avg": 25.981465781249995,
+        "min": 12.213349,
+        "p50": 21.7782735,
+        "p95": 52.04554340000001,
+        "p99": 69.97262572000001,
+        "max": 100.355654
+      },
+      "payment-prepare": {
+        "count": 237,
+        "avg": 16.500620700421937,
+        "min": 7.187504,
+        "p50": 14.174766,
+        "p95": 31.886388399999994,
+        "p99": 47.547642479999844,
+        "max": 57.642234
+      },
+      "payment-verify": {
+        "count": 237,
+        "avg": 24.416585443037974,
+        "min": 9.408644,
+        "p50": 20.549023,
+        "p95": 48.93051519999999,
+        "p99": 65.66827239999998,
+        "max": 95.391249
+      },
+      "reservation-detail": {
+        "count": 237,
+        "avg": 9.003407223628695,
+        "min": 2.630944,
+        "p50": 6.455537,
+        "p95": 23.255127199999986,
+        "p99": 37.428801879999966,
+        "max": 44.650237
+      }
+    },
+    "apiSuccessLatency": {
+      "seat-map": {
+        "count": 320,
+        "p95": 31.064404600000014,
+        "p99": 44.15773027
+      },
+      "selection-summary": {
+        "count": 320,
+        "p95": 17.67642905,
+        "p99": 32.79185829000001
+      },
+      "pre-reserve": {
+        "count": 237,
+        "p95": 52.179344599999986,
+        "p99": 73.05197555999995
+      },
+      "payment-prepare": {
+        "count": 237,
+        "p95": 31.886388399999994,
+        "p99": 47.547642479999844
+      },
+      "payment-verify": {
+        "count": 237,
+        "p95": 48.93051519999999,
+        "p99": 65.66827239999998
+      },
+      "reservation-detail": {
+        "count": 237,
+        "p95": 23.255127199999986,
+        "p99": 37.428801879999966
+      }
+    },
+    "bookingLatency": {
+      "count": 237,
+      "avg": 133.73839662447259,
+      "min": 71,
+      "p50": 115.0,
+      "p95": 227.79999999999995,
+      "p99": 295.7599999999999,
+      "max": 348
+    },
+    "injector": {
+      "prefix": "p2-5b51583cd4a7-",
+      "targetPerSecond": 300,
+      "targetSeconds": 40,
+      "sent": 12000,
+      "startedMs": 1796408257545,
+      "endedMs": 1796408297541,
+      "confirmed": true,
+      "returned": 0,
+      "publishedPerSecond": {
+        "0": 300,
+        "1": 300,
+        "2": 300,
+        "3": 300,
+        "4": 300,
+        "5": 300,
+        "6": 300,
+        "7": 300,
+        "8": 300,
+        "9": 300,
+        "10": 300,
+        "11": 300,
+        "12": 300,
+        "13": 300,
+        "14": 300,
+        "15": 300,
+        "16": 300,
+        "17": 300,
+        "18": 300,
+        "19": 300,
+        "20": 300,
+        "21": 300,
+        "22": 300,
+        "23": 300,
+        "24": 300,
+        "25": 300,
+        "26": 300,
+        "27": 300,
+        "28": 300,
+        "29": 300,
+        "30": 300,
+        "31": 300,
+        "32": 300,
+        "33": 300,
+        "34": 300,
+        "35": 300,
+        "36": 300,
+        "37": 300,
+        "38": 300,
+        "39": 300
+      }
+    },
+    "achievedEmailPerSec": 300.03000300030004,
+    "audit": {
+      "bookingConfirmedApplied": 237,
+      "gatewayBookingEvents": 237,
+      "reservedSeats": 329,
+      "k6SeatsConfirmed": 329,
+      "reservationMismatch": [],
+      "seatMismatch": [],
+      "bookingMissing": [],
+      "bookingExtra": [],
+      "bookingDuplicate": [],
+      "syntheticSent": 12000,
+      "syntheticAccepted": 12000,
+      "syntheticMissingCount": 0,
+      "syntheticExtraCount": 0,
+      "deliveryStatuses": {
+        "ACCEPTED": 12237
+      },
+      "gatewayDuplicate": 0,
+      "gatewayOnlyCount": 0,
+      "dbOnlyCount": 0,
+      "endQueue": {
+        "notification.email": [
+          0,
+          0
+        ],
+        "notification.email.dlq": [
+          0,
+          0
+        ]
+      },
+      "queueEmptyObservedAtMs": 1796408515061,
+      "k6PaymentApplied": 237,
+      "k6BookingCompleted": 237,
+      "k6ScenarioStartMs": 1796408257669,
+      "k6WorkloadEndMs": 1796408297762,
+      "injectorOverlapFraction": 0.9968,
+      "targetRateAndOverlapPassed": true,
+      "integrityPassed": true
+    },
+    "peaks": {
+      "app_cpu": 0.43,
+      "system_cpu": 0.4310065,
+      "tomcat_busy": 2.0,
+      "hikari_active": 4.0,
+      "hikari_pending": 0.0,
+      "executor_queue": 0.0
+    },
+    "queuePeaks": {
+      "queue_ready": 10201.0,
+      "queue_unacked": 30.0
+    },
+    "publisherRejectedDelta": 0.0,
+    "hikariTimeoutDelta": 0.0,
+    "containerCpuMaxPct": {},
+    "containerCpuMedianPct": {},
+    "containerCpuSamples": {},
+    "gatewayMeanMs": 34.693571952435526,
+    "gatewayCallsMeasured": 1745.0,
+    "mysqlStatusDelta": {
+      "Innodb_buffer_pool_reads": 1,
+      "Innodb_data_writes": 24043,
+      "Innodb_row_lock_current_waits": 0,
+      "Innodb_row_lock_time": 0,
+      "Innodb_row_lock_waits": 0,
+      "Queries": 52489,
+      "Threads_running": 1
+    },
+    "queueRecovery": {
+      "lastNonzeroAfterPublishSec": 217.9940001964569,
+      "firstSustainedZeroAfterPublishSec": null,
+      "lastGatewayAcceptAfterPublishSec": 215.273,
+      "brokerEmptyObservedAfterPublishSec": 217.52,
+      "bookingEmailsAcceptedAfterPublish": 194,
+      "lastBookingEmailAfterPublishSec": 215.273
+    },
+    "prometheusSeriesCount": {
+      "executor_queue": 1,
+      "hikari_active": 1,
+      "jvm_gc": 3,
+      "gateway_time_count": 1,
+      "executor_rejected": 1,
+      "app_cpu": 1,
+      "tomcat_busy": 1,
+      "email_outcomes": 1,
+      "gateway_time_sum": 1,
+      "broker_ack": 3,
+      "hikari_pending": 1,
+      "scrape_up": 3,
+      "system_cpu": 1,
+      "queue_ready": 2,
+      "queue_unacked": 2,
+      "hikari_timeout": 1
+    },
+    "k6PrometheusStatus": "collected",
+    "loadValidation": "passed",
+    "previousDeliveryId": 2176
+  },
+  {
+    "label": "B2",
+    "runId": "20261205T033217.181800KST_musical-low_single-attempt_baseline_run-01",
+    "rate": 300,
+    "startMs": 1796409139946.0,
+    "endMs": 1796409179997.732,
+    "runExitCode": 0,
+    "bookingTps": 5.892379411504693,
+    "journeysStarted": 319,
+    "bookings": 236,
+    "journeysCompleted": 319,
+    "dropped": 0,
+    "httpRequests": 1665,
+    "http5xx": 0,
+    "businessFailures": {
+      "seat-unavailable": 83
+    },
+    "systemFailures": {},
+    "httpLatency": {
+      "count": 1665,
+      "avg": 17.148729392192188,
+      "min": 2.072259,
+      "p50": 14.600011,
+      "p95": 41.554007,
+      "p99": 59.12370211999982,
+      "max": 139.223896
+    },
+    "apiLatency": {
+      "seat-map": {
+        "count": 319,
+        "avg": 13.713277429467084,
+        "min": 5.194167,
+        "p50": 10.957019,
+        "p95": 29.430698,
+        "p99": 46.97606983999994,
+        "max": 64.792305
+      },
+      "selection-summary": {
+        "count": 319,
+        "avg": 7.327688611285269,
+        "min": 2.072259,
+        "p50": 5.759653,
+        "p95": 18.320021499999985,
+        "p99": 24.00282927999999,
+        "max": 30.588836
+      },
+      "pre-reserve": {
+        "count": 319,
+        "avg": 28.74623558620688,
+        "min": 13.548642,
+        "p50": 25.214868,
+        "p95": 52.658543,
+        "p99": 64.94903285999999,
+        "max": 87.425989
+      },
+      "payment-prepare": {
+        "count": 236,
+        "avg": 17.688583805084743,
+        "min": 7.648789,
+        "p50": 15.2092375,
+        "p95": 31.9384185,
+        "p99": 42.63819485000002,
+        "max": 50.203053
+      },
+      "payment-verify": {
+        "count": 236,
+        "avg": 27.910019936440666,
+        "min": 10.668456,
+        "p50": 23.3367505,
+        "p95": 55.30263925,
+        "p99": 72.80262165,
+        "max": 139.223896
+      },
+      "reservation-detail": {
+        "count": 236,
+        "avg": 8.090028118644069,
+        "min": 2.25006,
+        "p50": 6.423498,
+        "p95": 18.79623,
+        "p99": 27.468541950000002,
+        "max": 34.001507
+      }
+    },
+    "apiSuccessLatency": {
+      "seat-map": {
+        "count": 319,
+        "p95": 29.430698,
+        "p99": 46.97606983999994
+      },
+      "selection-summary": {
+        "count": 319,
+        "p95": 18.320021499999985,
+        "p99": 24.00282927999999
+      },
+      "pre-reserve": {
+        "count": 236,
+        "p95": 52.661465,
+        "p99": 64.52817370000001
+      },
+      "payment-prepare": {
+        "count": 236,
+        "p95": 31.9384185,
+        "p99": 42.63819485000002
+      },
+      "payment-verify": {
+        "count": 236,
+        "p95": 55.30263925,
+        "p99": 72.80262165
+      },
+      "reservation-detail": {
+        "count": 236,
+        "p95": 18.79623,
+        "p99": 27.468541950000002
+      }
+    },
+    "bookingLatency": {
+      "count": 236,
+      "avg": 143.13983050847457,
+      "min": 76,
+      "p50": 129.0,
+      "p95": 234.75,
+      "p99": 279.65,
+      "max": 289
+    },
+    "injector": {
+      "prefix": "p2-df31ce221daf-",
+      "targetPerSecond": 300,
+      "targetSeconds": 40,
+      "sent": 12000,
+      "startedMs": 1796409139840,
+      "endedMs": 1796409179836,
+      "confirmed": true,
+      "returned": 0,
+      "publishedPerSecond": {
+        "0": 300,
+        "1": 300,
+        "2": 300,
+        "3": 300,
+        "4": 300,
+        "5": 300,
+        "6": 300,
+        "7": 300,
+        "8": 300,
+        "9": 300,
+        "10": 300,
+        "11": 300,
+        "12": 300,
+        "13": 300,
+        "14": 300,
+        "15": 300,
+        "16": 300,
+        "17": 300,
+        "18": 300,
+        "19": 300,
+        "20": 300,
+        "21": 300,
+        "22": 300,
+        "23": 300,
+        "24": 300,
+        "25": 300,
+        "26": 300,
+        "27": 300,
+        "28": 300,
+        "29": 300,
+        "30": 300,
+        "31": 300,
+        "32": 300,
+        "33": 300,
+        "34": 300,
+        "35": 300,
+        "36": 300,
+        "37": 300,
+        "38": 300,
+        "39": 300
+      }
+    },
+    "achievedEmailPerSec": 300.03000300030004,
+    "audit": {
+      "bookingConfirmedApplied": 236,
+      "gatewayBookingEvents": 236,
+      "reservedSeats": 327,
+      "k6SeatsConfirmed": 327,
+      "reservationMismatch": [],
+      "seatMismatch": [],
+      "bookingMissing": [],
+      "bookingExtra": [],
+      "bookingDuplicate": [],
+      "syntheticSent": 12000,
+      "syntheticAccepted": 12000,
+      "syntheticMissingCount": 0,
+      "syntheticExtraCount": 0,
+      "deliveryStatuses": {
+        "ACCEPTED": 12236
+      },
+      "gatewayDuplicate": 0,
+      "gatewayOnlyCount": 0,
+      "dbOnlyCount": 0,
+      "endQueue": {
+        "notification.email": [
+          0,
+          0
+        ],
+        "notification.email.dlq": [
+          0,
+          0
+        ]
+      },
+      "queueEmptyObservedAtMs": 1796409254391,
+      "k6PaymentApplied": 236,
+      "k6BookingCompleted": 236,
+      "k6ScenarioStartMs": 1796409139946,
+      "k6WorkloadEndMs": 1796409179997,
+      "injectorOverlapFraction": 0.99725,
+      "targetRateAndOverlapPassed": true,
+      "integrityPassed": true
+    },
+    "peaks": {
+      "app_cpu": 0.3,
+      "system_cpu": 0.29913025,
+      "tomcat_busy": 2.0,
+      "hikari_active": 4.0,
+      "hikari_pending": 0.0,
+      "executor_queue": 0.0
+    },
+    "queuePeaks": {
+      "queue_ready": 8397.0,
+      "queue_unacked": 30.0
+    },
+    "publisherRejectedDelta": 0.0,
+    "hikariTimeoutDelta": 0.0,
+    "containerCpuMaxPct": {
+      "mysql": 64.01,
+      "rabbitmq": 92.07,
+      "app": 67.42
+    },
+    "containerCpuMedianPct": {
+      "mysql": 56.945,
+      "rabbitmq": 41.135000000000005,
+      "app": 57.935
+    },
+    "containerCpuSamples": {
+      "mysql": 12,
+      "rabbitmq": 12,
+      "app": 12
+    },
+    "gatewayMeanMs": 2.561793196225299,
+    "gatewayCallsMeasured": 3338.0,
+    "mysqlStatusDelta": {
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_data_writes": 37813,
+      "Innodb_row_lock_current_waits": 0,
+      "Innodb_row_lock_time": 0,
+      "Innodb_row_lock_waits": 0,
+      "Queries": 87885,
+      "Threads_running": 3
+    },
+    "queueRecovery": {
+      "lastNonzeroAfterPublishSec": 73.99300003051758,
+      "firstSustainedZeroAfterPublishSec": 75.99300003051758,
+      "lastGatewayAcceptAfterPublishSec": 73.355,
+      "brokerEmptyObservedAfterPublishSec": 74.555,
+      "bookingEmailsAcceptedAfterPublish": 155,
+      "lastBookingEmailAfterPublishSec": 73.355
+    },
+    "prometheusSeriesCount": {
+      "executor_queue": 1,
+      "hikari_active": 1,
+      "jvm_gc": 3,
+      "gateway_time_count": 1,
+      "executor_rejected": 1,
+      "app_cpu": 1,
+      "tomcat_busy": 1,
+      "email_outcomes": 1,
+      "gateway_time_sum": 1,
+      "broker_ack": 3,
+      "hikari_pending": 1,
+      "scrape_up": 3,
+      "system_cpu": 1,
+      "queue_ready": 2,
+      "queue_unacked": 2,
+      "hikari_timeout": 1
+    },
+    "k6PrometheusStatus": "collected",
+    "loadValidation": "passed",
+    "previousDeliveryId": 67217
+  },
+  {
+    "label": "B3",
+    "runId": "20261205T034924.152958KST_musical-low_single-attempt_baseline_run-01",
+    "rate": 300,
+    "startMs": 1796410167380.0,
+    "endMs": 1796410207492.411,
+    "runExitCode": 0,
+    "bookingTps": 5.908395814890958,
+    "journeysStarted": 320,
+    "bookings": 237,
+    "journeysCompleted": 320,
+    "dropped": 0,
+    "httpRequests": 1671,
+    "http5xx": 0,
+    "businessFailures": {
+      "seat-unavailable": 83
+    },
+    "systemFailures": {},
+    "httpLatency": {
+      "count": 1671,
+      "avg": 16.525607876720528,
+      "min": 2.378822,
+      "p50": 13.737722,
+      "p95": 38.6716445,
+      "p99": 60.2416973,
+      "max": 96.312139
+    },
+    "apiLatency": {
+      "seat-map": {
+        "count": 320,
+        "avg": 12.984687912500002,
+        "min": 5.080645,
+        "p50": 11.6395035,
+        "p95": 25.859930250000005,
+        "p99": 36.28891844000001,
+        "max": 55.083051
+      },
+      "selection-summary": {
+        "count": 320,
+        "avg": 7.162430153125001,
+        "min": 2.378822,
+        "p50": 5.8094719999999995,
+        "p95": 16.24334705,
+        "p99": 27.90844981,
+        "max": 35.180914
+      },
+      "pre-reserve": {
+        "count": 320,
+        "avg": 28.25629879375,
+        "min": 13.333279,
+        "p50": 24.5030185,
+        "p95": 54.183149250000035,
+        "p99": 74.85032580000001,
+        "max": 92.558106
+      },
+      "payment-prepare": {
+        "count": 237,
+        "avg": 17.3789369535865,
+        "min": 7.667589,
+        "p50": 15.011814,
+        "p95": 33.046486999999985,
+        "p99": 43.875158079999984,
+        "max": 55.986259
+      },
+      "payment-verify": {
+        "count": 237,
+        "avg": 24.934285097046406,
+        "min": 11.347141,
+        "p50": 20.650105,
+        "p95": 50.932734599999996,
+        "p99": 66.14630503999987,
+        "max": 96.312139
+      },
+      "reservation-detail": {
+        "count": 237,
+        "avg": 8.847948274261599,
+        "min": 2.394942,
+        "p50": 6.991822,
+        "p95": 21.936474999999987,
+        "p99": 30.836713839999966,
+        "max": 42.381098
+      }
+    },
+    "apiSuccessLatency": {
+      "seat-map": {
+        "count": 320,
+        "p95": 25.859930250000005,
+        "p99": 36.28891844000001
+      },
+      "selection-summary": {
+        "count": 320,
+        "p95": 16.24334705,
+        "p99": 27.90844981
+      },
+      "pre-reserve": {
+        "count": 237,
+        "p95": 57.26675879999998,
+        "p99": 70.68300755999998
+      },
+      "payment-prepare": {
+        "count": 237,
+        "p95": 33.046486999999985,
+        "p99": 43.875158079999984
+      },
+      "payment-verify": {
+        "count": 237,
+        "p95": 50.932734599999996,
+        "p99": 66.14630503999987
+      },
+      "reservation-detail": {
+        "count": 237,
+        "p95": 21.936474999999987,
+        "p99": 30.836713839999966
+      }
+    },
+    "bookingLatency": {
+      "count": 237,
+      "avg": 138.93248945147678,
+      "min": 74,
+      "p50": 125.0,
+      "p95": 238.2,
+      "p99": 274.28,
+      "max": 293
+    },
+    "injector": {
+      "prefix": "p2-17c8918f3854-",
+      "targetPerSecond": 300,
+      "targetSeconds": 40,
+      "sent": 12000,
+      "startedMs": 1796410167235,
+      "endedMs": 1796410207232,
+      "confirmed": true,
+      "returned": 0,
+      "publishedPerSecond": {
+        "0": 300,
+        "1": 300,
+        "2": 300,
+        "3": 300,
+        "4": 300,
+        "5": 300,
+        "6": 300,
+        "7": 300,
+        "8": 300,
+        "9": 300,
+        "10": 300,
+        "11": 300,
+        "12": 300,
+        "13": 300,
+        "14": 300,
+        "15": 300,
+        "16": 300,
+        "17": 300,
+        "18": 300,
+        "19": 300,
+        "20": 300,
+        "21": 300,
+        "22": 300,
+        "23": 300,
+        "24": 300,
+        "25": 300,
+        "26": 300,
+        "27": 300,
+        "28": 300,
+        "29": 300,
+        "30": 300,
+        "31": 300,
+        "32": 300,
+        "33": 300,
+        "34": 300,
+        "35": 300,
+        "36": 300,
+        "37": 300,
+        "38": 300,
+        "39": 300
+      }
+    },
+    "achievedEmailPerSec": 300.0225016876266,
+    "audit": {
+      "bookingConfirmedApplied": 237,
+      "gatewayBookingEvents": 237,
+      "reservedSeats": 329,
+      "k6SeatsConfirmed": 329,
+      "reservationMismatch": [],
+      "seatMismatch": [],
+      "bookingMissing": [],
+      "bookingExtra": [],
+      "bookingDuplicate": [],
+      "syntheticSent": 12000,
+      "syntheticAccepted": 12000,
+      "syntheticMissingCount": 0,
+      "syntheticExtraCount": 0,
+      "deliveryStatuses": {
+        "ACCEPTED": 12237
+      },
+      "gatewayDuplicate": 0,
+      "gatewayOnlyCount": 0,
+      "dbOnlyCount": 0,
+      "endQueue": {
+        "notification.email": [
+          0,
+          0
+        ],
+        "notification.email.dlq": [
+          0,
+          0
+        ]
+      },
+      "queueEmptyObservedAtMs": 1796410278935,
+      "k6PaymentApplied": 237,
+      "k6BookingCompleted": 237,
+      "k6ScenarioStartMs": 1796410167380,
+      "k6WorkloadEndMs": 1796410207492,
+      "injectorOverlapFraction": 0.9963,
+      "targetRateAndOverlapPassed": true,
+      "integrityPassed": true
+    },
+    "peaks": {
+      "app_cpu": 0.3,
+      "system_cpu": 0.30208425,
+      "tomcat_busy": 3.0,
+      "hikari_active": 5.0,
+      "hikari_pending": 0.0,
+      "executor_queue": 0.0
+    },
+    "queuePeaks": {
+      "queue_ready": 8200.0,
+      "queue_unacked": 30.0
+    },
+    "publisherRejectedDelta": 0.0,
+    "hikariTimeoutDelta": 0.0,
+    "containerCpuMaxPct": {
+      "mysql": 71.87,
+      "rabbitmq": 94.42,
+      "app": 73.01
+    },
+    "containerCpuMedianPct": {
+      "mysql": 66.64,
+      "rabbitmq": 41.88,
+      "app": 66.0
+    },
+    "containerCpuSamples": {
+      "mysql": 11,
+      "rabbitmq": 11,
+      "app": 11
+    },
+    "gatewayMeanMs": 2.466508641605438,
+    "gatewayCallsMeasured": 3538.0,
+    "mysqlStatusDelta": {
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_data_writes": 39987,
+      "Innodb_row_lock_current_waits": 0,
+      "Innodb_row_lock_time": 0,
+      "Innodb_row_lock_waits": 0,
+      "Queries": 91979,
+      "Threads_running": 3
+    },
+    "queueRecovery": {
+      "lastNonzeroAfterPublishSec": 71.99499988555908,
+      "firstSustainedZeroAfterPublishSec": null,
+      "lastGatewayAcceptAfterPublishSec": 71.061,
+      "brokerEmptyObservedAfterPublishSec": 71.703,
+      "bookingEmailsAcceptedAfterPublish": 152,
+      "lastBookingEmailAfterPublishSec": 71.061
+    },
+    "prometheusSeriesCount": {
+      "executor_queue": 1,
+      "hikari_active": 1,
+      "jvm_gc": 3,
+      "gateway_time_count": 1,
+      "executor_rejected": 1,
+      "app_cpu": 1,
+      "tomcat_busy": 1,
+      "email_outcomes": 1,
+      "gateway_time_sum": 1,
+      "broker_ack": 3,
+      "hikari_pending": 1,
+      "scrape_up": 3,
+      "system_cpu": 1,
+      "queue_ready": 2,
+      "queue_unacked": 2,
+      "hikari_timeout": 1
+    },
+    "k6PrometheusStatus": "collected",
+    "loadValidation": "passed",
+    "previousDeliveryId": 160517
+  },
+  {
+    "label": "C1",
+    "runId": "20261205T032600.139847KST_musical-low_single-attempt_baseline_run-01",
+    "rate": 1000,
+    "startMs": 1796408763568.0,
+    "endMs": 1796408803572.572,
+    "runExitCode": 0,
+    "bookingTps": 5.899325719654559,
+    "journeysStarted": 319,
+    "bookings": 236,
+    "journeysCompleted": 319,
+    "dropped": 0,
+    "httpRequests": 1665,
+    "http5xx": 0,
+    "businessFailures": {
+      "seat-unavailable": 83
+    },
+    "systemFailures": {},
+    "httpLatency": {
+      "count": 1665,
+      "avg": 19.658617375975957,
+      "min": 2.493222,
+      "p50": 16.457106,
+      "p95": 48.572167,
+      "p99": 72.91731327999985,
+      "max": 106.228984
+    },
+    "apiLatency": {
+      "seat-map": {
+        "count": 319,
+        "avg": 16.16771596551725,
+        "min": 5.337568,
+        "p50": 13.776562,
+        "p95": 33.585446599999976,
+        "p99": 54.42419009999997,
+        "max": 70.634268
+      },
+      "selection-summary": {
+        "count": 319,
+        "avg": 8.074534592476493,
+        "min": 2.493222,
+        "p50": 6.70794,
+        "p95": 18.366791099999997,
+        "p99": 25.95018009999998,
+        "max": 35.644556
+      },
+      "pre-reserve": {
+        "count": 319,
+        "avg": 31.459635520376192,
+        "min": 13.318558,
+        "p50": 27.0154,
+        "p95": 62.09213959999994,
+        "p99": 79.72662232,
+        "max": 95.739971
+      },
+      "payment-prepare": {
+        "count": 236,
+        "avg": 21.440521381355918,
+        "min": 7.299385,
+        "p50": 17.8307785,
+        "p95": 43.061482749999996,
+        "p99": 63.50243195000006,
+        "max": 106.228984
+      },
+      "payment-verify": {
+        "count": 236,
+        "avg": 31.091374398305078,
+        "min": 11.19606,
+        "p50": 25.0330625,
+        "p95": 65.32656025,
+        "p99": 81.03806785,
+        "max": 83.059138
+      },
+      "reservation-detail": {
+        "count": 236,
+        "avg": 10.869359610169493,
+        "min": 2.737584,
+        "p50": 8.438174499999999,
+        "p95": 26.366684499999998,
+        "p99": 37.70371275000001,
+        "max": 54.439124
+      }
+    },
+    "apiSuccessLatency": {
+      "seat-map": {
+        "count": 319,
+        "p95": 33.585446599999976,
+        "p99": 54.42419009999997
+      },
+      "selection-summary": {
+        "count": 319,
+        "p95": 18.366791099999997,
+        "p99": 25.95018009999998
+      },
+      "pre-reserve": {
+        "count": 236,
+        "p95": 64.88162600000001,
+        "p99": 79.6958862
+      },
+      "payment-prepare": {
+        "count": 236,
+        "p95": 43.061482749999996,
+        "p99": 63.50243195000006
+      },
+      "payment-verify": {
+        "count": 236,
+        "p95": 65.32656025,
+        "p99": 81.03806785
+      },
+      "reservation-detail": {
+        "count": 236,
+        "p95": 26.366684499999998,
+        "p99": 37.70371275000001
+      }
+    },
+    "bookingLatency": {
+      "count": 236,
+      "avg": 163.71186440677965,
+      "min": 81,
+      "p50": 154.0,
+      "p95": 290.0,
+      "p99": 326.6,
+      "max": 344
+    },
+    "injector": {
+      "prefix": "p2-55fb4cdd8243-",
+      "targetPerSecond": 1000,
+      "targetSeconds": 40,
+      "sent": 40000,
+      "startedMs": 1796408763419,
+      "endedMs": 1796408803418,
+      "confirmed": true,
+      "returned": 0,
+      "publishedPerSecond": {
+        "0": 1000,
+        "1": 1000,
+        "2": 1000,
+        "3": 1000,
+        "4": 1000,
+        "5": 1000,
+        "6": 1000,
+        "7": 1000,
+        "8": 1000,
+        "9": 1000,
+        "10": 1000,
+        "11": 1000,
+        "12": 1000,
+        "13": 1000,
+        "14": 1000,
+        "15": 1000,
+        "16": 1000,
+        "17": 1000,
+        "18": 1000,
+        "19": 1000,
+        "20": 1000,
+        "21": 1000,
+        "22": 1000,
+        "23": 998,
+        "24": 1002,
+        "25": 1000,
+        "26": 1000,
+        "27": 1000,
+        "28": 1000,
+        "29": 1000,
+        "30": 1000,
+        "31": 999,
+        "32": 999,
+        "33": 1002,
+        "34": 1000,
+        "35": 1000,
+        "36": 1000,
+        "37": 1000,
+        "38": 1000,
+        "39": 1000
+      }
+    },
+    "achievedEmailPerSec": 1000.0250006250157,
+    "audit": {
+      "bookingConfirmedApplied": 236,
+      "gatewayBookingEvents": 236,
+      "reservedSeats": 327,
+      "k6SeatsConfirmed": 327,
+      "reservationMismatch": [],
+      "seatMismatch": [],
+      "bookingMissing": [],
+      "bookingExtra": [],
+      "bookingDuplicate": [],
+      "syntheticSent": 40000,
+      "syntheticAccepted": 40000,
+      "syntheticMissingCount": 0,
+      "syntheticExtraCount": 0,
+      "deliveryStatuses": {
+        "ACCEPTED": 40236
+      },
+      "gatewayDuplicate": 0,
+      "gatewayOnlyCount": 0,
+      "dbOnlyCount": 0,
+      "endQueue": {
+        "notification.email": [
+          0,
+          0
+        ],
+        "notification.email.dlq": [
+          0,
+          0
+        ]
+      },
+      "queueEmptyObservedAtMs": 1796409117012,
+      "k6PaymentApplied": 236,
+      "k6BookingCompleted": 236,
+      "k6ScenarioStartMs": 1796408763568,
+      "k6WorkloadEndMs": 1796408803572,
+      "injectorOverlapFraction": 0.99625,
+      "targetRateAndOverlapPassed": true,
+      "integrityPassed": true
+    },
+    "peaks": {
+      "app_cpu": 0.33,
+      "system_cpu": 0.331098,
+      "tomcat_busy": 2.0,
+      "hikari_active": 5.0,
+      "hikari_pending": 0.0,
+      "executor_queue": 0.0
+    },
+    "queuePeaks": {
+      "queue_ready": 36594.0,
+      "queue_unacked": 30.0
+    },
+    "publisherRejectedDelta": 0.0,
+    "hikariTimeoutDelta": 0.0,
+    "containerCpuMaxPct": {
+      "mysql": 66.07,
+      "rabbitmq": 92.39,
+      "app": 85.31
+    },
+    "containerCpuMedianPct": {
+      "mysql": 57.795,
+      "rabbitmq": 57.4,
+      "app": 65.31
+    },
+    "containerCpuSamples": {
+      "mysql": 12,
+      "rabbitmq": 12,
+      "app": 12
+    },
+    "gatewayMeanMs": 2.85425380085583,
+    "gatewayCallsMeasured": 3038.0,
+    "mysqlStatusDelta": {
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_data_writes": 34618,
+      "Innodb_row_lock_current_waits": 0,
+      "Innodb_row_lock_time": 0,
+      "Innodb_row_lock_waits": 0,
+      "Queries": 81845,
+      "Threads_running": 3
+    },
+    "queueRecovery": {
+      "lastNonzeroAfterPublishSec": 313.99399995803833,
+      "firstSustainedZeroAfterPublishSec": null,
+      "lastGatewayAcceptAfterPublishSec": 313.257,
+      "brokerEmptyObservedAfterPublishSec": 313.594,
+      "bookingEmailsAcceptedAfterPublish": 214,
+      "lastBookingEmailAfterPublishSec": 313.242
+    },
+    "prometheusSeriesCount": {
+      "executor_queue": 1,
+      "hikari_active": 1,
+      "jvm_gc": 3,
+      "gateway_time_count": 1,
+      "executor_rejected": 1,
+      "app_cpu": 1,
+      "tomcat_busy": 1,
+      "email_outcomes": 1,
+      "gateway_time_sum": 1,
+      "broker_ack": 3,
+      "hikari_pending": 1,
+      "scrape_up": 3,
+      "system_cpu": 1,
+      "queue_ready": 2,
+      "queue_unacked": 2,
+      "hikari_timeout": 1
+    },
+    "k6PrometheusStatus": "collected",
+    "loadValidation": "passed",
+    "previousDeliveryId": 26957
+  },
+  {
+    "label": "C2",
+    "runId": "20261205T033434.285497KST_musical-low_single-attempt_baseline_run-01",
+    "rate": 1000,
+    "startMs": 1796409276932.0,
+    "endMs": 1796409317019.6382,
+    "runExitCode": 0,
+    "bookingTps": 5.912046980017651,
+    "journeysStarted": 320,
+    "bookings": 237,
+    "journeysCompleted": 320,
+    "dropped": 0,
+    "httpRequests": 1671,
+    "http5xx": 0,
+    "businessFailures": {
+      "seat-unavailable": 83
+    },
+    "systemFailures": {},
+    "httpLatency": {
+      "count": 1671,
+      "avg": 19.420477645721128,
+      "min": 2.27926,
+      "p50": 16.66923,
+      "p95": 45.300628,
+      "p99": 64.640466,
+      "max": 109.105542
+    },
+    "apiLatency": {
+      "seat-map": {
+        "count": 320,
+        "avg": 15.899192953125,
+        "min": 5.276488,
+        "p50": 13.876285,
+        "p95": 32.66950650000002,
+        "p99": 46.57310724,
+        "max": 62.652324
+      },
+      "selection-summary": {
+        "count": 320,
+        "avg": 8.741769621874992,
+        "min": 2.399541,
+        "p50": 7.407985999999999,
+        "p95": 19.507981100000002,
+        "p99": 22.73218462,
+        "max": 32.084129
+      },
+      "pre-reserve": {
+        "count": 320,
+        "avg": 31.20509119374998,
+        "min": 14.310729,
+        "p50": 28.223714,
+        "p95": 57.269875250000034,
+        "p99": 77.5097322,
+        "max": 104.143017
+      },
+      "payment-prepare": {
+        "count": 237,
+        "avg": 19.9992795907173,
+        "min": 8.580678,
+        "p50": 17.939601,
+        "p95": 37.558521999999996,
+        "p99": 47.01882967999996,
+        "max": 57.443917
+      },
+      "payment-verify": {
+        "count": 237,
+        "avg": 30.598777489451475,
+        "min": 10.906498,
+        "p50": 26.912403,
+        "p95": 59.337990199999965,
+        "p99": 80.84581112,
+        "max": 109.105542
+      },
+      "reservation-detail": {
+        "count": 237,
+        "avg": 10.92464730801688,
+        "min": 2.27926,
+        "p50": 9.121242,
+        "p95": 26.507814399999997,
+        "p99": 33.779136119999954,
+        "max": 40.735246
+      }
+    },
+    "apiSuccessLatency": {
+      "seat-map": {
+        "count": 320,
+        "p95": 32.66950650000002,
+        "p99": 46.57310724
+      },
+      "selection-summary": {
+        "count": 320,
+        "p95": 19.507981100000002,
+        "p99": 22.73218462
+      },
+      "pre-reserve": {
+        "count": 237,
+        "p95": 55.36210679999998,
+        "p99": 73.85720867999996
+      },
+      "payment-prepare": {
+        "count": 237,
+        "p95": 37.558521999999996,
+        "p99": 47.01882967999996
+      },
+      "payment-verify": {
+        "count": 237,
+        "p95": 59.337990199999965,
+        "p99": 80.84581112
+      },
+      "reservation-detail": {
+        "count": 237,
+        "p95": 26.507814399999997,
+        "p99": 33.779136119999954
+      }
+    },
+    "bookingLatency": {
+      "count": 237,
+      "avg": 162.16455696202533,
+      "min": 79,
+      "p50": 159.0,
+      "p95": 250.2,
+      "p99": 293.39999999999986,
+      "max": 401
+    },
+    "injector": {
+      "prefix": "p2-060e527a3ad6-",
+      "targetPerSecond": 1000,
+      "targetSeconds": 40,
+      "sent": 40000,
+      "startedMs": 1796409276775,
+      "endedMs": 1796409316774,
+      "confirmed": true,
+      "returned": 0,
+      "publishedPerSecond": {
+        "0": 1000,
+        "1": 1000,
+        "2": 1000,
+        "3": 1000,
+        "4": 1000,
+        "5": 1000,
+        "6": 1000,
+        "7": 1000,
+        "8": 1000,
+        "9": 1000,
+        "10": 1000,
+        "11": 1000,
+        "12": 1000,
+        "13": 1000,
+        "14": 1000,
+        "15": 1000,
+        "16": 1000,
+        "17": 1000,
+        "18": 1000,
+        "19": 1000,
+        "20": 1000,
+        "21": 1000,
+        "22": 1000,
+        "23": 1000,
+        "24": 1000,
+        "25": 1000,
+        "26": 1000,
+        "27": 1000,
+        "28": 1000,
+        "29": 1000,
+        "30": 1000,
+        "31": 1000,
+        "32": 1000,
+        "33": 1000,
+        "34": 1000,
+        "35": 1000,
+        "36": 1000,
+        "37": 1000,
+        "38": 1000,
+        "39": 1000
+      }
+    },
+    "achievedEmailPerSec": 1000.0250006250157,
+    "audit": {
+      "bookingConfirmedApplied": 237,
+      "gatewayBookingEvents": 237,
+      "reservedSeats": 329,
+      "k6SeatsConfirmed": 329,
+      "reservationMismatch": [],
+      "seatMismatch": [],
+      "bookingMissing": [],
+      "bookingExtra": [],
+      "bookingDuplicate": [],
+      "syntheticSent": 40000,
+      "syntheticAccepted": 40000,
+      "syntheticMissingCount": 0,
+      "syntheticExtraCount": 0,
+      "deliveryStatuses": {
+        "ACCEPTED": 40237
+      },
+      "gatewayDuplicate": 0,
+      "gatewayOnlyCount": 0,
+      "dbOnlyCount": 0,
+      "endQueue": {
+        "notification.email": [
+          0,
+          0
+        ],
+        "notification.email.dlq": [
+          0,
+          0
+        ]
+      },
+      "queueEmptyObservedAtMs": 1796409628791,
+      "k6PaymentApplied": 237,
+      "k6BookingCompleted": 237,
+      "k6ScenarioStartMs": 1796409276932,
+      "k6WorkloadEndMs": 1796409317019,
+      "injectorOverlapFraction": 0.99605,
+      "targetRateAndOverlapPassed": true,
+      "integrityPassed": true
+    },
+    "peaks": {
+      "app_cpu": 0.3175,
+      "system_cpu": 0.3186835,
+      "tomcat_busy": 3.0,
+      "hikari_active": 5.0,
+      "hikari_pending": 0.0,
+      "executor_queue": 0.0
+    },
+    "queuePeaks": {
+      "queue_ready": 36486.0,
+      "queue_unacked": 30.0
+    },
+    "publisherRejectedDelta": 0.0,
+    "hikariTimeoutDelta": 0.0,
+    "containerCpuMaxPct": {
+      "mysql": 63.7,
+      "rabbitmq": 97.93,
+      "app": 64.19
+    },
+    "containerCpuMedianPct": {
+      "mysql": 58.77,
+      "rabbitmq": 56.64,
+      "app": 59.45
+    },
+    "containerCpuSamples": {
+      "mysql": 11,
+      "rabbitmq": 11,
+      "app": 11
+    },
+    "gatewayMeanMs": 2.8869342180734208,
+    "gatewayCallsMeasured": 3187.0,
+    "mysqlStatusDelta": {
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_data_writes": 36168,
+      "Innodb_row_lock_current_waits": 0,
+      "Innodb_row_lock_time": 0,
+      "Innodb_row_lock_waits": 0,
+      "Queries": 84524,
+      "Threads_running": 2
+    },
+    "queueRecovery": {
+      "lastNonzeroAfterPublishSec": 313.9960000514984,
+      "firstSustainedZeroAfterPublishSec": null,
+      "lastGatewayAcceptAfterPublishSec": 310.356,
+      "brokerEmptyObservedAfterPublishSec": 312.017,
+      "bookingEmailsAcceptedAfterPublish": 213,
+      "lastBookingEmailAfterPublishSec": 310.356
+    },
+    "prometheusSeriesCount": {
+      "executor_queue": 1,
+      "hikari_active": 1,
+      "jvm_gc": 3,
+      "gateway_time_count": 1,
+      "executor_rejected": 1,
+      "app_cpu": 1,
+      "tomcat_busy": 1,
+      "email_outcomes": 1,
+      "gateway_time_sum": 1,
+      "broker_ack": 3,
+      "hikari_pending": 1,
+      "scrape_up": 3,
+      "system_cpu": 1,
+      "queue_ready": 2,
+      "queue_unacked": 2,
+      "hikari_timeout": 1
+    },
+    "k6PrometheusStatus": "collected",
+    "loadValidation": "passed",
+    "previousDeliveryId": 79476
+  },
+  {
+    "label": "C3",
+    "runId": "20261205T034200.078394KST_musical-low_single-attempt_baseline_run-01",
+    "rate": 1000,
+    "startMs": 1796409722723.0,
+    "endMs": 1796409762731.125,
+    "runExitCode": 0,
+    "bookingTps": 5.898801796040492,
+    "journeysStarted": 319,
+    "bookings": 236,
+    "journeysCompleted": 319,
+    "dropped": 0,
+    "httpRequests": 1665,
+    "http5xx": 0,
+    "businessFailures": {
+      "seat-unavailable": 83
+    },
+    "systemFailures": {},
+    "httpLatency": {
+      "count": 1665,
+      "avg": 19.59475207867868,
+      "min": 2.182139,
+      "p50": 16.519508,
+      "p95": 45.68348099999998,
+      "p99": 68.00542859999995,
+      "max": 165.744762
+    },
+    "apiLatency": {
+      "seat-map": {
+        "count": 319,
+        "avg": 15.785437122257052,
+        "min": 5.073966,
+        "p50": 14.51609,
+        "p95": 29.214473499999976,
+        "p99": 47.52473491999998,
+        "max": 64.101653
+      },
+      "selection-summary": {
+        "count": 319,
+        "avg": 8.162280391849531,
+        "min": 2.25662,
+        "p50": 6.69674,
+        "p95": 17.550005099999993,
+        "p99": 26.485885459999988,
+        "max": 33.876663
+      },
+      "pre-reserve": {
+        "count": 319,
+        "avg": 31.28785236677118,
+        "min": 13.912085,
+        "p50": 28.244773,
+        "p95": 53.75327709999999,
+        "p99": 68.43783601999995,
+        "max": 103.551566
+      },
+      "payment-prepare": {
+        "count": 236,
+        "avg": 20.803117415254242,
+        "min": 7.662588,
+        "p50": 17.522757,
+        "p95": 40.917956,
+        "p99": 65.77135605000007,
+        "max": 96.681664
+      },
+      "payment-verify": {
+        "count": 236,
+        "avg": 31.864891622881355,
+        "min": 13.165718,
+        "p50": 27.95545,
+        "p95": 63.219955750000004,
+        "p99": 87.6771462,
+        "max": 165.744762
+      },
+      "reservation-detail": {
+        "count": 236,
+        "avg": 10.912988500000008,
+        "min": 2.182139,
+        "p50": 9.388164,
+        "p95": 22.902594750000002,
+        "p99": 33.13219055000002,
+        "max": 44.941842
+      }
+    },
+    "apiSuccessLatency": {
+      "seat-map": {
+        "count": 319,
+        "p95": 29.214473499999976,
+        "p99": 47.52473491999998
+      },
+      "selection-summary": {
+        "count": 319,
+        "p95": 17.550005099999993,
+        "p99": 26.485885459999988
+      },
+      "pre-reserve": {
+        "count": 236,
+        "p95": 54.9745815,
+        "p99": 76.39063345000007
+      },
+      "payment-prepare": {
+        "count": 236,
+        "p95": 40.917956,
+        "p99": 65.77135605000007
+      },
+      "payment-verify": {
+        "count": 236,
+        "p95": 63.219955750000004,
+        "p99": 87.6771462
+      },
+      "reservation-detail": {
+        "count": 236,
+        "p95": 22.902594750000002,
+        "p99": 33.13219055000002
+      }
+    },
+    "bookingLatency": {
+      "count": 236,
+      "avg": 163.88135593220338,
+      "min": 79,
+      "p50": 154.5,
+      "p95": 265.75,
+      "p99": 330.95000000000005,
+      "max": 412
+    },
+    "injector": {
+      "prefix": "p2-d89638620778-",
+      "targetPerSecond": 1000,
+      "targetSeconds": 40,
+      "sent": 40000,
+      "startedMs": 1796409722513,
+      "endedMs": 1796409762512,
+      "confirmed": true,
+      "returned": 0,
+      "publishedPerSecond": {
+        "0": 1000,
+        "1": 1000,
+        "2": 1000,
+        "3": 1000,
+        "4": 1000,
+        "5": 1000,
+        "6": 1000,
+        "7": 1000,
+        "8": 1000,
+        "9": 1000,
+        "10": 1000,
+        "11": 1000,
+        "12": 1000,
+        "13": 1000,
+        "14": 998,
+        "15": 1002,
+        "16": 1000,
+        "17": 1000,
+        "18": 1000,
+        "19": 1000,
+        "20": 1000,
+        "21": 1000,
+        "22": 998,
+        "23": 1002,
+        "24": 999,
+        "25": 998,
+        "26": 1003,
+        "27": 1000,
+        "28": 1000,
+        "29": 1000,
+        "30": 999,
+        "31": 1001,
+        "32": 1000,
+        "33": 999,
+        "34": 1001,
+        "35": 1000,
+        "36": 1000,
+        "37": 1000,
+        "38": 1000,
+        "39": 1000
+      }
+    },
+    "achievedEmailPerSec": 1000.0250006250157,
+    "audit": {
+      "bookingConfirmedApplied": 236,
+      "gatewayBookingEvents": 236,
+      "reservedSeats": 327,
+      "k6SeatsConfirmed": 327,
+      "reservationMismatch": [],
+      "seatMismatch": [],
+      "bookingMissing": [],
+      "bookingExtra": [],
+      "bookingDuplicate": [],
+      "syntheticSent": 40000,
+      "syntheticAccepted": 40000,
+      "syntheticMissingCount": 0,
+      "syntheticExtraCount": 0,
+      "deliveryStatuses": {
+        "ACCEPTED": 40236
+      },
+      "gatewayDuplicate": 0,
+      "gatewayOnlyCount": 0,
+      "dbOnlyCount": 0,
+      "endQueue": {
+        "notification.email": [
+          0,
+          0
+        ],
+        "notification.email.dlq": [
+          0,
+          0
+        ]
+      },
+      "queueEmptyObservedAtMs": 1796410073187,
+      "k6PaymentApplied": 236,
+      "k6BookingCompleted": 236,
+      "k6ScenarioStartMs": 1796409722723,
+      "k6WorkloadEndMs": 1796409762731,
+      "injectorOverlapFraction": 0.994725,
+      "targetRateAndOverlapPassed": true,
+      "integrityPassed": true
+    },
+    "peaks": {
+      "app_cpu": 0.31,
+      "system_cpu": 0.312141,
+      "tomcat_busy": 4.0,
+      "hikari_active": 5.0,
+      "hikari_pending": 0.0,
+      "executor_queue": 0.0
+    },
+    "queuePeaks": {
+      "queue_ready": 36545.0,
+      "queue_unacked": 30.0
+    },
+    "publisherRejectedDelta": 0.0,
+    "hikariTimeoutDelta": 0.0,
+    "containerCpuMaxPct": {
+      "mysql": 66.65,
+      "rabbitmq": 109.09,
+      "app": 80.73
+    },
+    "containerCpuMedianPct": {
+      "mysql": 62.275000000000006,
+      "rabbitmq": 51.05,
+      "app": 59.665
+    },
+    "containerCpuSamples": {
+      "mysql": 12,
+      "rabbitmq": 12,
+      "app": 12
+    },
+    "gatewayMeanMs": 3.0853570775470787,
+    "gatewayCallsMeasured": 3082.0,
+    "mysqlStatusDelta": {
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_data_writes": 35077,
+      "Innodb_row_lock_current_waits": 0,
+      "Innodb_row_lock_time": 0,
+      "Innodb_row_lock_waits": 0,
+      "Queries": 82358,
+      "Threads_running": 2
+    },
+    "queueRecovery": {
+      "lastNonzeroAfterPublishSec": 309.9930000305176,
+      "firstSustainedZeroAfterPublishSec": 311.9930000305176,
+      "lastGatewayAcceptAfterPublishSec": 308.904,
+      "brokerEmptyObservedAfterPublishSec": 310.675,
+      "bookingEmailsAcceptedAfterPublish": 214,
+      "lastBookingEmailAfterPublishSec": 308.884
+    },
+    "prometheusSeriesCount": {
+      "executor_queue": 1,
+      "hikari_active": 1,
+      "jvm_gc": 3,
+      "gateway_time_count": 1,
+      "executor_rejected": 1,
+      "app_cpu": 1,
+      "tomcat_busy": 1,
+      "email_outcomes": 1,
+      "gateway_time_sum": 1,
+      "broker_ack": 3,
+      "hikari_pending": 1,
+      "scrape_up": 3,
+      "system_cpu": 1,
+      "queue_ready": 2,
+      "queue_unacked": 2,
+      "hikari_timeout": 1
+    },
+    "k6PrometheusStatus": "collected",
+    "loadValidation": "passed",
+    "previousDeliveryId": 119997
+  },
+  {
+    "label": "D1",
+    "runId": "20261205T035204.248760KST_musical-low_single-attempt_baseline_run-01",
+    "rate": 1000,
+    "startMs": 1796410327525.0,
+    "endMs": 1796410367591.156,
+    "runExitCode": 0,
+    "bookingTps": 5.890258115283771,
+    "journeysStarted": 319,
+    "bookings": 236,
+    "journeysCompleted": 319,
+    "dropped": 0,
+    "httpRequests": 1665,
+    "http5xx": 0,
+    "businessFailures": {
+      "seat-unavailable": 83
+    },
+    "systemFailures": {},
+    "httpLatency": {
+      "count": 1665,
+      "avg": 36.4390030954955,
+      "min": 3.987196,
+      "p50": 28.280092,
+      "p95": 92.6724348,
+      "p99": 151.31396219999928,
+      "max": 263.463629
+    },
+    "apiLatency": {
+      "seat-map": {
+        "count": 319,
+        "avg": 28.390100263322893,
+        "min": 8.177232,
+        "p50": 24.243256,
+        "p95": 60.52453169999997,
+        "p99": 82.83302117999997,
+        "max": 95.913056
+      },
+      "selection-summary": {
+        "count": 319,
+        "avg": 19.07613708150469,
+        "min": 3.987196,
+        "p50": 14.720851,
+        "p95": 48.99332459999998,
+        "p99": 78.53592703999999,
+        "max": 102.450913
+      },
+      "pre-reserve": {
+        "count": 319,
+        "avg": 52.40127579310345,
+        "min": 15.148975,
+        "p50": 41.618812,
+        "p95": 114.75960339999997,
+        "p99": 161.07441073999996,
+        "max": 217.362018
+      },
+      "payment-prepare": {
+        "count": 236,
+        "avg": 40.197362313559296,
+        "min": 9.631566,
+        "p50": 33.627700000000004,
+        "p95": 86.5416715,
+        "p99": 112.4708663,
+        "max": 178.941596
+      },
+      "payment-verify": {
+        "count": 236,
+        "avg": 60.16780307627123,
+        "min": 17.215433,
+        "p50": 48.4201915,
+        "p95": 141.7709335,
+        "p99": 201.75818670000012,
+        "max": 263.463629
+      },
+      "reservation-detail": {
+        "count": 236,
+        "avg": 21.724679792372882,
+        "min": 4.526881,
+        "p50": 17.2501345,
+        "p95": 57.37297175,
+        "p99": 86.03718665,
+        "max": 92.690387
+      }
+    },
+    "apiSuccessLatency": {
+      "seat-map": {
+        "count": 319,
+        "p95": 60.52453169999997,
+        "p99": 82.83302117999997
+      },
+      "selection-summary": {
+        "count": 319,
+        "p95": 48.99332459999998,
+        "p99": 78.53592703999999
+      },
+      "pre-reserve": {
+        "count": 236,
+        "p95": 113.17436925,
+        "p99": 149.3330242000001
+      },
+      "payment-prepare": {
+        "count": 236,
+        "p95": 86.5416715,
+        "p99": 112.4708663
+      },
+      "payment-verify": {
+        "count": 236,
+        "p95": 141.7709335,
+        "p99": 201.75818670000012
+      },
+      "reservation-detail": {
+        "count": 236,
+        "p95": 57.37297175,
+        "p99": 86.03718665
+      }
+    },
+    "bookingLatency": {
+      "count": 236,
+      "avg": 272.79661016949154,
+      "min": 100,
+      "p50": 240.0,
+      "p95": 540.75,
+      "p99": 666.3000000000002,
+      "max": 710
+    },
+    "injector": {
+      "prefix": "p2-871392ad2459-",
+      "targetPerSecond": 1000,
+      "targetSeconds": 40,
+      "sent": 40000,
+      "startedMs": 1796410327313,
+      "endedMs": 1796410367312,
+      "confirmed": true,
+      "returned": 0,
+      "publishedPerSecond": {
+        "0": 999,
+        "1": 1001,
+        "2": 1000,
+        "3": 1000,
+        "4": 999,
+        "5": 1001,
+        "6": 999,
+        "7": 1001,
+        "8": 1000,
+        "9": 1000,
+        "10": 1000,
+        "11": 1000,
+        "12": 1000,
+        "13": 1000,
+        "14": 1000,
+        "15": 1000,
+        "16": 1000,
+        "17": 1000,
+        "18": 1000,
+        "19": 1000,
+        "20": 1000,
+        "21": 1000,
+        "22": 1000,
+        "23": 1000,
+        "24": 1000,
+        "25": 1000,
+        "26": 1000,
+        "27": 1000,
+        "28": 997,
+        "29": 1003,
+        "30": 1000,
+        "31": 1000,
+        "32": 1000,
+        "33": 1000,
+        "34": 1000,
+        "35": 1000,
+        "36": 1000,
+        "37": 1000,
+        "38": 1000,
+        "39": 1000
+      }
+    },
+    "achievedEmailPerSec": 1000.0250006250157,
+    "audit": {
+      "bookingConfirmedApplied": 236,
+      "gatewayBookingEvents": 236,
+      "reservedSeats": 327,
+      "k6SeatsConfirmed": 327,
+      "reservationMismatch": [],
+      "seatMismatch": [],
+      "bookingMissing": [],
+      "bookingExtra": [],
+      "bookingDuplicate": [],
+      "syntheticSent": 40000,
+      "syntheticAccepted": 40000,
+      "syntheticMissingCount": 0,
+      "syntheticExtraCount": 0,
+      "deliveryStatuses": {
+        "ACCEPTED": 40236
+      },
+      "gatewayDuplicate": 0,
+      "gatewayOnlyCount": 0,
+      "dbOnlyCount": 0,
+      "endQueue": {
+        "notification.email": [
+          0,
+          0
+        ],
+        "notification.email.dlq": [
+          0,
+          0
+        ]
+      },
+      "queueEmptyObservedAtMs": 1796410784742,
+      "k6PaymentApplied": 236,
+      "k6BookingCompleted": 236,
+      "k6ScenarioStartMs": 1796410327525,
+      "k6WorkloadEndMs": 1796410367591,
+      "injectorOverlapFraction": 0.994675,
+      "targetRateAndOverlapPassed": true,
+      "integrityPassed": true
+    },
+    "peaks": {
+      "app_cpu": 0.725,
+      "system_cpu": 0.724021,
+      "tomcat_busy": 5.0,
+      "hikari_active": 5.0,
+      "hikari_pending": 0.0,
+      "executor_queue": 0.0
+    },
+    "queuePeaks": {
+      "queue_ready": 38578.0,
+      "queue_unacked": 20.0
+    },
+    "publisherRejectedDelta": 0.0,
+    "hikariTimeoutDelta": 0.0,
+    "containerCpuMaxPct": {
+      "mysql": 48.02,
+      "rabbitmq": 104.08,
+      "app": 160.64
+    },
+    "containerCpuMedianPct": {
+      "mysql": 39.394999999999996,
+      "rabbitmq": 52.114999999999995,
+      "app": 134.155
+    },
+    "containerCpuSamples": {
+      "mysql": 12,
+      "rabbitmq": 12,
+      "app": 12
+    },
+    "gatewayMeanMs": 7.7447007828947365,
+    "gatewayCallsMeasured": 1368.0,
+    "mysqlStatusDelta": {
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_data_writes": 22452,
+      "Innodb_row_lock_current_waits": 0,
+      "Innodb_row_lock_time": 0,
+      "Innodb_row_lock_waits": 0,
+      "Queries": 44667,
+      "Threads_running": 0
+    },
+    "queueRecovery": {
+      "lastNonzeroAfterPublishSec": 417.99399995803833,
+      "firstSustainedZeroAfterPublishSec": null,
+      "lastGatewayAcceptAfterPublishSec": 416.001,
+      "brokerEmptyObservedAfterPublishSec": 417.43,
+      "bookingEmailsAcceptedAfterPublish": 228,
+      "lastBookingEmailAfterPublishSec": 416.001
+    },
+    "prometheusSeriesCount": {
+      "executor_queue": 1,
+      "hikari_active": 1,
+      "jvm_gc": 1,
+      "gateway_time_count": 1,
+      "executor_rejected": 1,
+      "app_cpu": 1,
+      "tomcat_busy": 1,
+      "email_outcomes": 1,
+      "gateway_time_sum": 1,
+      "broker_ack": 3,
+      "hikari_pending": 1,
+      "scrape_up": 3,
+      "system_cpu": 1,
+      "queue_ready": 2,
+      "queue_unacked": 2,
+      "hikari_timeout": 1
+    },
+    "k6PrometheusStatus": "collected",
+    "loadValidation": "passed",
+    "previousDeliveryId": 172778
+  },
+  {
+    "label": "D2",
+    "runId": "20261205T040010.631123KST_musical-low_single-attempt_baseline_run-01",
+    "rate": 1000,
+    "startMs": 1796410813511.0,
+    "endMs": 1796410853655.509,
+    "runExitCode": 0,
+    "bookingTps": 5.90367164647577,
+    "journeysStarted": 320,
+    "bookings": 237,
+    "journeysCompleted": 320,
+    "dropped": 0,
+    "httpRequests": 1671,
+    "http5xx": 0,
+    "businessFailures": {
+      "seat-unavailable": 83
+    },
+    "systemFailures": {},
+    "httpLatency": {
+      "count": 1671,
+      "avg": 20.27204792758826,
+      "min": 2.841705,
+      "p50": 17.469596,
+      "p95": 49.2371785,
+      "p99": 69.96354359999998,
+      "max": 174.608596
+    },
+    "apiLatency": {
+      "seat-map": {
+        "count": 320,
+        "avg": 17.484141865625002,
+        "min": 5.964614,
+        "p50": 14.8959525,
+        "p95": 34.51855955000002,
+        "p99": 43.512773370000005,
+        "max": 82.114811
+      },
+      "selection-summary": {
+        "count": 320,
+        "avg": 9.01049103125,
+        "min": 2.841705,
+        "p50": 6.9853425,
+        "p95": 21.626077350000006,
+        "p99": 27.55047507,
+        "max": 32.249927
+      },
+      "pre-reserve": {
+        "count": 320,
+        "avg": 31.99288638437498,
+        "min": 13.181637,
+        "p50": 26.751918500000002,
+        "p95": 57.36580970000002,
+        "p99": 95.83933782000003,
+        "max": 174.608596
+      },
+      "payment-prepare": {
+        "count": 237,
+        "avg": 21.88507816033755,
+        "min": 8.200033,
+        "p50": 17.9572,
+        "p95": 48.603801399999995,
+        "p99": 64.36750959999986,
+        "max": 83.828867
+      },
+      "payment-verify": {
+        "count": 237,
+        "avg": 30.182888793248946,
+        "min": 12.068307,
+        "p50": 25.289266,
+        "p95": 59.7436288,
+        "p99": 87.45066771999981,
+        "max": 104.304809
+      },
+      "reservation-detail": {
+        "count": 237,
+        "avg": 11.892311177215188,
+        "min": 2.997027,
+        "p50": 9.556245,
+        "p95": 27.302795399999997,
+        "p99": 39.80121703999996,
+        "max": 53.417556
+      }
+    },
+    "apiSuccessLatency": {
+      "seat-map": {
+        "count": 320,
+        "p95": 34.51855955000002,
+        "p99": 43.512773370000005
+      },
+      "selection-summary": {
+        "count": 320,
+        "p95": 21.626077350000006,
+        "p99": 27.55047507
+      },
+      "pre-reserve": {
+        "count": 237,
+        "p95": 61.409531199999996,
+        "p99": 94.67388207999991
+      },
+      "payment-prepare": {
+        "count": 237,
+        "p95": 48.603801399999995,
+        "p99": 64.36750959999986
+      },
+      "payment-verify": {
+        "count": 237,
+        "p95": 59.7436288,
+        "p99": 87.45066771999981
+      },
+      "reservation-detail": {
+        "count": 237,
+        "p95": 27.302795399999997,
+        "p99": 39.80121703999996
+      }
+    },
+    "bookingLatency": {
+      "count": 237,
+      "avg": 170.9746835443038,
+      "min": 76,
+      "p50": 157.0,
+      "p95": 292.3999999999998,
+      "p99": 341.91999999999996,
+      "max": 350
+    },
+    "injector": {
+      "prefix": "p2-662f9a098faa-",
+      "targetPerSecond": 1000,
+      "targetSeconds": 40,
+      "sent": 40000,
+      "startedMs": 1796410813290,
+      "endedMs": 1796410853289,
+      "confirmed": true,
+      "returned": 0,
+      "publishedPerSecond": {
+        "0": 1000,
+        "1": 1000,
+        "2": 1000,
+        "3": 1000,
+        "4": 1000,
+        "5": 998,
+        "6": 1002,
+        "7": 1000,
+        "8": 1000,
+        "9": 1000,
+        "10": 1000,
+        "11": 1000,
+        "12": 1000,
+        "13": 1000,
+        "14": 1000,
+        "15": 1000,
+        "16": 1000,
+        "17": 1000,
+        "18": 1000,
+        "19": 1000,
+        "20": 999,
+        "21": 1001,
+        "22": 999,
+        "23": 1001,
+        "24": 1000,
+        "25": 1000,
+        "26": 1000,
+        "27": 1000,
+        "28": 1000,
+        "29": 999,
+        "30": 1001,
+        "31": 1000,
+        "32": 1000,
+        "33": 1000,
+        "34": 1000,
+        "35": 1000,
+        "36": 1000,
+        "37": 1000,
+        "38": 1000,
+        "39": 1000
+      }
+    },
+    "achievedEmailPerSec": 1000.0250006250157,
+    "audit": {
+      "bookingConfirmedApplied": 237,
+      "gatewayBookingEvents": 237,
+      "reservedSeats": 329,
+      "k6SeatsConfirmed": 329,
+      "reservationMismatch": [],
+      "seatMismatch": [],
+      "bookingMissing": [],
+      "bookingExtra": [],
+      "bookingDuplicate": [],
+      "syntheticSent": 40000,
+      "syntheticAccepted": 40000,
+      "syntheticMissingCount": 0,
+      "syntheticExtraCount": 0,
+      "deliveryStatuses": {
+        "ACCEPTED": 40237
+      },
+      "gatewayDuplicate": 0,
+      "gatewayOnlyCount": 0,
+      "dbOnlyCount": 0,
+      "endQueue": {
+        "notification.email": [
+          0,
+          0
+        ],
+        "notification.email.dlq": [
+          0,
+          0
+        ]
+      },
+      "queueEmptyObservedAtMs": 1796411255886,
+      "k6PaymentApplied": 237,
+      "k6BookingCompleted": 237,
+      "k6ScenarioStartMs": 1796410813511,
+      "k6WorkloadEndMs": 1796410853655,
+      "injectorOverlapFraction": 0.99445,
+      "targetRateAndOverlapPassed": true,
+      "integrityPassed": true
+    },
+    "peaks": {
+      "app_cpu": 0.42,
+      "system_cpu": 0.4202395,
+      "tomcat_busy": 3.0,
+      "hikari_active": 3.0,
+      "hikari_pending": 0.0,
+      "executor_queue": 0.0
+    },
+    "queuePeaks": {
+      "queue_ready": 37524.0,
+      "queue_unacked": 20.0
+    },
+    "publisherRejectedDelta": 0.0,
+    "hikariTimeoutDelta": 0.0,
+    "containerCpuMaxPct": {
+      "mysql": 57.76,
+      "rabbitmq": 94.63,
+      "app": 86.69
+    },
+    "containerCpuMedianPct": {
+      "mysql": 51.445,
+      "rabbitmq": 66.67,
+      "app": 74.22
+    },
+    "containerCpuSamples": {
+      "mysql": 12,
+      "rabbitmq": 12,
+      "app": 12
+    },
+    "gatewayMeanMs": 3.096532805872042,
+    "gatewayCallsMeasured": 2282.0,
+    "mysqlStatusDelta": {
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_data_writes": 30053,
+      "Innodb_row_lock_current_waits": 0,
+      "Innodb_row_lock_time": 0,
+      "Innodb_row_lock_waits": 0,
+      "Queries": 64766,
+      "Threads_running": 2
+    },
+    "queueRecovery": {
+      "lastNonzeroAfterPublishSec": 403.9930000305176,
+      "firstSustainedZeroAfterPublishSec": null,
+      "lastGatewayAcceptAfterPublishSec": 400.988,
+      "brokerEmptyObservedAfterPublishSec": 402.597,
+      "bookingEmailsAcceptedAfterPublish": 222,
+      "lastBookingEmailAfterPublishSec": 400.988
+    },
+    "prometheusSeriesCount": {
+      "executor_queue": 1,
+      "hikari_active": 1,
+      "jvm_gc": 1,
+      "gateway_time_count": 1,
+      "executor_rejected": 1,
+      "app_cpu": 1,
+      "tomcat_busy": 1,
+      "email_outcomes": 1,
+      "gateway_time_sum": 1,
+      "broker_ack": 3,
+      "hikari_pending": 1,
+      "scrape_up": 3,
+      "system_cpu": 1,
+      "queue_ready": 2,
+      "queue_unacked": 2,
+      "hikari_timeout": 1
+    },
+    "k6PrometheusStatus": "collected",
+    "loadValidation": "passed",
+    "previousDeliveryId": 213037
+  },
+  {
+    "label": "D3",
+    "runId": "20261205T040756.998130KST_musical-low_single-attempt_baseline_run-01",
+    "rate": 1000,
+    "startMs": 1796411280147.0,
+    "endMs": 1796411320230.0771,
+    "runExitCode": 0,
+    "bookingTps": 5.912719731388079,
+    "journeysStarted": 320,
+    "bookings": 237,
+    "journeysCompleted": 320,
+    "dropped": 0,
+    "httpRequests": 1671,
+    "http5xx": 0,
+    "businessFailures": {
+      "seat-unavailable": 83
+    },
+    "systemFailures": {},
+    "httpLatency": {
+      "count": 1671,
+      "avg": 18.648105742669063,
+      "min": 2.605824,
+      "p50": 15.802065,
+      "p95": 43.0043345,
+      "p99": 68.80163119999997,
+      "max": 92.944893
+    },
+    "apiLatency": {
+      "seat-map": {
+        "count": 320,
+        "avg": 15.822264156249995,
+        "min": 5.40593,
+        "p50": 13.2654815,
+        "p95": 33.08516940000001,
+        "p99": 48.64702067,
+        "max": 65.587042
+      },
+      "selection-summary": {
+        "count": 320,
+        "avg": 8.962839271874998,
+        "min": 2.828825,
+        "p50": 6.937324,
+        "p95": 22.226175150000003,
+        "p99": 34.64124463000001,
+        "max": 42.46523
+      },
+      "pre-reserve": {
+        "count": 320,
+        "avg": 30.345167503125015,
+        "min": 13.602525,
+        "p50": 26.617784,
+        "p95": 60.6474271,
+        "p99": 85.78334339000001,
+        "max": 92.944893
+      },
+      "payment-prepare": {
+        "count": 237,
+        "avg": 20.008505506329115,
+        "min": 7.122106,
+        "p50": 17.491841,
+        "p95": 39.147759399999984,
+        "p99": 47.124533359999994,
+        "max": 90.757994
+      },
+      "payment-verify": {
+        "count": 237,
+        "avg": 27.56821203375527,
+        "min": 11.392584,
+        "p50": 24.034141,
+        "p95": 52.498962000000006,
+        "p99": 72.78805003999996,
+        "max": 91.60512
+      },
+      "reservation-detail": {
+        "count": 237,
+        "avg": 9.466733928270044,
+        "min": 2.605824,
+        "p50": 8.179315,
+        "p95": 19.6205796,
+        "p99": 22.021323519999996,
+        "max": 28.092817
+      }
+    },
+    "apiSuccessLatency": {
+      "seat-map": {
+        "count": 320,
+        "p95": 33.08516940000001,
+        "p99": 48.64702067
+      },
+      "selection-summary": {
+        "count": 320,
+        "p95": 22.226175150000003,
+        "p99": 34.64124463000001
+      },
+      "pre-reserve": {
+        "count": 237,
+        "p95": 56.87765859999998,
+        "p99": 80.13371155999992
+      },
+      "payment-prepare": {
+        "count": 237,
+        "p95": 39.147759399999984,
+        "p99": 47.124533359999994
+      },
+      "payment-verify": {
+        "count": 237,
+        "p95": 52.498962000000006,
+        "p99": 72.78805003999996
+      },
+      "reservation-detail": {
+        "count": 237,
+        "p95": 19.6205796,
+        "p99": 22.021323519999996
+      }
+    },
+    "bookingLatency": {
+      "count": 237,
+      "avg": 155.46413502109704,
+      "min": 75,
+      "p50": 149.0,
+      "p95": 243.99999999999994,
+      "p99": 275.55999999999995,
+      "max": 327
+    },
+    "injector": {
+      "prefix": "p2-d0de51106fcf-",
+      "targetPerSecond": 1000,
+      "targetSeconds": 40,
+      "sent": 40000,
+      "startedMs": 1796411280031,
+      "endedMs": 1796411320030,
+      "confirmed": true,
+      "returned": 0,
+      "publishedPerSecond": {
+        "0": 1000,
+        "1": 1000,
+        "2": 1000,
+        "3": 1000,
+        "4": 1000,
+        "5": 1000,
+        "6": 1000,
+        "7": 1000,
+        "8": 1000,
+        "9": 1000,
+        "10": 1000,
+        "11": 1000,
+        "12": 1000,
+        "13": 1000,
+        "14": 1000,
+        "15": 1000,
+        "16": 1000,
+        "17": 1000,
+        "18": 1000,
+        "19": 1000,
+        "20": 1000,
+        "21": 999,
+        "22": 1001,
+        "23": 1000,
+        "24": 1000,
+        "25": 1000,
+        "26": 1000,
+        "27": 1000,
+        "28": 1000,
+        "29": 1000,
+        "30": 1000,
+        "31": 1000,
+        "32": 1000,
+        "33": 1000,
+        "34": 1000,
+        "35": 1000,
+        "36": 1000,
+        "37": 1000,
+        "38": 1000,
+        "39": 1000
+      }
+    },
+    "achievedEmailPerSec": 1000.0250006250157,
+    "audit": {
+      "bookingConfirmedApplied": 237,
+      "gatewayBookingEvents": 237,
+      "reservedSeats": 329,
+      "k6SeatsConfirmed": 329,
+      "reservationMismatch": [],
+      "seatMismatch": [],
+      "bookingMissing": [],
+      "bookingExtra": [],
+      "bookingDuplicate": [],
+      "syntheticSent": 40000,
+      "syntheticAccepted": 40000,
+      "syntheticMissingCount": 0,
+      "syntheticExtraCount": 0,
+      "deliveryStatuses": {
+        "ACCEPTED": 40237
+      },
+      "gatewayDuplicate": 0,
+      "gatewayOnlyCount": 0,
+      "dbOnlyCount": 0,
+      "endQueue": {
+        "notification.email": [
+          0,
+          0
+        ],
+        "notification.email.dlq": [
+          0,
+          0
+        ]
+      },
+      "queueEmptyObservedAtMs": 1796411718632,
+      "k6PaymentApplied": 237,
+      "k6BookingCompleted": 237,
+      "k6ScenarioStartMs": 1796411280147,
+      "k6WorkloadEndMs": 1796411320230,
+      "injectorOverlapFraction": 0.997075,
+      "targetRateAndOverlapPassed": true,
+      "integrityPassed": true
+    },
+    "peaks": {
+      "app_cpu": 0.3475,
+      "system_cpu": 0.3482165,
+      "tomcat_busy": 3.0,
+      "hikari_active": 3.0,
+      "hikari_pending": 0.0,
+      "executor_queue": 0.0
+    },
+    "queuePeaks": {
+      "queue_ready": 37436.0,
+      "queue_unacked": 20.0
+    },
+    "publisherRejectedDelta": 0.0,
+    "hikariTimeoutDelta": 0.0,
+    "containerCpuMaxPct": {
+      "mysql": 56.55,
+      "rabbitmq": 106.42,
+      "app": 73.45
+    },
+    "containerCpuMedianPct": {
+      "mysql": 50.77,
+      "rabbitmq": 64.53,
+      "app": 62.27
+    },
+    "containerCpuSamples": {
+      "mysql": 11,
+      "rabbitmq": 11,
+      "app": 11
+    },
+    "gatewayMeanMs": 2.782970470340766,
+    "gatewayCallsMeasured": 2377.0,
+    "mysqlStatusDelta": {
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_data_writes": 31163,
+      "Innodb_row_lock_current_waits": 0,
+      "Innodb_row_lock_time": 0,
+      "Innodb_row_lock_waits": 0,
+      "Queries": 67029,
+      "Threads_running": 2
+    },
+    "queueRecovery": {
+      "lastNonzeroAfterPublishSec": 397.99399995803833,
+      "firstSustainedZeroAfterPublishSec": 399.99399995803833,
+      "lastGatewayAcceptAfterPublishSec": 398.08,
+      "brokerEmptyObservedAfterPublishSec": 398.602,
+      "bookingEmailsAcceptedAfterPublish": 219,
+      "lastBookingEmailAfterPublishSec": 398.08
+    },
+    "prometheusSeriesCount": {
+      "executor_queue": 1,
+      "hikari_active": 1,
+      "jvm_gc": 1,
+      "gateway_time_count": 1,
+      "executor_rejected": 1,
+      "app_cpu": 1,
+      "tomcat_busy": 1,
+      "email_outcomes": 1,
+      "gateway_time_sum": 1,
+      "broker_ack": 3,
+      "hikari_pending": 1,
+      "scrape_up": 3,
+      "system_cpu": 1,
+      "queue_ready": 2,
+      "queue_unacked": 2,
+      "hikari_timeout": 1
+    },
+    "k6PrometheusStatus": "collected",
+    "loadValidation": "passed",
+    "previousDeliveryId": 253298
+  },
+  {
+    "label": "smoke-B",
+    "runId": "20261205T031452.016947KST_musical-low_single-attempt_baseline_run-01",
+    "rate": 300,
+    "startMs": 1796408095169.0,
+    "endMs": 1796408101360.6838,
+    "runExitCode": 0,
+    "bookingTps": 7.267812754081134,
+    "journeysStarted": 48,
+    "bookings": 45,
+    "journeysCompleted": 48,
+    "dropped": 0,
+    "httpRequests": 279,
+    "http5xx": 0,
+    "businessFailures": {
+      "seat-unavailable": 3
+    },
+    "systemFailures": {},
+    "httpLatency": {
+      "count": 279,
+      "avg": 52.79299054838712,
+      "min": 5.654491,
+      "p50": 40.183158,
+      "p95": 150.03867709999972,
+      "p99": 201.38699219999972,
+      "max": 217.772621
+    },
+    "apiLatency": {
+      "seat-map": {
+        "count": 48,
+        "avg": 41.792310854166665,
+        "min": 10.617374,
+        "p50": 29.6300035,
+        "p95": 99.16554574999998,
+        "p99": 168.18673985000004,
+        "max": 177.995426
+      },
+      "selection-summary": {
+        "count": 48,
+        "avg": 30.817183,
+        "min": 5.654491,
+        "p50": 23.631130499999998,
+        "p95": 68.53803869999999,
+        "p99": 89.12653031000002,
+        "max": 96.857103
+      },
+      "pre-reserve": {
+        "count": 48,
+        "avg": 82.04279041666668,
+        "min": 21.963756,
+        "p50": 67.136238,
+        "p95": 189.45364409999996,
+        "p99": 210.96973912,
+        "max": 213.306581
+      },
+      "payment-prepare": {
+        "count": 45,
+        "avg": 48.57787826666667,
+        "min": 16.556988,
+        "p50": 42.317457,
+        "p95": 90.07755479999999,
+        "p99": 123.38623236000012,
+        "max": 145.622658
+      },
+      "payment-verify": {
+        "count": 45,
+        "avg": 85.31905028888889,
+        "min": 24.842062,
+        "p50": 68.595571,
+        "p95": 183.76927,
+        "p99": 208.82151576000004,
+        "max": 217.772621
+      },
+      "reservation-detail": {
+        "count": 45,
+        "avg": 28.45717628888889,
+        "min": 6.410137,
+        "p50": 23.276688,
+        "p95": 76.90828579999994,
+        "p99": 91.02774300000002,
+        "max": 93.755556
+      }
+    },
+    "apiSuccessLatency": {
+      "seat-map": {
+        "count": 48,
+        "p95": 99.16554574999998,
+        "p99": 168.18673985000004
+      },
+      "selection-summary": {
+        "count": 48,
+        "p95": 68.53803869999999,
+        "p99": 89.12653031000002
+      },
+      "pre-reserve": {
+        "count": 45,
+        "p95": 191.7960131999999,
+        "p99": 211.11889924000002
+      },
+      "payment-prepare": {
+        "count": 45,
+        "p95": 90.07755479999999,
+        "p99": 123.38623236000012
+      },
+      "payment-verify": {
+        "count": 45,
+        "p95": 183.76927,
+        "p99": 208.82151576000004
+      },
+      "reservation-detail": {
+        "count": 45,
+        "p95": 76.90828579999994,
+        "p99": 91.02774300000002
+      }
+    },
+    "bookingLatency": {
+      "count": 45,
+      "avg": 369.1777777777778,
+      "min": 153,
+      "p50": 351.0,
+      "p95": 641.1999999999999,
+      "p99": 751.3600000000004,
+      "max": 820
+    },
+    "injector": {
+      "prefix": "p2-120a20f671f4-",
+      "targetPerSecond": 300,
+      "targetSeconds": 6,
+      "sent": 1800,
+      "startedMs": 1796408095029,
+      "endedMs": 1796408101026,
+      "confirmed": true,
+      "returned": 0,
+      "publishedPerSecond": {
+        "0": 300,
+        "1": 300,
+        "2": 300,
+        "3": 300,
+        "4": 300,
+        "5": 300
+      }
+    },
+    "achievedEmailPerSec": 300.1500750375188,
+    "audit": {
+      "bookingConfirmedApplied": 45,
+      "gatewayBookingEvents": 45,
+      "reservedSeats": 71,
+      "reservationMismatch": [],
+      "seatMismatch": [],
+      "bookingMissing": [],
+      "bookingExtra": [],
+      "bookingDuplicate": [],
+      "syntheticSent": 1800,
+      "syntheticAccepted": 1800,
+      "syntheticMissingCount": 0,
+      "syntheticExtraCount": 0,
+      "deliveryStatuses": {
+        "ACCEPTED": 1845
+      },
+      "gatewayDuplicate": 0,
+      "gatewayOnlyCount": 0,
+      "dbOnlyCount": 0,
+      "endQueue": {
+        "notification.email": [
+          0,
+          0
+        ],
+        "notification.email.dlq": [
+          0,
+          0
+        ]
+      },
+      "queueEmptyObservedAtMs": 1796408138957,
+      "k6PaymentApplied": 45,
+      "k6BookingCompleted": 45,
+      "k6ScenarioStartMs": 1796408095169,
+      "k6WorkloadEndMs": 1796408101360,
+      "injectorOverlapFraction": 0.9761666666666666,
+      "targetRateAndOverlapPassed": true,
+      "integrityPassed": true
+    },
+    "peaks": {
+      "app_cpu": 0.7,
+      "system_cpu": null,
+      "tomcat_busy": 2.0,
+      "hikari_active": 4.0,
+      "hikari_pending": 0.0,
+      "executor_queue": 0.0
+    },
+    "queuePeaks": {
+      "queue_ready": 1446.0,
+      "queue_unacked": 30.0
+    },
+    "publisherRejectedDelta": 0.0,
+    "hikariTimeoutDelta": 0.0,
+    "containerCpuMaxPct": {},
+    "containerCpuMedianPct": {},
+    "containerCpuSamples": {},
+    "gatewayMeanMs": null,
+    "gatewayCallsMeasured": null,
+    "mysqlStatusDelta": {
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_data_writes": 3499,
+      "Innodb_row_lock_current_waits": 0,
+      "Innodb_row_lock_time": 0,
+      "Innodb_row_lock_waits": 0,
+      "Queries": 7280,
+      "Threads_running": 0
+    },
+    "queueRecovery": {
+      "lastNonzeroAfterPublishSec": 37.99399995803833,
+      "firstSustainedZeroAfterPublishSec": null,
+      "lastGatewayAcceptAfterPublishSec": 35.441,
+      "brokerEmptyObservedAfterPublishSec": 37.931,
+      "bookingEmailsAcceptedAfterPublish": 45,
+      "lastBookingEmailAfterPublishSec": 35.441
+    },
+    "prometheusSeriesCount": {
+      "executor_queue": 1,
+      "hikari_active": 1,
+      "jvm_gc": 3,
+      "executor_rejected": 1,
+      "app_cpu": 1,
+      "tomcat_busy": 1,
+      "email_outcomes": 1,
+      "broker_ack": 1,
+      "hikari_pending": 1,
+      "queue_ready": 2,
+      "queue_unacked": 2,
+      "hikari_timeout": 1,
+      "jvm_cpu": 1
+    },
+    "k6PrometheusStatus": "collection-failed",
+    "loadValidation": "needs-review",
+    "previousDeliveryId": 47
+  },
+  {
+    "label": "smoke-B-missing-inventory",
+    "attempt": {
+      "runExitCode": 2,
+      "rate": 300,
+      "runs": [],
+      "measurement": null
+    }
+  },
+  {
+    "label": "smoke-B-python310",
+    "attempt": {
+      "runExitCode": 1,
+      "rate": 300,
+      "runs": [
+        "k6/results/20261205T031310.972073KST_musical-low_single-attempt_baseline_warmup_run-01"
+      ],
+      "measurement": null
+    }
+  }
+]

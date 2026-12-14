@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "workloadAxis": "target-vus",
+  "profile": "musical-high",
+  "fixtureTemplate": "config/fixture-template.json",
+  "randomSeed": 20261202,
+  "requestTimeout": "30s",
+  "auth": {
+    "mode": "preissued",
+    "tokenPoolSize": 3000,
+    "accountWorkers": 4,
+    "tokenValidityMarginSeconds": 60
+  },
+  "measurement": {
+    "executor": "per-vu-iterations",
+    "vus": 3000,
+    "iterations": 1,
+    "maxDuration": "15m",
+    "gracefulStop": "30s"
+  },
+  "warmup": {
+    "enabled": false,
+    "execution": null
+  },
+  "prometheus": {
+    "job": "imticket-v2",
+    "application": "imticket-v2",
+    "scrapeIntervalSeconds": 5,
+    "stepSeconds": 5,
+    "rateWindow": "30s",
+    "contextBeforeSeconds": 30,
+    "contextAfterSeconds": 5,
+    "settleTimeoutSeconds": 15,
+    "queryTimeoutSeconds": 10
+  },
+  "validation": {
+    "journeyCountExact": true,
+    "warmupArrivalCountTolerance": {
+      "absoluteIterations": 2,
+      "relative": 0.05
+    },
+    "minimumApiSamples": 100
+  },
+  "inventory": {
+    "mode": "db"
+  },
+  "workloadModel": "reselection",
+  "reselection": {
+    "selectionPolicy": "preferred-region-then-other-then-all",
+    "thinkTime": {
+      "enabled": false,
+      "distribution": null,
+      "duration": null,
+      "min": null,
+      "max": null
+    },
+    "abandonment": {
+      "enabled": false,
+      "maxReselections": null,
+      "maxDuration": null
+    },
+    "safetyGuard": {
+      "maxJourneyDuration": "60s"
+    }
+  },
+  "queue": {
+    "enabled": true,
+    "maxActive": 200,
+    "admissionsPerSecond": 300,
+    "httpWorkers": 256,
+    "pollIntervalSeconds": 2,
+    "pollJitterSeconds": 0.5,
+    "maxWaitSeconds": 600,
+    "httpInstances": 2,
+    "joinStartJitterSeconds": 30
+  },
+  "admissionTest": {
+    "totalUsers": 3000,
+    "maxConcurrentJourneys": 200,
+    "admissionsPerSecond": 300,
+    "nginxRateLimitPerSecond": 300,
+    "gzipEnabled": true,
+    "concurrencyEnforcedBy": "Redis ZSET active permit",
+    "queueJoinIngressRatePerSecond": 1000
+  }
+}

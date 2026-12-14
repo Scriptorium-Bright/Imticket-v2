@@ -1,0 +1,22 @@
+imticket-p6-app-followup
+imticket-p6-app-email-fixed
+{"status":"UP","groups":["liveness","readiness"]}
+a93f797c4a36530729e2e3c923ca05a9678a2807244631f523dd114c6078fe52  app-email-split-fixed.jar
+notification.dlx	notification.email.in-app.dlq	notification.in-app.failed
+notification.dlx	notification.email.dlq	reservation.confirmed.failed
+notification.dlx	notification.email.sms.dlq	reservation.confirmed.sms.failed
+notification.events	notification.email.bulk	notification.bulk
+notification.events	notification.email.in-app	notification.in-app
+notification.events	notification.email	reservation.confirmed
+notification.events	notification.email.in-app	reservation.confirmed
+notification.events	notification.email.sms	reservation.confirmed
+name	consumers	messages_ready	messages_unacknowledged
+notification.email.in-app	1	0	0
+notification.email	1	0	0
+notification.email.sms.dlq	0	0	0
+notification.email.bulk	2	0	0
+notification.email.in-app.dlq	0	0	0
+notification.email.sms	1	0	0
+notification.email.dlq	0	0	0
+/imticket-p6-app-email-fixed NanoCPUs=2000000000
+/imticket-p6-mysql NanoCPUs=1250000000

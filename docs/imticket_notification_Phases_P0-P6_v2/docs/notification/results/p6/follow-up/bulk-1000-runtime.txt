@@ -1,0 +1,29 @@
+2026-12-05T17:01:36Z
+name	consumers	messages_ready	messages_unacknowledged
+notification.email.in-app	3	0	0
+notification.email	1	0	2
+notification.email.sms.dlq	0	0	0
+notification.email.bulk	2	13849	20
+notification.email.in-app.dlq	0	0	0
+notification.email.sms	3	0	1
+notification.email.dlq	0	0	0
+imticket-p6-app-email-fixed
+usage_usec 204796368
+user_usec 164689770
+system_usec 40106597
+core_sched.force_idle_usec 0
+nr_periods 2521
+nr_throttled 169
+throttled_usec 7613477
+nr_bursts 0
+burst_usec 0
+imticket-p6-mysql
+usage_usec 440497610
+user_usec 227728697
+system_usec 212768912
+core_sched.force_idle_usec 0
+nr_periods 7560
+nr_throttled 130
+throttled_usec 4323484
+nr_bursts 0
+burst_usec 0

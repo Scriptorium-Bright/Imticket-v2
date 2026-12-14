@@ -1,0 +1,47 @@
+{
+  "join": {
+    "statuses": {
+      "200": 3000
+    },
+    "requestTimeMs": {
+      "count": 3000,
+      "p95": 258.0,
+      "p99": 4981.0
+    },
+    "upstreamResponseMs": {
+      "count": 3000,
+      "p95": 258.0,
+      "p99": 4981.0
+    }
+  },
+  "leave": {
+    "statuses": {
+      "200": 3000
+    },
+    "requestTimeMs": {
+      "count": 3000,
+      "p95": 563.0,
+      "p99": 2819.0
+    },
+    "upstreamResponseMs": {
+      "count": 3000,
+      "p95": 564.0,
+      "p99": 2819.0
+    }
+  },
+  "status": {
+    "statuses": {
+      "200": 61725
+    },
+    "requestTimeMs": {
+      "count": 61725,
+      "p95": 1101.0,
+      "p99": 4221.0
+    },
+    "upstreamResponseMs": {
+      "count": 61725,
+      "p95": 1101.0,
+      "p99": 4221.0
+    }
+  }
+}

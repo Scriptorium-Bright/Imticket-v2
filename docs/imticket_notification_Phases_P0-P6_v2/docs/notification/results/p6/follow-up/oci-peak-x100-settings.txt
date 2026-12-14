@@ -1,0 +1,22 @@
+imticket-p6-app-bulk-three
+imticket-p6-mysql
+8e82dcf4f0769063fe84e45729446eac488ba1bdf306d23b2761f28a5c0fbde1
+imticket-p6-redis
+imticket-p6-app-peak-restored
+imticket-p6-queue-x100
+imticket-p6-queue2-x100
+imticket-p6-nginx-restored
+{"status":"UP","groups":["liveness","readiness"]}
+/imticket-p6-app-peak-restored imticket-v2-app:latest NanoCPUs=0
+/imticket-p6-mysql mysql:8.4 NanoCPUs=0
+/imticket-p6-queue-x100 imticket-v2-queue:latest NanoCPUs=0
+/imticket-p6-queue2-x100 imticket-v2-queue2:latest NanoCPUs=0
+/imticket-p6-queue-x100 QUEUE_HTTP_WORKERS=256
+QUEUE_LEASE_MS=120000
+QUEUE_ADMISSIONS_PER_SECOND=300
+QUEUE_MAX_ACTIVE=100
+/imticket-p6-queue2-x100 QUEUE_ADMISSIONS_PER_SECOND=300
+QUEUE_HTTP_WORKERS=256
+QUEUE_LEASE_MS=120000
+QUEUE_MAX_ACTIVE=100
+2026-12-05T17:24:00Z

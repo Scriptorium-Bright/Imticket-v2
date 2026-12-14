@@ -1,0 +1,35 @@
+imticket-p6-app-email-fixed
+imticket-p6-mysql
+imticket-p6-mysql
+73be07ec171eb5851890c77bf529b4e820591af080972930b7696cf2098ba894
+imticket-p6-redis
+imticket-p6-app-peak-restored
+imticket-p6-queue-restored
+imticket-p6-queue2-restored
+imticket-p6-nginx-restored
+{"status":"UP","groups":["liveness","readiness"]}
+/imticket-p6-app-peak-restored imticket-v2-app:latest NanoCPUs=0
+/imticket-p6-mysql mysql:8.4 NanoCPUs=0
+/imticket-p6-queue-restored imticket-v2-queue:latest NanoCPUs=0
+/imticket-p6-queue2-restored imticket-v2-queue2:latest NanoCPUs=0
+/imticket-p6-nginx-restored nginx:stable-alpine NanoCPUs=0
+/imticket-p6-queue-restored QUEUE_HTTP_WORKERS=256
+QUEUE_LEASE_MS=120000
+QUEUE_MAX_ACTIVE=200
+QUEUE_ADMISSIONS_PER_SECOND=300
+/imticket-p6-queue2-restored QUEUE_MAX_ACTIVE=200
+QUEUE_ADMISSIONS_PER_SECOND=300
+QUEUE_HTTP_WORKERS=256
+QUEUE_LEASE_MS=120000
+/imticket-p6-app-peak-restored MANAGEMENT_HEALTH_MAIL_ENABLED=false
+RESERVATION_BULK_SEAT_STATUS=false
+RESERVATION_BULK_RESERVED_SEATS=false
+RESERVATION_EXPIRATION_SCHEDULER_ENABLED=true
+DB_POOL_MAX_SIZE=30
+    gzip on;
+limit_req_zone $server_name zone=seat_map_global:10m rate=300r/s;
+limit_req_zone $server_name zone=queue_join_global:10m rate=1000r/s;
+    listen 80 backlog=4096;
+        auth_request /_queue/validate;
+        auth_request /_queue/validate;
+8192

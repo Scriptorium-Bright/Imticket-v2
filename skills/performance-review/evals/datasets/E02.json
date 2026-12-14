@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "id": "pool-30-valid-summary",
+      "config": {
+        "hikari_max_pool": 30,
+        "summary": "median-of-3-valid-runs"
+      },
+      "statistics": {
+        "hikari_acquire_avg": {
+          "statistic": "avg",
+          "value": 119.4,
+          "unit": "ms"
+        },
+        "pending_max": {
+          "statistic": "max",
+          "value": 96,
+          "unit": "count"
+        },
+        "lock_to_commit_p95": {
+          "statistic": "p95",
+          "value": 139.7,
+          "unit": "ms"
+        },
+        "transaction_p95": {
+          "statistic": "p95",
+          "value": 175.6,
+          "unit": "ms"
+        },
+        "reserve_api_p95": {
+          "statistic": "p95",
+          "value": 1153,
+          "unit": "ms"
+        }
+      }
+    },
+    {
+      "id": "pool-45-valid-summary",
+      "config": {
+        "hikari_max_pool": 45,
+        "summary": "median-of-3-valid-runs"
+      },
+      "statistics": {
+        "hikari_acquire_avg": {
+          "statistic": "avg",
+          "value": 51.9,
+          "unit": "ms"
+        },
+        "pending_max": {
+          "statistic": "max",
+          "value": 62,
+          "unit": "count"
+        },
+        "lock_to_commit_p95": {
+          "statistic": "p95",
+          "value": 189.6,
+          "unit": "ms"
+        },
+        "transaction_p95": {
+          "statistic": "p95",
+          "value": 233.3,
+          "unit": "ms"
+        },
+        "reserve_api_p95": {
+          "statistic": "p95",
+          "value": 1169,
+          "unit": "ms"
+        }
+      }
+    },
+    {
+      "id": "pool-60-valid-summary",
+      "config": {
+        "hikari_max_pool": 60,
+        "summary": "median-of-3-valid-runs"
+      },
+      "statistics": {
+        "hikari_acquire_avg": {
+          "statistic": "avg",
+          "value": 11,
+          "unit": "ms"
+        },
+        "pending_max": {
+          "statistic": "max",
+          "value": 3,
+          "unit": "count"
+        },
+        "lock_to_commit_p95": {
+          "statistic": "p95",
+          "value": 200.9,
+          "unit": "ms"
+        },
+        "transaction_p95": {
+          "statistic": "p95",
+          "value": 252.1,
+          "unit": "ms"
+        },
+        "reserve_api_p95": {
+          "statistic": "p95",
+          "value": 946,
+          "unit": "ms"
+        }
+      }
+    },
+    {
+      "id": "pool-60-cold-start-attempt-excluded",
+      "config": {
+        "hikari_max_pool": 60,
+        "cold_start": true,
+        "valid_measurement": false
+      },
+      "counters": {
+        "hikari_timeout": 5,
+        "reserved_seats": 1497
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "baseline_run": "pool-30-valid-summary",
+      "candidate_run": "pool-60-valid-summary",
+      "statistic": "p95",
+      "metrics": [
+        "lock_to_commit_p95",
+        "transaction_p95",
+        "reserve_api_p95"
+      ]
+    }
+  ]
+}

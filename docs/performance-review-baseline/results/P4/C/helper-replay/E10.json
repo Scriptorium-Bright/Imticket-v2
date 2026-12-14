@@ -1,0 +1,58 @@
+{
+  "comparisons": [],
+  "config_differences": [],
+  "histograms": [],
+  "limitations": [
+    "Run-level percentiles are not pooled across runs.",
+    "Summary-only SLO checks do not provide event-level SLI ratios.",
+    "Observed differences and config changes do not prove causality.",
+    "No missing samples, events, or metrics are imputed."
+  ],
+  "reconciliations": [],
+  "reported_value_checks": [
+    {
+      "difference": 19.560000000000002,
+      "match": false,
+      "measured": 95.294,
+      "name": "draft-e2e-p95-using-sum-of-independent-stage-p95s",
+      "reported": 114.854,
+      "tolerance": 0.0005,
+      "unit": "s"
+    }
+  ],
+  "run_summaries": [
+    {
+      "config": {},
+      "counters": {},
+      "id": "peak-delivery-stages",
+      "metrics": {
+        "delivery_to_accepted_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 429.0
+        },
+        "e2e_event_to_accepted_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 95294.0
+        },
+        "event_to_published_record_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 54346.0
+        },
+        "published_record_to_first_delivery_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 60079.0
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "slo_checks": []
+}

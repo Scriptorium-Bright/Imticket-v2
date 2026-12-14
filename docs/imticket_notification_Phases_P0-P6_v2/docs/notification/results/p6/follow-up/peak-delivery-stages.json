@@ -1,0 +1,98 @@
+{
+  "X200": {
+    "EMAIL": {
+      "accepted": 875,
+      "occurredToPublishMarkMs": {
+        "p50": 59590,
+        "p95": 75362,
+        "p99": 76315
+      },
+      "occurredToFirstDeliveryRecordMs": {
+        "p50": 72304,
+        "p95": 89466,
+        "p99": 90544
+      },
+      "publishMarkToFirstDeliveryRecordMs": {
+        "p50": 7134,
+        "p95": 54045,
+        "p99": 57872
+      },
+      "firstDeliveryRecordToAcceptedMs": {
+        "p50": 12,
+        "p95": 360,
+        "p99": 1377
+      }
+    },
+    "SMS": {
+      "accepted": 875,
+      "occurredToPublishMarkMs": {
+        "p50": 59590,
+        "p95": 75362,
+        "p99": 76315
+      },
+      "occurredToFirstDeliveryRecordMs": {
+        "p50": 61691,
+        "p95": 76247,
+        "p99": 76876
+      },
+      "publishMarkToFirstDeliveryRecordMs": {
+        "p50": 6,
+        "p95": 21539,
+        "p99": 26659
+      },
+      "firstDeliveryRecordToAcceptedMs": {
+        "p50": 32,
+        "p95": 661,
+        "p99": 2003
+      }
+    }
+  },
+  "X100": {
+    "EMAIL": {
+      "accepted": 906,
+      "occurredToPublishMarkMs": {
+        "p50": 44901,
+        "p95": 54346,
+        "p99": 54832
+      },
+      "occurredToFirstDeliveryRecordMs": {
+        "p50": 74061,
+        "p95": 95238,
+        "p99": 96170
+      },
+      "publishMarkToFirstDeliveryRecordMs": {
+        "p50": 23809,
+        "p95": 60079,
+        "p99": 60938
+      },
+      "firstDeliveryRecordToAcceptedMs": {
+        "p50": 13,
+        "p95": 429,
+        "p99": 770
+      }
+    },
+    "SMS": {
+      "accepted": 906,
+      "occurredToPublishMarkMs": {
+        "p50": 44901,
+        "p95": 54346,
+        "p99": 54832
+      },
+      "occurredToFirstDeliveryRecordMs": {
+        "p50": 45241,
+        "p95": 54456,
+        "p99": 54851
+      },
+      "publishMarkToFirstDeliveryRecordMs": {
+        "p50": 87,
+        "p95": 1899,
+        "p99": 2890
+      },
+      "firstDeliveryRecordToAcceptedMs": {
+        "p50": 126,
+        "p95": 610,
+        "p99": 977
+      }
+    }
+  }
+}

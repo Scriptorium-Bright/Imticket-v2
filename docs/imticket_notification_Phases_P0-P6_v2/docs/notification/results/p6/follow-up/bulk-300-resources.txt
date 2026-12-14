@@ -1,0 +1,81 @@
+2026-12-05T16:59:20Z
+imticket-p6-app-email-fixed,96.32%,503.9MiB / 23.42GiB
+imticket-p6-mysql,74.95%,590.2MiB / 23.42GiB
+imticket-p6-rabbitmq,26.30%,169.7MiB / 23.42GiB
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 3.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.44
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 2.0
+2026-12-05T16:59:23Z
+imticket-p6-app-email-fixed,98.32%,510.8MiB / 23.42GiB
+imticket-p6-mysql,60.05%,590.4MiB / 23.42GiB
+imticket-p6-rabbitmq,24.65%,171.1MiB / 23.42GiB
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 4.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.4596774193548387
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 4.0
+2026-12-05T16:59:26Z
+imticket-p6-app-email-fixed,95.07%,507.4MiB / 23.42GiB
+imticket-p6-mysql,74.88%,590.6MiB / 23.42GiB
+imticket-p6-rabbitmq,24.74%,175MiB / 23.42GiB
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 2.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.42833333333333334
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-05T16:59:29Z
+imticket-p6-app-email-fixed,81.79%,508MiB / 23.42GiB
+imticket-p6-mysql,63.06%,590.7MiB / 23.42GiB
+imticket-p6-rabbitmq,23.97%,176.7MiB / 23.42GiB
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 5.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.4714285714285714
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 3.0
+2026-12-05T16:59:32Z
+imticket-p6-app-email-fixed,85.41%,508.2MiB / 23.42GiB
+imticket-p6-mysql,66.88%,590.8MiB / 23.42GiB
+imticket-p6-rabbitmq,26.16%,179.5MiB / 23.42GiB
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 2.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.455
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-05T16:59:35Z
+imticket-p6-app-email-fixed,75.73%,508.3MiB / 23.42GiB
+imticket-p6-mysql,65.46%,591MiB / 23.42GiB
+imticket-p6-rabbitmq,39.21%,180MiB / 23.42GiB
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 2.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.3741935483870968
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 3.0
+2026-12-05T16:59:38Z
+imticket-p6-app-email-fixed,86.53%,508.5MiB / 23.42GiB
+imticket-p6-mysql,76.33%,591.1MiB / 23.42GiB
+imticket-p6-rabbitmq,24.31%,181.3MiB / 23.42GiB
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 4.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.3919354838709677
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 2.0
+2026-12-05T16:59:41Z
+imticket-p6-app-email-fixed,48.65%,508.4MiB / 23.42GiB
+imticket-p6-mysql,66.94%,591.6MiB / 23.42GiB
+imticket-p6-rabbitmq,5.61%,179.8MiB / 23.42GiB
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 2.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.36666666666666664
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0
+2026-12-05T16:59:44Z
+imticket-p6-app-email-fixed,68.05%,509.2MiB / 23.42GiB
+imticket-p6-mysql,68.70%,595.5MiB / 23.42GiB
+imticket-p6-rabbitmq,5.49%,183MiB / 23.42GiB
+hikaricp_connections_active{application="imticket-v2",pool="HikariPool-1"} 2.0
+hikaricp_connections_pending{application="imticket-v2",pool="HikariPool-1"} 0.0
+hikaricp_connections_timeout_total{application="imticket-v2",pool="HikariPool-1"} 0.0
+process_cpu_usage{application="imticket-v2"} 0.3193548387096774
+tomcat_threads_busy_threads{application="imticket-v2",name="http-nio-8080"} 1.0

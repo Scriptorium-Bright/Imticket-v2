@@ -1,0 +1,246 @@
+{
+  "shared": {
+    "fixture": 66,
+    "apiSlo": "fail",
+    "admissionSlo": "fail",
+    "emailSlo": "fail",
+    "smsSlo": "fail",
+    "apiP95Ms": {
+      "queue-join": 465.335,
+      "queue-status": 2311.846,
+      "queue-wait": 90850,
+      "seat-map": 1243.238,
+      "selection-summary": 2765.664,
+      "pre-reserve": 2383.141,
+      "payment-prepare": 2617.804,
+      "payment-verify": 2016.304,
+      "reservation-detail": 2671.672,
+      "queue-release": 595.062
+    },
+    "emailP95Ms": 78380,
+    "emailP99Ms": 79351,
+    "smsP95Ms": 45862,
+    "journeysStarted": 3000,
+    "journeysFinished": 3000,
+    "queueAdmissions": 3000,
+    "queueSystemFailures": 0,
+    "droppedIterations": 0,
+    "reservations": 913,
+    "emailAccepted": 913,
+    "reservedSeats": 1500,
+    "systemFailures": 0,
+    "integrity": true,
+    "emailReadyMax": 461,
+    "emailUnackedMax": 10,
+    "consumerCounts": [
+      1
+    ],
+    "brokerSampleCount": 40,
+    "capacitySamplesWithReady": 35,
+    "capacityWhileReadyMedian": 0.000488373593087483,
+    "peakAckRatePerSecond": 34.6,
+    "ackDeltaSampled": 913,
+    "poolSampleCount": 40,
+    "maxObservedPoolTotal": 30.0,
+    "poolObservedMax": {
+      "HikariPool-1": {
+        "total": 30.0,
+        "active": 30.0,
+        "max": 30.0,
+        "pending": 53.0,
+        "timeout_total": 0
+      }
+    },
+    "poolAcquire": {
+      "HikariPool-1": {
+        "metric": "hikaricp_connections_acquire_seconds",
+        "labels": {
+          "application": "imticket-v2",
+          "pool": "HikariPool-1"
+        },
+        "count": 23580,
+        "unit": "ms",
+        "mean": 37.493,
+        "p50UpperBucket": 1.0,
+        "p95UpperBucket": 357.914,
+        "p99UpperBucket": 715.828
+      }
+    }
+  },
+  "split-one": {
+    "fixture": 69,
+    "apiSlo": "fail",
+    "admissionSlo": "fail",
+    "emailSlo": "fail",
+    "smsSlo": "fail",
+    "apiP95Ms": {
+      "queue-join": 1426.161,
+      "queue-status": 2214.506,
+      "queue-wait": 91272,
+      "seat-map": 1297.265,
+      "selection-summary": 2223.241,
+      "pre-reserve": 2749.23,
+      "payment-prepare": 2645.381,
+      "payment-verify": 2910.76,
+      "reservation-detail": 2073.84,
+      "queue-release": 706.939
+    },
+    "emailP95Ms": 77641,
+    "emailP99Ms": 78818,
+    "smsP95Ms": 39501,
+    "journeysStarted": 3000,
+    "journeysFinished": 3000,
+    "queueAdmissions": 3000,
+    "queueSystemFailures": 0,
+    "droppedIterations": 0,
+    "reservations": 902,
+    "emailAccepted": 902,
+    "reservedSeats": 1500,
+    "systemFailures": 0,
+    "integrity": true,
+    "emailReadyMax": 427,
+    "emailUnackedMax": 10,
+    "consumerCounts": [
+      1
+    ],
+    "brokerSampleCount": 43,
+    "capacitySamplesWithReady": 39,
+    "capacityWhileReadyMedian": 0.000602620479402153,
+    "peakAckRatePerSecond": 28.4,
+    "ackDeltaSampled": 902,
+    "poolSampleCount": 43,
+    "maxObservedPoolTotal": 30.0,
+    "poolObservedMax": {
+      "booking": {
+        "total": 24.0,
+        "active": 24.0,
+        "max": 24.0,
+        "pending": 41.0,
+        "timeout_total": 0
+      },
+      "notification": {
+        "total": 6.0,
+        "active": 6.0,
+        "max": 6.0,
+        "pending": 4.0,
+        "timeout_total": 0
+      }
+    },
+    "poolAcquire": {
+      "booking": {
+        "metric": "hikaricp_connections_acquire_seconds",
+        "labels": {
+          "application": "imticket-v2",
+          "pool": "booking"
+        },
+        "count": 11298,
+        "unit": "ms",
+        "mean": 72.581,
+        "p50UpperBucket": 1.0,
+        "p95UpperBucket": 536.871,
+        "p99UpperBucket": 894.785
+      },
+      "notification": {
+        "metric": "hikaricp_connections_acquire_seconds",
+        "labels": {
+          "application": "imticket-v2",
+          "pool": "notification"
+        },
+        "count": 10950,
+        "unit": "ms",
+        "mean": 8.761,
+        "p50UpperBucket": 1.0,
+        "p95UpperBucket": 55.924,
+        "p99UpperBucket": 201.327
+      }
+    }
+  },
+  "split-two": {
+    "fixture": 72,
+    "apiSlo": "fail",
+    "admissionSlo": "fail",
+    "emailSlo": "fail",
+    "smsSlo": "fail",
+    "apiP95Ms": {
+      "queue-join": 655.319,
+      "queue-status": 1786.067,
+      "queue-wait": 135909,
+      "seat-map": 1489.465,
+      "selection-summary": 2276.704,
+      "pre-reserve": 2359.72,
+      "payment-prepare": 2277.246,
+      "payment-verify": 3152.972,
+      "reservation-detail": 3137.902,
+      "queue-release": 739.338
+    },
+    "emailP95Ms": 65134,
+    "emailP99Ms": 66387,
+    "smsP95Ms": 53253,
+    "journeysStarted": 3000,
+    "journeysFinished": 3000,
+    "queueAdmissions": 3000,
+    "queueSystemFailures": 0,
+    "droppedIterations": 0,
+    "reservations": 916,
+    "emailAccepted": 916,
+    "reservedSeats": 1500,
+    "systemFailures": 0,
+    "integrity": true,
+    "emailReadyMax": 98,
+    "emailUnackedMax": 20,
+    "consumerCounts": [
+      2
+    ],
+    "brokerSampleCount": 62,
+    "capacitySamplesWithReady": 31,
+    "capacityWhileReadyMedian": 0.0009405789534945208,
+    "peakAckRatePerSecond": 32.0,
+    "ackDeltaSampled": 916,
+    "poolSampleCount": 62,
+    "maxObservedPoolTotal": 30.0,
+    "poolObservedMax": {
+      "booking": {
+        "total": 24.0,
+        "active": 24.0,
+        "max": 24.0,
+        "pending": 46.0,
+        "timeout_total": 0
+      },
+      "notification": {
+        "total": 6.0,
+        "active": 6.0,
+        "max": 6.0,
+        "pending": 6.0,
+        "timeout_total": 0
+      }
+    },
+    "poolAcquire": {
+      "booking": {
+        "metric": "hikaricp_connections_acquire_seconds",
+        "labels": {
+          "application": "imticket-v2",
+          "pool": "booking"
+        },
+        "count": 11582,
+        "unit": "ms",
+        "mean": 95.054,
+        "p50UpperBucket": 1.0,
+        "p95UpperBucket": 715.828,
+        "p99UpperBucket": 1431.656
+      },
+      "notification": {
+        "metric": "hikaricp_connections_acquire_seconds",
+        "labels": {
+          "application": "imticket-v2",
+          "pool": "notification"
+        },
+        "count": 12459,
+        "unit": "ms",
+        "mean": 14.085,
+        "p50UpperBucket": 1.0,
+        "p95UpperBucket": 89.478,
+        "p99UpperBucket": 357.914
+      }
+    }
+  }
+}

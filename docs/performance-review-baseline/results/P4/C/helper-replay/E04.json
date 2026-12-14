@@ -1,0 +1,216 @@
+{
+  "comparisons": [
+    {
+      "baseline_run": "bulk-consumers-2",
+      "candidate_run": "bulk-consumers-3",
+      "metrics": [
+        {
+          "absolute_change": 66.0,
+          "baseline": 372.0,
+          "candidate": 438.0,
+          "metric": "booking_email_p95",
+          "percent_change": 17.741935483870968,
+          "statistic": "p95",
+          "unit": "ms"
+        },
+        {
+          "absolute_change": 25.58099999999999,
+          "baseline": 90.641,
+          "candidate": 116.222,
+          "metric": "booking_reserve_p95",
+          "percent_change": 28.2223276442228,
+          "statistic": "p95",
+          "unit": "ms"
+        },
+        {
+          "absolute_change": -62591.0,
+          "baseline": 308792.0,
+          "candidate": 246201.0,
+          "metric": "bulk_email_p95",
+          "percent_change": -20.26963133759942,
+          "statistic": "p95",
+          "unit": "ms"
+        }
+      ],
+      "note": "change is descriptive; direction and causality are not inferred"
+    }
+  ],
+  "config_differences": [
+    {
+      "baseline_run": "bulk-consumers-2",
+      "candidate_run": "bulk-consumers-3",
+      "changed": [
+        {
+          "baseline": 2,
+          "candidate": 3,
+          "key": "bulk_email_consumers"
+        }
+      ],
+      "config_equal": false
+    }
+  ],
+  "histograms": [],
+  "limitations": [
+    "Run-level percentiles are not pooled across runs.",
+    "Summary-only SLO checks do not provide event-level SLI ratios.",
+    "Observed differences and config changes do not prove causality.",
+    "No missing samples, events, or metrics are imputed."
+  ],
+  "reconciliations": [],
+  "reported_value_checks": [],
+  "run_summaries": [
+    {
+      "config": {
+        "booking_email_consumers": 1,
+        "bulk_email_consumers": 2,
+        "queue_topology": "separated"
+      },
+      "counters": {
+        "integrity_violations": 0,
+        "synthetic_accepted": 40000,
+        "synthetic_offered": 40000
+      },
+      "id": "bulk-consumers-2",
+      "metrics": {
+        "booking_email_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 372.0
+        },
+        "booking_reserve_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 90.641
+        },
+        "bulk_email_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 308792.0
+        }
+      }
+    },
+    {
+      "config": {
+        "booking_email_consumers": 1,
+        "bulk_email_consumers": 3,
+        "queue_topology": "separated"
+      },
+      "counters": {
+        "integrity_violations": 0,
+        "synthetic_accepted": 40000,
+        "synthetic_offered": 40000
+      },
+      "id": "bulk-consumers-3",
+      "metrics": {
+        "booking_email_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 438.0
+        },
+        "booking_reserve_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 116.222
+        },
+        "bulk_email_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 246201.0
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "slo_checks": [
+    {
+      "name": "bulk_email_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 308792.0,
+      "run_id": "bulk-consumers-2",
+      "source": "reported_run_statistic",
+      "status": "MISS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 300000.0
+      }
+    },
+    {
+      "name": "bulk_email_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 246201.0,
+      "run_id": "bulk-consumers-3",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 300000.0
+      }
+    },
+    {
+      "name": "booking_reserve_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 90.641,
+      "run_id": "bulk-consumers-2",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 100.0
+      }
+    },
+    {
+      "name": "booking_reserve_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 116.222,
+      "run_id": "bulk-consumers-3",
+      "source": "reported_run_statistic",
+      "status": "MISS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 100.0
+      }
+    },
+    {
+      "name": "booking_email_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 372.0,
+      "run_id": "bulk-consumers-2",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 10000.0
+      }
+    },
+    {
+      "name": "booking_email_p95",
+      "note": "run-summary check; not an event-level SLI",
+      "observed_statistic": 438.0,
+      "run_id": "bulk-consumers-3",
+      "source": "reported_run_statistic",
+      "status": "PASS",
+      "target": {
+        "operator": "<=",
+        "statistic": "p95",
+        "unit": "ms",
+        "value": 10000.0
+      }
+    }
+  ]
+}

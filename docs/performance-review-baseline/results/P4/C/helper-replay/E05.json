@@ -1,0 +1,184 @@
+{
+  "comparisons": [
+    {
+      "baseline_run": "per-row",
+      "candidate_run": "batch",
+      "metrics": [
+        {
+          "absolute_change": -28675.0,
+          "baseline": 52919.0,
+          "candidate": 24244.0,
+          "metric": "created_to_published_record_p95",
+          "percent_change": -54.186587048130164,
+          "statistic": "p95",
+          "unit": "ms"
+        },
+        {
+          "absolute_change": 26214.0,
+          "baseline": 51112.0,
+          "candidate": 77326.0,
+          "metric": "published_record_to_first_delivery_p95",
+          "percent_change": 51.28736891532321,
+          "statistic": "p95",
+          "unit": "ms"
+        },
+        {
+          "absolute_change": 10711.0,
+          "baseline": 85046.0,
+          "candidate": 95757.0,
+          "metric": "email_e2e_p95",
+          "percent_change": 12.59436069891588,
+          "statistic": "p95",
+          "unit": "ms"
+        },
+        {
+          "absolute_change": 462.0,
+          "baseline": 2174.0,
+          "candidate": 2636.0,
+          "metric": "reserve_api_p95",
+          "percent_change": 21.251149954001843,
+          "statistic": "p95",
+          "unit": "ms"
+        }
+      ],
+      "note": "change is descriptive; direction and causality are not inferred"
+    }
+  ],
+  "config_differences": [
+    {
+      "baseline_run": "per-row",
+      "candidate_run": "batch",
+      "changed": [
+        {
+          "baseline": "per-row",
+          "candidate": "batch",
+          "key": "outbox_completion_mode"
+        }
+      ],
+      "config_equal": false
+    }
+  ],
+  "histograms": [],
+  "limitations": [
+    "Run-level percentiles are not pooled across runs.",
+    "Summary-only SLO checks do not provide event-level SLI ratios.",
+    "Observed differences and config changes do not prove causality.",
+    "No missing samples, events, or metrics are imputed."
+  ],
+  "reconciliations": [],
+  "reported_value_checks": [],
+  "run_summaries": [
+    {
+      "config": {
+        "outbox_completion_mode": "per-row"
+      },
+      "counters": {
+        "api_system_errors": 0,
+        "journeys_completed": 3000,
+        "seats_sold": 1500
+      },
+      "id": "per-row",
+      "metrics": {
+        "completion_tx_count": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 896.0
+        },
+        "completion_write_cumulative": {
+          "source": "reported_run_statistic",
+          "statistic": "sum",
+          "unit": "ms",
+          "value": 63200.0
+        },
+        "created_to_published_record_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 52919.0
+        },
+        "email_e2e_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 85046.0
+        },
+        "published_record_to_first_delivery_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 51112.0
+        },
+        "ready_sample_max": {
+          "source": "reported_run_statistic",
+          "statistic": "max",
+          "unit": "count",
+          "value": 454.0
+        },
+        "reserve_api_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 2174.0
+        }
+      }
+    },
+    {
+      "config": {
+        "outbox_completion_mode": "batch"
+      },
+      "counters": {
+        "api_system_errors": 0,
+        "journeys_completed": 3000,
+        "seats_sold": 1500
+      },
+      "id": "batch",
+      "metrics": {
+        "completion_tx_count": {
+          "source": "reported_run_statistic",
+          "statistic": "count",
+          "unit": "count",
+          "value": 60.0
+        },
+        "completion_write_cumulative": {
+          "source": "reported_run_statistic",
+          "statistic": "sum",
+          "unit": "ms",
+          "value": 28416.0
+        },
+        "created_to_published_record_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 24244.0
+        },
+        "email_e2e_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 95757.0
+        },
+        "published_record_to_first_delivery_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 77326.0
+        },
+        "ready_sample_max": {
+          "source": "reported_run_statistic",
+          "statistic": "max",
+          "unit": "count",
+          "value": 691.0
+        },
+        "reserve_api_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 2636.0
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "slo_checks": []
+}

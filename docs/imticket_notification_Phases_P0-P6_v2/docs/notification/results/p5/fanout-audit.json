@@ -1,0 +1,20 @@
+[
+  {
+    "eventId": "afd73ea3-4460-4812-81af-f64ed128278a",
+    "expectedSubscribers": 1000,
+    "outboxStatus": "PUBLISHED",
+    "publishAttempts": 1,
+    "inboxRows": 1000,
+    "distinctRecipients": 1000,
+    "unexpectedRecipients": 0
+  },
+  {
+    "eventId": "60bbd755-3643-4416-8e4b-e1dd8a05caca",
+    "expectedSubscribers": 10000,
+    "outboxStatus": "PUBLISHED",
+    "publishAttempts": 1,
+    "inboxRows": 10000,
+    "distinctRecipients": 10000,
+    "unexpectedRecipients": 0
+  }
+]

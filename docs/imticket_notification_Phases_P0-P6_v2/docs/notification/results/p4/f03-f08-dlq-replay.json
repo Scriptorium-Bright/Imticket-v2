@@ -1,0 +1,59 @@
+{
+  "eventId": "f428d7a9-2e85-4eb3-95b6-451474c8d0ac",
+  "terminalDelivery": {
+    "status": "FAILED",
+    "attempts": 1,
+    "failure": "HTTP_400",
+    "nextActionMs": 0,
+    "deadLetterPending": false,
+    "providerMessageId": "-"
+  },
+  "dlqBefore": {
+    "count": 0,
+    "first": null
+  },
+  "dlqAfter": {
+    "count": 1,
+    "first": {
+      "eventId": "f428d7a9-2e85-4eb3-95b6-451474c8d0ac",
+      "eventType": "RESERVATION_CONFIRMED",
+      "eventVersion": 1,
+      "reservationId": 10,
+      "memberId": 4,
+      "occurredAt": 1796444394.828129
+    }
+  },
+  "replayUpdatedRows": 1,
+  "gateway": [
+    {
+      "eventId": "f428d7a9-2e85-4eb3-95b6-451474c8d0ac",
+      "reservationId": 10,
+      "atUnixMs": 1796444395123,
+      "elapsedMs": 0.624,
+      "duplicate": false,
+      "accepted": false,
+      "status": 400,
+      "attempt": 1,
+      "fault": null
+    },
+    {
+      "eventId": "f428d7a9-2e85-4eb3-95b6-451474c8d0ac",
+      "reservationId": 10,
+      "atUnixMs": 1796444395902,
+      "elapsedMs": 0.153,
+      "duplicate": false,
+      "accepted": true,
+      "status": 202,
+      "attempt": 2,
+      "fault": null
+    }
+  ],
+  "delivery": {
+    "status": "ACCEPTED",
+    "attempts": 1,
+    "failure": "-",
+    "nextActionMs": 0,
+    "deadLetterPending": false,
+    "providerMessageId": "fake-f428d7a9-2e85-4eb3-95b6-451474c8d0ac"
+  }
+}

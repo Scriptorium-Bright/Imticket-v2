@@ -1,0 +1,22 @@
+/imticket-p6-app-relay-baseline NanoCPUs=0
+/imticket-p6-mysql NanoCPUs=0
+name	consumers	messages_ready	messages_unacknowledged
+p4.d1f92207ac.email	0	0	0
+p4.d1f92207ac.email.bulk	0	0	0
+p4.d1f92207ac.email.in-app.dlq	0	0	0
+notification.email.in-app	1	0	0
+notification.email	1	0	0
+notification.email.sms.dlq	0	1	0
+p4.d1f92207ac.email.sms	0	0	0
+p4.d1f92207ac.email.in-app	0	0	0
+notification.email.bulk	2	0	0
+notification.email.in-app.dlq	0	0	0
+p4.d1f92207ac.email.sms.dlq	0	0	0
+p4.d1f92207ac.dlq	0	0	0
+notification.email.sms	1	0	0
+notification.email.dlq	0	1	0
+4023a24cefee56ad53588f613fff37175a2c25e9b9c8bb0299572953c09b46b9  /home/ubuntu/imticket-notify-p6.E0K1Inh3/app-relay-instrumented.jar
+NOTIFICATION_CONFIRMATION_EMAIL_CONCURRENCY=1
+NOTIFICATION_BULK_EMAIL_CONCURRENCY=2
+DB_POOL_MAX_SIZE=30
+4

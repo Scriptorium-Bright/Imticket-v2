@@ -1,0 +1,65 @@
+{
+  "comparisons": [],
+  "config_differences": [],
+  "histograms": [],
+  "limitations": [
+    "Run-level percentiles are not pooled across runs.",
+    "Summary-only SLO checks do not provide event-level SLI ratios.",
+    "Observed differences and config changes do not prove causality.",
+    "No missing samples, events, or metrics are imputed."
+  ],
+  "reconciliations": [],
+  "reported_value_checks": [],
+  "run_summaries": [
+    {
+      "config": {
+        "candidate_code_deployed": "unknown",
+        "exit_code": 130,
+        "load_path": "public-oci",
+        "run_completed": false
+      },
+      "counters": {
+        "hikari_active_max": 2,
+        "hikari_pending_max": 0,
+        "k6_join_http_200": 2999,
+        "k6_join_http_total": 2999,
+        "k6_reservation_success": 230,
+        "k6_status_http_200": 85664,
+        "k6_status_http_total": 85664,
+        "queue_admission_completed": 392,
+        "reservation_db_commit": 236,
+        "server_tcp_capture_payload_verified_at_client": false,
+        "vus_started": 3000
+      },
+      "id": "run14-interrupted",
+      "metrics": {
+        "nginx_join_request_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 174.0
+        },
+        "nginx_join_upstream_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 45.0
+        },
+        "nginx_status_request_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 72.0
+        },
+        "nginx_status_upstream_p95": {
+          "source": "reported_run_statistic",
+          "statistic": "p95",
+          "unit": "ms",
+          "value": 72.0
+        }
+      }
+    }
+  ],
+  "schema_version": 1,
+  "slo_checks": []
+}

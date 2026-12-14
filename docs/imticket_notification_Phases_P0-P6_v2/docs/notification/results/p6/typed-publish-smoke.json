@@ -1,0 +1,12 @@
+{
+  "syntheticEmail": 2,
+  "emailAccepted": 2,
+  "brokerReady": {
+    "notification.email.in-app.dlq": 0,
+    "notification.email.sms": 0,
+    "notification.email": 0,
+    "notification.email.sms.dlq": 0,
+    "notification.email.dlq": 0,
+    "notification.email.in-app": 0
+  }
+}

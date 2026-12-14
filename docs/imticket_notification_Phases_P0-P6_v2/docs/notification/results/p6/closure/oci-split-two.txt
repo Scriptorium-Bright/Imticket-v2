@@ -1,0 +1,24 @@
+imticket-p6-nginx-restored
+imticket-p6-app-close-one
+imticket-p6-app-close-two
+imticket-p6-nginx-restored
+{"status":"UP","groups":["liveness","readiness"]}
+/imticket-p6-app-close-two NanoCPUs=0
+/imticket-p6-mysql NanoCPUs=0
+name	consumers	messages_ready	messages_unacknowledged
+p4.d1f92207ac.email	0	0	0
+p4.d1f92207ac.email.bulk	0	0	0
+p4.d1f92207ac.email.in-app.dlq	0	0	0
+notification.email.in-app	1	0	0
+notification.email	2	0	0
+notification.email.sms.dlq	0	1	0
+p4.d1f92207ac.email.sms	0	0	0
+p4.d1f92207ac.email.in-app	0	0	0
+notification.email.bulk	2	0	0
+notification.email.in-app.dlq	0	0	0
+p4.d1f92207ac.email.sms.dlq	0	0	0
+p4.d1f92207ac.dlq	0	0	0
+notification.email.sms	1	0	0
+notification.email.dlq	0	1	0
+hikaricp_connections_max{application="imticket-v2",pool="booking"} 24.0
+hikaricp_connections_max{application="imticket-v2",pool="notification"} 6.0

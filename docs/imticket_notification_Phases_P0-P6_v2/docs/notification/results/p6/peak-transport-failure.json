@@ -1,0 +1,182 @@
+{
+  "audit": {
+    "integrityPassed": false,
+    "bookingConfirmedApplied": 0,
+    "gatewayBookingEvents": 0,
+    "smsAccepted": 0,
+    "inboxConfirmations": 0,
+    "reservedSeats": 0,
+    "capacity": 1500,
+    "k6ConfirmedSeats": 0,
+    "journeyStarts": 0,
+    "journeyFinished": 0,
+    "violations": [],
+    "missingAppliedPayment": 0,
+    "seatViolations": 0,
+    "bulkAccepted": 0,
+    "bulkSent": 0,
+    "k6SystemFailures": 0,
+    "queueAdmissions": 0,
+    "queueSystemFailures": 3000,
+    "bookingTps": 0.0,
+    "bookingStartMs": 1796462001314,
+    "bookingEndMs": 1796462002956
+  },
+  "durationsMs": {
+    "queue-join": {
+      "p50": 121.483,
+      "p95": 121.495,
+      "p99": 121.495,
+      "count": 4
+    }
+  },
+  "drain": {
+    "finished": true,
+    "atMs": 1796462003477
+  },
+  "prerequisites": {
+    "bypassAccepted": false,
+    "unauthenticatedPermitStatus": 403,
+    "k6ExitCode": 0
+  },
+  "bookingSlo": {
+    "run": "baseline",
+    "bookingStatus": "unverified",
+    "bookingLatencyMs": {
+      "seat-map": {
+        "p95": {
+          "limit": 500,
+          "good": 0,
+          "total": 0,
+          "status": "unverified"
+        },
+        "p99": {
+          "limit": 1000,
+          "good": 0,
+          "total": 0,
+          "status": "unverified"
+        }
+      },
+      "pre-reserve": {
+        "p95": {
+          "limit": 500,
+          "good": 0,
+          "total": 0,
+          "status": "unverified"
+        },
+        "p99": {
+          "limit": 1000,
+          "good": 0,
+          "total": 0,
+          "status": "unverified"
+        }
+      },
+      "payment-verify": {
+        "p95": {
+          "limit": 1000,
+          "good": 0,
+          "total": 0,
+          "status": "unverified"
+        },
+        "p99": {
+          "limit": 2000,
+          "good": 0,
+          "total": 0,
+          "status": "unverified"
+        }
+      }
+    },
+    "correctResponses": {
+      "good": 0,
+      "total": 0,
+      "status": "unverified"
+    },
+    "droppedIterations": {
+      "count": 0,
+      "status": "unverified"
+    },
+    "confirmation": {
+      "status": "unverified",
+      "latencySeconds": {
+        "p95": {
+          "limit": 10,
+          "good": 0,
+          "total": 0,
+          "status": "unverified"
+        },
+        "p99": {
+          "limit": 60,
+          "good": 0,
+          "total": 0,
+          "status": "unverified"
+        }
+      },
+      "accepted": 0,
+      "expected": 0,
+      "boundary": "event creation before commit to first gateway acceptance"
+    },
+    "integrity": {
+      "status": "fail"
+    }
+  },
+  "email": {
+    "status": "fail",
+    "quantilesMs": {
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "withinTarget": {
+      "p95": 0,
+      "p99": 0
+    },
+    "accepted": 0,
+    "expected": 0,
+    "boundary": "delivery ACCEPTED commit, following test gateway return"
+  },
+  "sms": {
+    "status": "fail",
+    "quantilesMs": {
+      "p50": null,
+      "p95": null,
+      "p99": null
+    },
+    "withinTarget": {
+      "p95": 0,
+      "p99": 0
+    },
+    "accepted": 0,
+    "expected": 0,
+    "boundary": "delivery ACCEPTED commit, following test gateway return"
+  },
+  "brokerSampleCount": 3,
+  "queuePeak": {
+    "ready": {
+      "notification.email": 0,
+      "notification.email.sms": 0,
+      "notification.email.sms.dlq": 0,
+      "notification.email.dlq": 0,
+      "notification.email.in-app.dlq": 0,
+      "notification.email.in-app": 0
+    },
+    "unacked": {
+      "notification.email": 0,
+      "notification.email.sms": 0,
+      "notification.email.sms.dlq": 0,
+      "notification.email.dlq": 0,
+      "notification.email.in-app.dlq": 0,
+      "notification.email.in-app": 0
+    }
+  },
+  "admission": {
+    "queueSnapshotMax": {
+      "active": 0,
+      "waiting": 15,
+      "admittedRecently": 0
+    },
+    "sampleCount": 2,
+    "sampledInvariantExcess": 0,
+    "bypassAccepted": false,
+    "status": "fail"
+  }
+}

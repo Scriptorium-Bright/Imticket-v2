@@ -1,0 +1,353 @@
+{
+  "status": "BLOCK",
+  "scenario": "run37-peak-x200-y300",
+  "checkedAtUtc": "2026-12-06T11:44:45.761491+00:00",
+  "configs": {
+    "reference": "docs/imticket_notification_Phases_P0-P6_v2/docs/notification/scripts/p6/peak-run37.json",
+    "referenceSha256": "bd41ff78369fcf07026e0464acbe77563e0a70bee9519167e0b1d354f6621d19",
+    "actual": "docs/imticket_notification_Phases_P0-P6_v2/docs/notification/scripts/p6/peak-run37.json",
+    "actualSha256": "bd41ff78369fcf07026e0464acbe77563e0a70bee9519167e0b1d354f6621d19"
+  },
+  "transport": "sharded-ssh",
+  "runtime": {
+    "containers": {
+      "app": {
+        "candidates": [
+          {
+            "name": "imticket-p6-app-peak-restored",
+            "image": "imticket-v2-app:latest",
+            "state": "exited",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          },
+          {
+            "name": "imticket-p6-app-email-fixed",
+            "image": "imticket-v2-app:latest",
+            "state": "exited",
+            "nanocpus": 2000000000,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          },
+          {
+            "name": "imticket-p6-app-followup",
+            "image": "imticket-v2-app:latest",
+            "state": "exited",
+            "nanocpus": 2000000000,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          },
+          {
+            "name": "imticket-p6-app-bulk-three",
+            "image": "imticket-v2-app:latest",
+            "state": "exited",
+            "nanocpus": 2000000000,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          },
+          {
+            "name": "imticket-p6-app-bulk-uncapped",
+            "image": "imticket-v2-app:latest",
+            "state": "exited",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          },
+          {
+            "name": "imticket-p6-app",
+            "image": "imticket-v2-app:latest",
+            "state": "exited",
+            "nanocpus": 2000000000,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          }
+        ]
+      },
+      "mysql": {
+        "candidates": [
+          {
+            "name": "imticket-p6-mysql",
+            "image": "mysql:8.4",
+            "state": "exited",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          }
+        ]
+      },
+      "rabbitmq": {
+        "candidates": [
+          {
+            "name": "imticket-p6-rabbitmq",
+            "image": "rabbitmq:3.13-management",
+            "state": "exited",
+            "nanocpus": 1000000000,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          }
+        ]
+      },
+      "redis": {
+        "candidates": [
+          {
+            "name": "imticket-p6-redis",
+            "image": "redis:7.4-alpine",
+            "state": "exited",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          }
+        ]
+      },
+      "queue1": {
+        "candidates": [
+          {
+            "name": "imticket-p6-queue-restored",
+            "image": "imticket-v2-queue:latest",
+            "state": "exited",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          },
+          {
+            "name": "imticket-p6-queue-x100",
+            "image": "imticket-v2-queue:latest",
+            "state": "exited",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          }
+        ]
+      },
+      "queue2": {
+        "candidates": [
+          {
+            "name": "imticket-p6-queue2-restored",
+            "image": "imticket-v2-queue2:latest",
+            "state": "exited",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          },
+          {
+            "name": "imticket-p6-queue2-x100",
+            "image": "imticket-v2-queue2:latest",
+            "state": "exited",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          }
+        ]
+      },
+      "nginx": {
+        "candidates": [
+          {
+            "name": "imticket-p6-nginx-restored",
+            "image": "nginx:stable-alpine",
+            "state": "exited",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          }
+        ]
+      }
+    },
+    "queueHealth": {
+      "queue1": false,
+      "queue2": false
+    },
+    "rabbit": {
+      "bindings": [],
+      "queues": []
+    },
+    "nginx": {},
+    "collectionErrors": []
+  },
+  "findingCount": 19,
+  "findings": [
+    {
+      "check": "container",
+      "role": "app",
+      "expected": "exactly-one-running-candidate",
+      "actual": 0
+    },
+    {
+      "check": "container",
+      "role": "mysql",
+      "expected": "exactly-one-running-candidate",
+      "actual": 0
+    },
+    {
+      "check": "container",
+      "role": "rabbitmq",
+      "expected": "exactly-one-running-candidate",
+      "actual": 0
+    },
+    {
+      "check": "container",
+      "role": "redis",
+      "expected": "exactly-one-running-candidate",
+      "actual": 0
+    },
+    {
+      "check": "container",
+      "role": "queue1",
+      "expected": "exactly-one-running-candidate",
+      "actual": 0
+    },
+    {
+      "check": "container",
+      "role": "queue2",
+      "expected": "exactly-one-running-candidate",
+      "actual": 0
+    },
+    {
+      "check": "container",
+      "role": "nginx",
+      "expected": "exactly-one-running-candidate",
+      "actual": 0
+    },
+    {
+      "check": "queue-health",
+      "role": "queue1",
+      "expected": true,
+      "actual": false
+    },
+    {
+      "check": "queue-health",
+      "role": "queue2",
+      "expected": true,
+      "actual": false
+    },
+    {
+      "check": "rabbit-binding",
+      "expected": [
+        "notification.events",
+        "notification.email",
+        "reservation.confirmed"
+      ],
+      "actual": "missing"
+    },
+    {
+      "check": "rabbit-binding",
+      "expected": [
+        "notification.events",
+        "notification.email.bulk",
+        "notification.bulk"
+      ],
+      "actual": "missing"
+    },
+    {
+      "check": "rabbit-queue",
+      "queue": "notification.email",
+      "expected": {
+        "consumers": 1,
+        "messagesReady": 0,
+        "messagesUnacknowledged": 0
+      },
+      "actual": "missing"
+    },
+    {
+      "check": "rabbit-queue",
+      "queue": "notification.email.bulk",
+      "expected": {
+        "consumers": 2,
+        "messagesReady": 0,
+        "messagesUnacknowledged": 0
+      },
+      "actual": "missing"
+    },
+    {
+      "check": "nginx",
+      "field": "joinRatePerSecond",
+      "expected": 1000,
+      "actual": null
+    },
+    {
+      "check": "nginx",
+      "field": "seatRatePerSecond",
+      "expected": 300,
+      "actual": null
+    },
+    {
+      "check": "nginx",
+      "field": "joinLimitEnabled",
+      "expected": true,
+      "actual": null
+    },
+    {
+      "check": "nginx",
+      "field": "seatLimitEnabled",
+      "expected": true,
+      "actual": null
+    },
+    {
+      "check": "nginx",
+      "field": "gzipEnabled",
+      "expected": true,
+      "actual": null
+    },
+    {
+      "check": "load-path-health",
+      "expected": "HTTP 200 /actuator/health",
+      "actual": "unavailable-or-not-UP"
+    }
+  ],
+  "scope": "read-only local workload and OCI runtime preflight; no load or seed data was started"
+}

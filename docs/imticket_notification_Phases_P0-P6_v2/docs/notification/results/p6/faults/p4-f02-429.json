@@ -1,0 +1,36 @@
+{
+  "eventId": "752f77eb-b3d3-4d30-9919-b86a21f9e9c1",
+  "retryGapMs": 2139,
+  "gateway": [
+    {
+      "eventId": "752f77eb-b3d3-4d30-9919-b86a21f9e9c1",
+      "reservationId": 10,
+      "atUnixMs": 1796461245320,
+      "elapsedMs": 0.835,
+      "duplicate": false,
+      "accepted": false,
+      "status": 429,
+      "attempt": 1,
+      "fault": null
+    },
+    {
+      "eventId": "752f77eb-b3d3-4d30-9919-b86a21f9e9c1",
+      "reservationId": 10,
+      "atUnixMs": 1796461247459,
+      "elapsedMs": 0.155,
+      "duplicate": false,
+      "accepted": true,
+      "status": 202,
+      "attempt": 2,
+      "fault": null
+    }
+  ],
+  "delivery": {
+    "status": "ACCEPTED",
+    "attempts": 2,
+    "failure": "-",
+    "nextActionMs": 0,
+    "deadLetterPending": false,
+    "providerMessageId": "fake-752f77eb-b3d3-4d30-9919-b86a21f9e9c1"
+  }
+}

@@ -1,0 +1,17 @@
+notification.email.in-app	0	0
+notification.email	0	0
+notification.email.sms.dlq	1	0
+notification.email.bulk	0	0
+notification.email.in-app.dlq	0	0
+notification.email.sms	0	0
+notification.email.dlq	1	0
+imticket-p6-nginx-restored
+imticket-p6-queue-x100
+imticket-p6-queue2-x100
+imticket-p6-app-close-two
+imticket-p6-redis
+imticket-p6-rabbitmq
+imticket-p6-mysql
+/imticket-v2-app running
+/imticket-v2-mysql running
+/imticket-v2-nginx running

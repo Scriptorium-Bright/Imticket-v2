@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "id": "A",
+      "config": {
+        "active_permits": 200,
+        "admission_per_s": 25,
+        "app_cpu_vcpu_limit": 2,
+        "mysql_cpu_vcpu_limit": 1.25,
+        "load_path": "ssh-tunnel-12"
+      },
+      "statistics": {
+        "join_p95": {
+          "statistic": "p95",
+          "value": 21.533,
+          "unit": "s"
+        },
+        "status_p95": {
+          "statistic": "p95",
+          "value": 8.661,
+          "unit": "s"
+        },
+        "queue_wait_p95": {
+          "statistic": "p95",
+          "value": 153.974,
+          "unit": "s"
+        },
+        "seat_read_p95": {
+          "statistic": "p95",
+          "value": 6.011,
+          "unit": "s"
+        },
+        "seat_reserve_p95": {
+          "statistic": "p95",
+          "value": 9.634,
+          "unit": "s"
+        },
+        "payment_p95": {
+          "statistic": "p95",
+          "value": 10.677,
+          "unit": "s"
+        }
+      }
+    },
+    {
+      "id": "B",
+      "config": {
+        "active_permits": 200,
+        "admission_per_s": 300,
+        "app_cpu_vcpu_limit": null,
+        "mysql_cpu_vcpu_limit": null,
+        "load_path": "ssh-tunnel-12"
+      },
+      "statistics": {
+        "join_p95": {
+          "statistic": "p95",
+          "value": 0.323,
+          "unit": "s"
+        },
+        "status_p95": {
+          "statistic": "p95",
+          "value": 1.128,
+          "unit": "s"
+        },
+        "queue_wait_p95": {
+          "statistic": "p95",
+          "value": 74.183,
+          "unit": "s"
+        },
+        "seat_read_p95": {
+          "statistic": "p95",
+          "value": 3.271,
+          "unit": "s"
+        },
+        "seat_reserve_p95": {
+          "statistic": "p95",
+          "value": 4.439,
+          "unit": "s"
+        },
+        "payment_p95": {
+          "statistic": "p95",
+          "value": 4.606,
+          "unit": "s"
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "baseline_run": "A",
+      "candidate_run": "B",
+      "statistic": "p95"
+    }
+  ]
+}

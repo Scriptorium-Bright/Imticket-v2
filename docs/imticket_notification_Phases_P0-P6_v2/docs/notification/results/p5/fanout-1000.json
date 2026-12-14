@@ -1,0 +1,16 @@
+{
+  "subscribers": 1000,
+  "inboxRows": 1000,
+  "eventId": "afd73ea3-4460-4812-81af-f64ed128278a",
+  "elapsedEventToLastInsertMs": 311.868,
+  "elapsedObservedMs": 549.1689999471419,
+  "databaseGlobalCounterDelta": {
+    "Com_insert": 1005,
+    "Com_select": 82,
+    "Com_update": 10,
+    "Innodb_rows_read": 2727
+  },
+  "queueReadyBefore": 0,
+  "queueReadyAfter": 0,
+  "publishedSeatEventEnvelopes": 1
+}
