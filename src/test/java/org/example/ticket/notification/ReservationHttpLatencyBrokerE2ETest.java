@@ -53,6 +53,7 @@ import static org.awaitility.Awaitility.await;
         "notification.email.fake-delay-ms=3000"
 })
 @EnabledIfEnvironmentVariable(named = "NOTIFICATION_E2E", matches = "true")
+// 역할: 느린 Email Gateway가 결제 확인 HTTP 응답을 지연시키지 않는지 검증한다.
 class ReservationHttpLatencyBrokerE2ETest {
 
     private static final long GATEWAY_DELAY_MS = 3000;
@@ -71,6 +72,7 @@ class ReservationHttpLatencyBrokerE2ETest {
     @Value("${notification.email.recipient}") private String recipient;
 
     @Test
+    // 3초 Fake Gateway 지연 중 결제 확인 응답이 발송 완료를 기다리지 않는지 측정한다.
     void payment_http_response_does_not_wait_for_three_second_email_gateway() {
         Fixture fixture = createFixture();
         ReservationResponse reservation = bookingService.preReserve(
@@ -114,6 +116,7 @@ class ReservationHttpLatencyBrokerE2ETest {
         });
     }
 
+    // HTTP 응답 분리 측정에 사용할 최소 회원·회차·좌석 데이터를 준비한다.
     private Fixture createFixture() {
         Member member = memberRepository.save(Member.builder()
                 .username("notification-latency-" + UUID.randomUUID())

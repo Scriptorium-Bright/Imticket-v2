@@ -454,10 +454,83 @@
 - **증거(로그·run_id·커밋·메트릭):** results/p6/closure 최종 판정 및 원시 파일
 - **남은 위험·다음 단계:** 종료 상태. 피크 지연과 실배송 검증의 범위를 문서에 기록
 
+### [START] 2026-12-06 20:27:21 KST
+
+- 계획 읽기: [P6.md](P6.md)
+- 시작 상태: 진행 중
+- 원칙: 구현 내용과 수치는 실제 실행 후 `record`로 누적
+
+### [2026-12-06 20:45:06 KST] 피크 사전검증 하네스 구현 및 OCI 읽기 전용 검증
+
+- **문제·요구사항 및 판단 이유:** P6 피크 부하를 실행하기 전에 전달 설정과 실제 격리 배포 상태가 일치하는지 확인하고, 차이가 있으면 계정·연락처·좌석 fixture 생성 전에 중단하도록 한다.
+- **실제 변경 파일·코드·설정:** notification/scripts/p6/preflight.py, peak-run37.preflight.json, peak-x100.preflight.json, peak-run37-direct.preflight.json, test_preflight.py, verify-load.py, P6 실행 README, k6 README, results/p6/follow-up/preflight-20261206-blocked.json
+- **어떻게 동작하는가(실행 흐름·트랜잭션):** verify-load.py가 pilot-config.json을 저장한 직후, prepare_accounts·mint_contacts·fixture보다 먼저 preflight를 호출한다. 시나리오 핵심 JSON 설정, P6 컨테이너의 상태·이미지·NanoCPU·purpose label·전용 네트워크, 허용된 런타임 환경변수, Queue health, RabbitMQ의 확정/대량 Email Binding·Consumer·Ready/Unacked, Nginx Join/좌석 rate limit·gzip, 실제 요청 경로 health를 읽기 전용으로 대조한다. SSH 경로는 측정에서 쓸 12개 loopback 터널을 열어 health를 확인하고 종료한다. 불일치하면 peak/preflight.json을 남기고 실행을 막는다.
+- **코드 읽기/이해 순서:** scripts/p6/peak-run37.preflight.json에서 X=200/Y=300 시나리오와 런타임 기준을 확인하고, scripts/p6/preflight.py의 evaluate 및 collect_snapshot을 읽은 뒤 verify-load.py의 run에서 gate 호출 위치를 확인한다. X=100 및 direct 경로는 각 manifest에서 명시적으로 기준을 상속·변경한다.
+- **검증 명령·조건:** PYTHONDONTWRITEBYTECODE=1 python3 docs/imticket_notification_Phases_P0-P6_v2/docs/notification/scripts/p6/test_preflight.py; python3 -m json.tool로 3개 manifest 파싱; ast.parse로 preflight.py·verify-load.py·test_preflight.py 문법 확인; git diff --check; 실제 OCI에서 preflight.py를 실행해 Docker/RabbitMQ/Nginx/Health를 읽기 전용 조회.
+- **실행 결과·관측·해석:** 오프라인 결정론적 테스트 9개 통과, manifest JSON·Python 문법·diff check 통과. 실제 OCI 사전검사는 BLOCK 19건으로 종료했다. 기준 JSON SHA-256은 전달 JSON과 같았지만, P6 app·MySQL·RabbitMQ·Redis·Queue 2개·Nginx 후보 컨테이너가 모두 exited 상태여서 구성 및 부하 경로를 확인할 수 없었다. preflight는 부하를 발생시키지 않았고 계정·DB seed·fixture 작업도 시작하지 않았다.
+- **증거(로그·run_id·커밋·메트릭):** results/p6/follow-up/preflight-20261206-blocked.json; 실행 명령은 scripts/p6/README.md의 후속 피크 재검증 절 참조
+- **남은 위험·다음 단계:** 격리 P6 컨테이너를 의도한 Run37 또는 X=100 manifest 조건으로 기동한 뒤 preflight를 다시 실행한다. PASS일 때만 peak 부하를 진행한다. 이번 실행은 서비스가 중지된 환경의 차단 확인이며 피크 성능 검증은 미실행.
+
+### [2026-12-06 20:49:32 KST] 건강한 운영 스택과 P6 격리 스택 구분 재확인
+
+- **문제·요구사항 및 판단 이유:** 사용자가 OCI 서비스가 healthy라고 알려 재확인했다. 첫 preflight의 BLOCK이 단순 지연인지, 현재 활성 컨테이너가 P6 대상인지 구분한다.
+- **실제 변경 파일·코드·설정:** results/p6/follow-up/preflight-20261206-recheck.json 추가
+- **어떻게 동작하는가(실행 흐름·트랜잭션):** P6 preflight를 다시 읽기 전용 실행하고, 별도로 docker ps에서 실행 중 컨테이너의 이름·이미지·상태만 조회했다. 앱 환경변수, 로그, DB 데이터는 조회하지 않았다.
+- **코드 읽기/이해 순서:** preflight 재검증 JSON의 컨테이너 역할별 상태를 본 뒤 `docker ps` 목록을 P6 실행 안내 및 기존 OCI 배포 기록과 비교한다.
+- **검증 명령·조건:** 실제 OCI read-only preflight 및 ssh imticket docker ps --format ...
+- **실행 결과·관측·해석:** P6 preflight는 다시 BLOCK 19건이었다. 기대한 P6 컨테이너 후보는 전부 exited였다. 현재 healthy인 것은 imticket-v2 운영 앱·MySQL·Nginx·Queue·Redis와 P0 RabbitMQ/Mailpit이며, P6 별도 네트워크의 app-peak-restored·mysql·rabbitmq·redis·Queue·Nginx는 실행 중이 아니다. 워크로드 JSON 해시는 기준과 일치했다. 부하와 DB 쓰기는 실행하지 않았다.
+- **증거(로그·run_id·커밋·메트릭):** results/p6/follow-up/preflight-20261206-recheck.json; P6_Exec.md의 [2026-12-06] 재확인 항목
+- **남은 위험·다음 단계:** OCI에서 기존 imticket-p6 전용 Run37 컨테이너만 정해진 의존 순서로 시작한다. health를 확인한 뒤 standalone preflight를 실행하고 PASS일 때만 사용자가 의도한 피크 부하를 시작한다. 운영 imticket-v2 Compose는 건드리지 않는다.
+
+### [2026-12-06 20:53:04 KST] P6 Run37 preflight 재검증 통과 및 RabbitMQ CLI 출력 형식 수정
+
+- **문제·요구사항 및 판단 이유:** P6 전용 컨테이너가 기동됐다고 사용자가 알려 재검증했다. 환경은 준비됐지만 rabbitmqctl이 테이블 앞에 vhost 안내 문장을 출력해 기존 사전검사가 잘못 차단했다.
+- **실제 변경 파일·코드·설정:** notification/scripts/p6/preflight.py 및 test_preflight.py, results/p6/follow-up/preflight-20261206-readycheck.json, preflight-20261206-parserfix.json
+- **어떻게 동작하는가(실행 흐름·트랜잭션):** RabbitMQ binding 수집에서 탭이 없는 vhost 안내행은 건너뛰고 실제 tabular binding 행만 파싱하도록 수정했다. 앱·MySQL·RabbitMQ·Redis·Queue 2개·Nginx의 상태와 허용 필드, Queue health, 이메일 큐 consumer/적체, Nginx 조건, 12개 터널 health는 기존 읽기 전용 검증 경로로 확인했다.
+- **코드 읽기/이해 순서:** preflight.py의 parse_binding_output, collect_snapshot 및 evaluate 순서로 본다. 테스트는 rabbitmqctl 안내행과 default exchange의 빈 source 필드를 포함한다.
+- **검증 명령·조건:** PYTHONDONTWRITEBYTECODE=1 python3 docs/imticket_notification_Phases_P0-P6_v2/docs/notification/scripts/p6/test_preflight.py; Python ast.parse 및 git diff --check; P6 OCI preflight 실행.
+- **실행 결과·관측·해석:** 오프라인 테스트 10개 통과. 실제 P6 상태는 PASS, findingCount=0이다. 앱·MySQL·RabbitMQ·Redis·두 Queue·Nginx의 기준 상태, Queue health, 확정 Email 1개·대량 Email 2개 consumer, 주요 큐 Ready/Unacked 0, Nginx rate limit/gzip 및 sharded SSH 경로를 확인했다. DLQ ready 메시지는 1건씩 남아 있으나 preflight 기준 대상인 주 큐 적체와는 분리되어 있다. 부하와 DB 쓰기는 아직 시작하지 않았다.
+- **증거(로그·run_id·커밋·메트릭):** results/p6/follow-up/preflight-20261206-parserfix.json; test_preflight.py 10 tests OK
+- **남은 위험·다음 단계:** 동일 Run37 manifest/config으로 verify-load.py peak를 실행해 격리 P6 DB에서 Journey, SLO, 큐 drain 및 정합성 결과를 수집한다.
+
+### [2026-12-06 20:57:03 KST] 계정 준비 전 관리 터널 preflight 보강 및 부분 실행 재개 안전성
+
+- **문제·요구사항 및 판단 이유:** Run37 실행에서 데이터 준비가 preflight 뒤 시작됐지만 로컬 앱 API 터널 38080이 없어 첫 계정 요청이 ConnectionRefused로 중단됐다. 기존 README에 관리 터널 의존성이 있었으나 preflight가 확인하지 못했다.
+- **실제 변경 파일·코드·설정:** notification/scripts/p6/preflight.py, peak-run37.preflight.json, test_preflight.py, verify-load.py의 시나리오 출력 재개 가드, P6 실행 README
+- **어떻게 동작하는가(실행 흐름·트랜잭션):** preflight가 이제 localhost:38080 Actuator와 localhost:35692 RabbitMQ 상세 메트릭 tunnel을 확인하고 누락 시 계정/API 준비 전에 BLOCK한다. 실패로 만들어진 시나리오 폴더가 pilot-config.json 및 preflight.json만 포함할 때만 재개를 허용하며 fixture·baseline 등 실행 산출물이 있으면 새 scratch 경로를 요구한다. 기존 3000계정 로컬 credential pool은 mode 0600이며 현재 작업 경로에서 재사용할 수 있다.
+- **코드 읽기/이해 순서:** manifest localDependencies → preflight.py probe_management/evaluate → verify-load.py run의 출력 디렉터리 가드 및 peak 준비 순서 → README 관리 터널 명령
+- **검증 명령·조건:** PYTHONDONTWRITEBYTECODE=1 python3 docs/imticket_notification_Phases_P0-P6_v2/docs/notification/scripts/p6/test_preflight.py (11 tests); Python ast.parse, JSON 파싱 및 git diff --check. 초기 새 인자 테스트 1건 실패는 X=100 평가 호출에 management 결과를 추가해 수정한 뒤 전체 통과.
+- **실행 결과·관측·해석:** 첫 runner 시도는 peak preflight PASS 이후 `127.0.0.1:38080` 연결 거부로 첫 `/api/auth/register`에서 종료했다. 12개 터널 부하 실행·fixture 생성·연락처 SQL은 시작되지 않았다. 사전 저장된 로컬 credential pool만 생성됐고, 이 파일의 인증정보는 문서나 저장소에 복사하지 않았다. 관리 tunnel 검사와 출력 재개 가드를 추가했다.
+- **증거(로그·run_id·커밋·메트릭):** 현재 scratch: /tmp/imticket-p6-run.H6bYUozF (peak/preflight.json 및 mode 0600 peak-accounts.local.json); 다음 실행도 이 경로를 재사용해 중복 등록 위험을 줄인다.
+- **남은 위험·다음 단계:** P6 README의 SSH 관리 포트 38080·35692 tunnel을 열고 최신 preflight PASS를 확인한 다음, 같은 scratch 경로와 Run37 설정으로 peak를 재개한다.
+
+### [2026-12-06 21:12:02 KST] OCI Run37 피크 재검증 결과 기록
+
+- **문제·요구사항 및 판단 이유:** 사용자가 별도로 기동한 P6 OCI 격리 스택에서 Run37 피크 부하를 실행하고 기존 P6 SLO와 정합성을 확인
+- **실제 변경 파일·코드·설정:** docs/notification/results/p6/follow-up/run37-20261206/에 실행 요약, 원본 집계, 사전검사, broker 표본 및 압축 raw k6 points 추가; P6_Exec.md 누적 기록
+- **어떻게 동작하는가(실행 흐름·트랜잭션):** X=200/Y=300 대기열, 3000 VU, 1500석, SSH shard 12개 조건으로 부하 실행; 예약·결제·Outbox·Email·SMS·In-App을 DB와 Test Gateway 결과로 대사하고 큐 drain을 표본 확인
+- **코드 읽기/이해 순서:** P6 계획 → results/p6/follow-up/run37-20261206/README.md → run37-summary.json → decision.json 및 p2-audit.json → broker-samples.jsonl
+- **검증 명령·조건:** 사전검사 PASS findingCount=0; P6_PEAK_CONFIG=docs/imticket_notification_Phases_P0-P6_v2/docs/notification/scripts/p6/peak-run37.json P6_PREFLIGHT_MANIFEST=docs/imticket_notification_Phases_P0-P6_v2/docs/notification/scripts/p6/peak-run37.preflight.json python3 docs/imticket_notification_Phases_P0-P6_v2/docs/notification/scripts/p6/verify-load.py /tmp/imticket-p6-run.H6bYUozF peak; verify-load 종료 코드 0, k6 종료 코드 99; gzip -t 및 SHA256SUMS 대조 통과
+- **실행 결과·관측·해석:** 3000/3000 여정 terminal, Dropped iteration 0; 정확 응답 9040/9926(91.074%, 목표 99.9%), HTTP 503 886. Join p95 739.785ms, Status p95 957.227ms/p99 6010.850ms, 대기 p95 104.398초. 좌석 조회·선점·결제 확인 p95/p99 모두 피크 SLO 미달. Email 701/702, p95 122.160초; SMS 695/702, p95 108.656초. PUBLISHED→UNKNOWN 8건(Email 1, SMS 7), 전체 integrity audit false; 결제 누락 및 좌석 위반은 각각 0. 주 큐 Ready/Unacked는 drain 후 0이나 DLQ는 Email 1→2, SMS 1→7. root cause는 자원 시계열 부재로 미확정이며 단일 실행이라 이전 X=100 결과와 개선율 비교 불가
+- **증거(로그·run_id·커밋·메트릭):** docs/notification/results/p6/follow-up/run37-20261206/README.md, run37-summary.json, decision.json, p2-audit.json, k6-points.json.gz, SHA256SUMS
+- **남은 위험·다음 단계:** 추가 최적화를 진행하지 말고 이 결과를 X=200/Y=300의 추가 단일 관측으로 보존. 원인 규명이 필요하다고 결정되면 같은 전달·부하 조건에서 부하 발생기, CPU/GC, Hikari, MySQL wait 시계열을 동시에 수집하는 통제 재실험을 설계; 본 실행만으로 원인이나 X=100 대비 효과를 단정하지 않음
+
+### [2026-12-06 21:13:05 KST] Run37 원본 압축 검증 및 로컬 민감 산출물 정리
+
+- **문제·요구사항 및 판단 이유:** 원본 k6 points는 수백 MB이고 실행 scratch에는 토큰과 테스트 계정 자료가 포함되어 있어 검증 가능한 압축 증거만 보존하고 로컬 비밀 산출물을 제거
+- **실제 변경 파일·코드·설정:** results/p6/follow-up/run37-20261206/k6-points.json.gz 및 SHA256SUMS 유지; /tmp/imticket-p6-run.H6bYUozF scratch 전체 삭제
+- **어떻게 동작하는가(실행 흐름·트랜잭션):** 압축 파일을 gzip -t로 확인하고 압축 해제 스트림의 SHA-256을 원본 SHA와 비교한 뒤 민감한 계정·토큰 파일, 원본 raw와 임시 로그가 있던 scratch를 제거
+- **코드 읽기/이해 순서:** run37-20261206/README.md → SHA256SUMS → run37-summary.json
+- **검증 명령·조건:** gzip -t 통과; 압축 해제 SHA-256 af9902cb8065d8e2fd79c1116cc4474246503935a2552a1b2b6a162438535948이 원본 해시와 일치; 파일별 SHA256SUMS 대조 통과
+- **실행 결과·관측·해석:** 446086419바이트 raw points를 18042169바이트 gzip으로 보존. 로컬 scratch와 테스트 계정·토큰·중복 비압축 raw 파일을 삭제했고 요약·판정·broker 표본·압축 raw 증거는 저장소 결과 폴더에 유지
+- **증거(로그·run_id·커밋·메트릭):** docs/notification/results/p6/follow-up/run37-20261206/k6-points.json.gz, SHA256SUMS, README.md
+- **남은 위험·다음 단계:** 재실행이 필요하면 새 전용 scratch를 만들고 3000 계정 준비와 P6 preflight부터 다시 수행; 기존 로컬 토큰 파일을 재사용한다고 가정하지 않음
+
 
 ## Phase 판정
 
 - 상태: 개발·실험 종료. 공용 Hikari 30과 확정 Email Consumer 1개, 건별 완료 저장 및 구간 계측 유지. 연결 풀 분리와 확정 Consumer 2개의 대조를 마쳤고 피크 지연과 1,000건/s 대량 Email p95는 미달로 기록했다.
+- 추가 Run37 재검증: 2026-12-06 X=200/Y=300, 12개 SSH shard 단일 실행은 사전검사 통과 후 booking/admission/Email/SMS SLO 및 전체 정합성 audit에 미달했다. X=100 종료 검증과 조건이 달라 개선율 비교로 사용하지 않는다. [Run37 결과](results/p6/follow-up/run37-20261206/README.md)
 - 검증 완료: 정상·팬아웃 SLO, P3/P4/P5 장애 및 기존 기능 회귀. 최종 3회는 X=100에서 모두 3,000명 입장 및 종결, 1,500석 판매, 시스템 오류와 정합성 위반 0건을 확인했다.
 - 미확인: P1 및 P2 동일 조건의 처리 성능, 기존 P4 DB의 OCI 내 이행 재실행, 피크의 기존 핫스팟 공개 전달 경로 재현, 운영 Email/SMS 실발송 및 메일함 도달(P5 T09).
 - 미달 Gate와 수용 범위는 최종 판정에 기록했다. [최종 수용 범위](results/p6/closure/decision.md) · [최초 판정](results/p6/decision.md) · [큐 분리 및 피크 검증](results/p6/follow-up/decision.md) · [Relay 계측 및 대조](results/p6/relay/decision.md)

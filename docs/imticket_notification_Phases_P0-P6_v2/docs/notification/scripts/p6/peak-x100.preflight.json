@@ -1,0 +1,30 @@
+{
+  "extends": "peak-run37.preflight.json",
+  "scenario": "run37-peak-x100-y300",
+  "expectedConfigOverrides": {
+    "queue.maxActive": 100,
+    "admissionTest.maxConcurrentJourneys": 100
+  },
+  "containers": {
+    "queue1": {
+      "candidates": ["imticket-p6-queue-x100", "imticket-p6-queue-restored", "imticket-p6-queue-x200"],
+      "env": {
+        "QUEUE_MAX_ACTIVE": "100",
+        "QUEUE_ADMISSIONS_PER_SECOND": "300",
+        "QUEUE_LEASE_MS": "120000",
+        "QUEUE_HTTP_WORKERS": "256",
+        "QUEUE_GATE_ENABLED": "true"
+      }
+    },
+    "queue2": {
+      "candidates": ["imticket-p6-queue2-x100", "imticket-p6-queue2-restored", "imticket-p6-queue2-x200"],
+      "env": {
+        "QUEUE_MAX_ACTIVE": "100",
+        "QUEUE_ADMISSIONS_PER_SECOND": "300",
+        "QUEUE_LEASE_MS": "120000",
+        "QUEUE_HTTP_WORKERS": "256",
+        "QUEUE_GATE_ENABLED": "true"
+      }
+    }
+  }
+}

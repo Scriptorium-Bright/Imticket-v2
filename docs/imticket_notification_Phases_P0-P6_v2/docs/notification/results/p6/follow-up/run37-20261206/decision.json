@@ -1,0 +1,311 @@
+{
+  "audit": {
+    "integrityPassed": false,
+    "bookingConfirmedApplied": 702,
+    "gatewayBookingEvents": 701,
+    "smsAccepted": 695,
+    "inboxConfirmations": 702,
+    "reservedSeats": 1152,
+    "capacity": 1500,
+    "k6ConfirmedSeats": 1055,
+    "journeyStarts": 3000,
+    "journeyFinished": 3000,
+    "violations": [
+      [
+        "06b78ebe-8237-4f48-b571-7be044387883",
+        "EMAIL",
+        "PUBLISHED",
+        "UNKNOWN"
+      ],
+      [
+        "0e9ecb8f-1930-45a4-879a-a4c9b793829e",
+        "SMS",
+        "PUBLISHED",
+        "UNKNOWN"
+      ],
+      [
+        "1dd5faa6-a2ba-416a-839a-78b688b480f0",
+        "SMS",
+        "PUBLISHED",
+        "UNKNOWN"
+      ],
+      [
+        "37e8aa19-3d95-45b4-927c-57f66b619347",
+        "SMS",
+        "PUBLISHED",
+        "UNKNOWN"
+      ],
+      [
+        "867baa89-ec44-4c1f-b61c-e2a8f1c3e5c4",
+        "SMS",
+        "PUBLISHED",
+        "UNKNOWN"
+      ],
+      [
+        "ae6e9726-67ed-4d71-90d0-7245b468a9f7",
+        "SMS",
+        "PUBLISHED",
+        "UNKNOWN"
+      ],
+      [
+        "bb87661b-e4ee-4e1b-bc22-ae70217e9990",
+        "SMS",
+        "PUBLISHED",
+        "UNKNOWN"
+      ],
+      [
+        "bd8f3a9c-b8dd-4552-9bfc-7c3869ac59d2",
+        "SMS",
+        "PUBLISHED",
+        "UNKNOWN"
+      ]
+    ],
+    "missingAppliedPayment": 0,
+    "seatViolations": 0,
+    "bulkAccepted": 0,
+    "bulkSent": 0,
+    "k6SystemFailures": 886,
+    "queueAdmissions": 3000,
+    "queueSystemFailures": 0,
+    "bookingTps": 5.179703236945598,
+    "bookingStartMs": 1796558459750,
+    "bookingEndMs": 1796558595279
+  },
+  "durationsMs": {
+    "queue-join": {
+      "p50": 83.21,
+      "p95": 739.785,
+      "p99": 3081.174,
+      "count": 3000
+    },
+    "queue-status": {
+      "p50": 84.982,
+      "p95": 957.227,
+      "p99": 6010.85,
+      "count": 83375
+    },
+    "queue-wait": {
+      "p50": 89368,
+      "p95": 104398,
+      "p99": 105978,
+      "count": 3000
+    },
+    "seat-map": {
+      "p50": 1633.584,
+      "p95": 4513.205,
+      "p99": 5791.155,
+      "count": 3687
+    },
+    "selection-summary": {
+      "p50": 1770.182,
+      "p95": 4378.531,
+      "p99": 6385.38,
+      "count": 1992
+    },
+    "pre-reserve": {
+      "p50": 2373.878,
+      "p95": 5257.603,
+      "p99": 7525.759,
+      "count": 1815
+    },
+    "payment-prepare": {
+      "p50": 2068.144,
+      "p95": 4463.239,
+      "p99": 6708.696,
+      "count": 917
+    },
+    "payment-verify": {
+      "p50": 2831.893,
+      "p95": 5488.152,
+      "p99": 9136.256,
+      "count": 813
+    },
+    "reservation-detail": {
+      "p50": 1673.698,
+      "p95": 4215.102,
+      "p99": 10054.859,
+      "count": 702
+    },
+    "queue-release": {
+      "p50": 73.265,
+      "p95": 372.073,
+      "p99": 1282.649,
+      "count": 3000
+    }
+  },
+  "drain": {
+    "finished": true,
+    "atMs": 1796558638906
+  },
+  "prerequisites": {
+    "queueLimits": {
+      "maxActive": 200,
+      "admissionsPerSecond": 300
+    },
+    "peakTransport": "sharded-ssh",
+    "bypassAccepted": false,
+    "unauthenticatedPermitStatus": 403,
+    "sshTunnelCount": 12,
+    "k6ExitCode": 99
+  },
+  "bookingSlo": {
+    "run": "baseline",
+    "bookingStatus": "fail",
+    "bookingLatencyMs": {
+      "seat-map": {
+        "p95": {
+          "limit": 500,
+          "good": 402,
+          "total": 3687,
+          "status": "fail"
+        },
+        "p99": {
+          "limit": 1000,
+          "good": 1097,
+          "total": 3687,
+          "status": "fail"
+        }
+      },
+      "pre-reserve": {
+        "p95": {
+          "limit": 500,
+          "good": 35,
+          "total": 1815,
+          "status": "fail"
+        },
+        "p99": {
+          "limit": 1000,
+          "good": 261,
+          "total": 1815,
+          "status": "fail"
+        }
+      },
+      "payment-verify": {
+        "p95": {
+          "limit": 1000,
+          "good": 78,
+          "total": 813,
+          "status": "fail"
+        },
+        "p99": {
+          "limit": 2000,
+          "good": 264,
+          "total": 813,
+          "status": "fail"
+        }
+      }
+    },
+    "correctResponses": {
+      "good": 9040,
+      "total": 9926,
+      "status": "fail"
+    },
+    "droppedIterations": {
+      "count": 0,
+      "status": "pass"
+    },
+    "confirmation": {
+      "status": "fail",
+      "latencySeconds": {
+        "p95": {
+          "limit": 10,
+          "good": 0,
+          "total": 702,
+          "status": "fail"
+        },
+        "p99": {
+          "limit": 60,
+          "good": 199,
+          "total": 702,
+          "status": "fail"
+        }
+      },
+      "accepted": 701,
+      "expected": 702,
+      "boundary": "event creation before commit to first gateway acceptance"
+    },
+    "integrity": {
+      "status": "fail"
+    }
+  },
+  "email": {
+    "status": "fail",
+    "quantilesMs": {
+      "p50": 77708,
+      "p95": 122160,
+      "p99": 122570
+    },
+    "withinTarget": {
+      "p95": 0,
+      "p99": 199
+    },
+    "accepted": 701,
+    "expected": 702,
+    "boundary": "delivery ACCEPTED commit, following test gateway return"
+  },
+  "sms": {
+    "status": "fail",
+    "quantilesMs": {
+      "p50": 67837,
+      "p95": 108656,
+      "p99": 111453
+    },
+    "withinTarget": {
+      "p95": 0,
+      "p99": 250
+    },
+    "accepted": 695,
+    "expected": 702,
+    "boundary": "delivery ACCEPTED commit, following test gateway return"
+  },
+  "brokerSampleCount": 98,
+  "queuePeak": {
+    "ready": {
+      "p4.d1f92207ac.email.sms.dlq": 0,
+      "notification.email.sms.dlq": 7,
+      "p4.d1f92207ac.email.in-app.dlq": 0,
+      "notification.email": 204,
+      "notification.email.bulk": 0,
+      "notification.email.sms": 60,
+      "p4.d1f92207ac.email.bulk": 0,
+      "notification.email.dlq": 2,
+      "p4.d1f92207ac.email.sms": 0,
+      "notification.email.in-app": 17,
+      "p4.d1f92207ac.email.in-app": 0,
+      "p4.d1f92207ac.dlq": 0,
+      "notification.email.in-app.dlq": 0,
+      "p4.d1f92207ac.email": 0
+    },
+    "unacked": {
+      "p4.d1f92207ac.email.sms.dlq": 0,
+      "notification.email.sms.dlq": 0,
+      "p4.d1f92207ac.email.in-app.dlq": 0,
+      "notification.email": 10,
+      "notification.email.bulk": 0,
+      "notification.email.sms": 30,
+      "p4.d1f92207ac.email.bulk": 0,
+      "notification.email.dlq": 0,
+      "p4.d1f92207ac.email.sms": 0,
+      "notification.email.in-app": 20,
+      "p4.d1f92207ac.email.in-app": 0,
+      "p4.d1f92207ac.dlq": 0,
+      "notification.email.in-app.dlq": 0,
+      "p4.d1f92207ac.email": 0
+    }
+  },
+  "admission": {
+    "queueSnapshotMax": {
+      "active": 200,
+      "waiting": 2399,
+      "admittedRecently": 112
+    },
+    "sampleCount": 98,
+    "limits": {
+      "maxActive": 200,
+      "admissionsPerSecond": 300
+    },
+    "sampledInvariantExcess": 0,
+    "bypassAccepted": false,
+    "status": "fail"
+  }
+}

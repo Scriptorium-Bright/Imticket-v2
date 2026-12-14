@@ -72,6 +72,7 @@ import static org.awaitility.Awaitility.await;
 })
 @RecordApplicationEvents
 @EnabledIfEnvironmentVariable(named = "NOTIFICATION_E2E", matches = "true")
+// 역할: RabbitMQ와 Mailpit을 연결해 확정 이벤트 발행·수락·중복 억제를 대사한다.
 class ReservationEmailBrokerE2ETest {
 
     private static final String SUBJECT = "예매가 확정되었습니다.";
@@ -110,6 +111,7 @@ class ReservationEmailBrokerE2ETest {
     private final HttpClient httpClient = HttpClient.newHttpClient();
 
     @Test
+    // 새 확정이 broker confirm을 받고 Mailpit SMTP 수락까지 도달하는지 검증한다.
     void fresh_confirmation_is_confirmed_by_rabbitmq_and_captured_by_mailpit() throws Exception {
         Fixture fixture = createFixture();
         ReservationResponse reservation = bookingService.preReserve(
@@ -178,6 +180,7 @@ class ReservationEmailBrokerE2ETest {
     }
 
     @Test
+    // 라우팅되지 않은 메시지에서 publisher ACK와 Return을 별도 결과로 확인한다.
     void unroutable_publish_is_returned_separately_from_broker_confirm() throws Exception {
         String eventId = "unroutable-" + UUID.randomUUID();
         ReservationConfirmedEvent event = new ReservationConfirmedEvent(
@@ -196,6 +199,7 @@ class ReservationEmailBrokerE2ETest {
     }
 
     @Test
+    // 100개 event의 발행/수락 집합을 대사하고 동일 event 재전달의 중복 발송을 막는지 확인한다.
     void one_hundred_confirmations_reconcile_and_replayed_events_do_not_send_again() throws Exception {
         int expected = 100;
         BatchFixture fixture = createBatchFixture(expected);
@@ -296,6 +300,7 @@ class ReservationEmailBrokerE2ETest {
                 expected, eventIds.size(), reconciled.size(), matchingMailMessages, expected, queue);
     }
 
+    // Mailpit REST API에서 받은 메시지 메타데이터와 본문을 읽는다.
     private JsonNode getMailpitJson(String path) throws Exception {
         HttpRequest request = HttpRequest.newBuilder(URI.create(mailpitUrl + path)).GET().build();
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
@@ -303,6 +308,7 @@ class ReservationEmailBrokerE2ETest {
         return objectMapper.readTree(response.body());
     }
 
+    // 단건 broker E2E에 사용할 회원·회차·좌석 fixture를 저장한다.
     private Fixture createFixture() {
         Member member = memberRepository.save(Member.builder()
                 .username("notification-e2e-" + UUID.randomUUID())
@@ -332,6 +338,7 @@ class ReservationEmailBrokerE2ETest {
         return new Fixture(member, time, seat);
     }
 
+    // 여러 확정 이벤트를 만들기 위한 독립 좌석과 예약 대상을 준비한다.
     private BatchFixture createBatchFixture(int seatCount) {
         Member member = memberRepository.save(Member.builder()
                 .username("notification-batch-" + UUID.randomUUID())
@@ -364,9 +371,11 @@ class ReservationEmailBrokerE2ETest {
         return new BatchFixture(member, time, seatRepository.saveAll(seats));
     }
 
+    // 단일 확정 메일 E2E에서 예약을 만들 때 사용한다.
     private record Fixture(Member member, PerformanceTime performanceTime, Seat seat) {
     }
 
+    // 여러 이벤트를 생성할 때 회원·회차와 독립 좌석 목록을 묶는다.
     private record BatchFixture(Member member, PerformanceTime performanceTime, List<Seat> seats) {
     }
 }

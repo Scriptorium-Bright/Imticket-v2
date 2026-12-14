@@ -50,6 +50,7 @@ import static org.assertj.core.api.Assertions.assertThat;
         "spring.rabbitmq.listener.simple.auto-startup=false"
 })
 @RecordApplicationEvents
+// 역할: 새 결제 확정의 Outbox 원자성과 중복/만료 분기를 애플리케이션 통합으로 확인한다.
 class ReservationConfirmationEventIntegrationTest {
 
     @Autowired private ApplicationEvents applicationEvents;
@@ -66,6 +67,7 @@ class ReservationConfirmationEventIntegrationTest {
     @Autowired private PlatformTransactionManager transactionManager;
 
     @Test
+    // 새 예매 확정이 Outbox 한 행과 하나의 local event만 만들고 재검증은 중복 발행하지 않는지 확인한다.
     void 신규_예매_확정은_이벤트_한_건만_만들고_동일_결제_재검증은_추가_발행하지_않는다() {
         Fixture fixture = createFixture();
         ReservationResponse reservation = reserve(fixture);
@@ -96,6 +98,7 @@ class ReservationConfirmationEventIntegrationTest {
     }
 
     @Test
+    // 만료 예약의 늦은 결제는 환불 대기와 좌석 반환 이벤트만 남기는지 확인한다.
     void 만료_예매의_결제_확인은_환불_대기만_만들고_확정_이벤트를_발행하지_않는다() {
         Fixture fixture = createFixture();
         ReservationResponse reservation = reserve(fixture);
@@ -116,6 +119,7 @@ class ReservationConfirmationEventIntegrationTest {
     }
 
     @Test
+    // 확정 transaction rollback이 도메인 상태와 Outbox 행을 함께 되돌리는지 확인한다.
     void transactionRollbackUndoesTheConfirmationAndItsOutboxRow() {
         Fixture fixture = createFixture();
         ReservationResponse reservation = reserve(fixture);
@@ -137,6 +141,7 @@ class ReservationConfirmationEventIntegrationTest {
         assertThat(outboxRepository.findByReservationId(reservation.id())).hasSize(1);
     }
 
+    // 통합 테스트용 회원·회차·좌석 상태를 만든다.
     private Fixture createFixture() {
         Member member = memberRepository.save(Member.builder()
                 .username("notify-" + UUID.randomUUID())
@@ -164,6 +169,7 @@ class ReservationConfirmationEventIntegrationTest {
         return new Fixture(member, time, seat);
     }
 
+    // fixture 좌석을 예약해 결제 대기 상태를 만든다.
     private ReservationResponse reserve(Fixture fixture) {
         return bookingService.preReserve(
                 fixture.member().getId(),
@@ -172,6 +178,7 @@ class ReservationConfirmationEventIntegrationTest {
         );
     }
 
+    // 검증 가능한 주문·결제 시도를 생성한다.
     private PaymentPrepareResponse preparePayment(Fixture fixture, ReservationResponse reservation) {
         return paymentPreparationService.prepare(
                 fixture.member().getId(),
@@ -180,6 +187,7 @@ class ReservationConfirmationEventIntegrationTest {
         );
     }
 
+    // 예약 생성과 결제 검증 테스트가 공유하는 최소 도메인 그래프다.
     private record Fixture(Member member, PerformanceTime performanceTime, Seat seat) {
     }
 }

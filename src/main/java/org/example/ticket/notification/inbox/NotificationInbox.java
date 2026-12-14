@@ -17,6 +17,7 @@ import java.time.Instant;
         })
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
+// 역할: 회원별 인앱 알림과 읽음 상태 및 참조 대상을 저장한다.
 class NotificationInbox {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -38,6 +39,7 @@ class NotificationInbox {
     @Column(name = "read_at")
     private Instant readAt;
 
+    // 읽지 않음 상태의 알림 행과 생성 시각을 초기화한다.
     NotificationInbox(Long memberId, String eventId, String type, String title, String body,
                       Long reservationId, Long performanceTimeId, Instant saleOpensAt) {
         this.memberId = memberId;

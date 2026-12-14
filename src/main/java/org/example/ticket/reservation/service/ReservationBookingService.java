@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+/** 멱등 키 claim을 확보한 뒤 좌석 생성 transaction을 위임하고 재요청을 판별한다. */
 @Service
 @RequiredArgsConstructor
 public class ReservationBookingService {
@@ -20,6 +21,7 @@ public class ReservationBookingService {
     private final ReservationCreationService creationService;
     private final ReservationRequestHasher hasher;
 
+    /** 같은 회원의 같은 요청은 한 예약으로 수렴시키고 만료 claim만 새 token으로 회수한다. */
     public ReservationResponse preReserve(Long memberId, String rawKey, ReservationRequest request) {
         if (rawKey == null || rawKey.isBlank()) {
             throw new BusinessException(HttpStatus.BAD_REQUEST, "IDEMPOTENCY_KEY_REQUIRED", "Idempotency-Key가 필요합니다.");
@@ -37,6 +39,7 @@ public class ReservationBookingService {
         return execute(memberId, request, hash, claim.getId(), token);
     }
 
+    /** 저장된 claim의 요청 hash와 상태를 확인해 기존 응답을 반환하거나 만료 작업을 재개한다. */
     private ReservationResponse resolveExisting(Long memberId, String key, String hash, ReservationRequest request) {
         ReservationIdempotency existing = idempotencyService.find(memberId, key)
                 .orElseThrow(() -> new BusinessException(HttpStatus.CONFLICT, "IDEMPOTENCY_PROCESSING",
@@ -66,6 +69,7 @@ public class ReservationBookingService {
         return execute(memberId, request, hash, existing.getId(), token);
     }
 
+    /** 생성 실패를 현재 attempt token 소유자에게만 기록해 뒤늦은 요청이 상태를 덮지 못하게 한다. */
     private ReservationResponse execute(Long memberId, ReservationRequest request,
                                         String hash, Long claimId, String token) {
         try {

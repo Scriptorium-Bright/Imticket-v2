@@ -1,3 +1,5 @@
+"""HTTP adapter for Redis-backed, per-performance-time admission control."""
+
 import base64
 import hashlib
 import hmac
@@ -39,6 +41,8 @@ redis_client = redis.Redis(
     max_connections=1024,
 )
 
+# Keep each state transition inside one Redis command so queue and queue2 share
+# the same duplicate check and ordering decision.
 JOIN_SCRIPT = """
 local waiting, active, sequence = KEYS[1], KEYS[2], KEYS[3]
 local member = ARGV[1]
@@ -52,6 +56,7 @@ redis.call('EXPIRE', sequence, ARGV[2])
 return 0
 """
 
+# A status poll also performs lease cleanup and admission; it is not read-only.
 STATUS_SCRIPT = """
 local waiting, active, admitted, sequence = KEYS[1], KEYS[2], KEYS[3], KEYS[4]
 local now = tonumber(ARGV[1])
@@ -99,6 +104,7 @@ redis.call('EXPIRE', sequence, ttl)
 return {state, position, redis.call('ZCARD', waiting), redis.call('ZCARD', active)}
 """
 
+# The protected API asks this script to verify and extend the active permit.
 VALIDATE_SCRIPT = """
 local active = KEYS[1]
 local member = ARGV[1]
@@ -113,6 +119,7 @@ redis.call('ZADD', active, now + lease_ms, member)
 return 1
 """
 
+# Return a user's place and permit when their booking journey ends.
 LEAVE_SCRIPT = """
 local waiting, active = KEYS[1], KEYS[2]
 local member = ARGV[1]
@@ -123,10 +130,12 @@ return 1
 
 
 def b64url_decode(value):
+    """Decode a JWT base64url segment after restoring its omitted padding."""
     return base64.urlsafe_b64decode(value + "=" * (-len(value) % 4))
 
 
 def authenticated_member(headers):
+    """Return the positive numeric subject only when the Bearer JWT is valid."""
     authorization = headers.get("Authorization", "")
     if not authorization.startswith("Bearer "):
         return None
@@ -154,18 +163,23 @@ def authenticated_member(headers):
 
 
 def queue_keys(performance_time_id):
+    """Build the four Redis keys whose state is isolated to one performance time."""
     prefix = f"imticket:queue:{{{performance_time_id}}}"
     return [f"{prefix}:waiting", f"{prefix}:active", f"{prefix}:admitted", f"{prefix}:sequence"]
 
 
 class QueueHandler(BaseHTTPRequestHandler):
+    """Translate Queue HTTP endpoints into authenticated Redis state transitions."""
+
     server_version = "ImticketQueue/1.0"
     protocol_version = "HTTP/1.1"
 
     def log_message(self, _format, *_args):
+        """Suppress BaseHTTPRequestHandler's default request log format."""
         return
 
     def send_json(self, status, body):
+        """Write a compact, non-cacheable JSON response with an explicit length."""
         raw = json.dumps(body, separators=(",", ":")).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
@@ -177,6 +191,7 @@ class QueueHandler(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
     def send_empty(self, status):
+        """Write a bodyless response used by the internal admission check."""
         self.send_response(status)
         self.send_header("Content-Length", "0")
         self.send_header("Cache-Control", "no-store")
@@ -185,6 +200,7 @@ class QueueHandler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def route(self):
+        """Validate the route and identity, then execute the matching queue script."""
         parts = [part for part in urlsplit(self.path).path.split("/") if part]
         if parts == ["health"] and self.command == "GET":
             redis_client.ping()
@@ -228,6 +244,7 @@ class QueueHandler(BaseHTTPRequestHandler):
         self.send_json(405, {"error": "method-not-allowed"})
 
     def validate_admission(self):
+        """Apply the optional Nginx auth_request gate and refresh a valid permit."""
         if not GATE_ENABLED:
             self.send_empty(204)
             return
@@ -241,6 +258,7 @@ class QueueHandler(BaseHTTPRequestHandler):
         self.send_empty(204 if admitted else 403)
 
     def do_GET(self):
+        """Handle GET routes and translate Redis or unexpected failures to HTTP."""
         try:
             self.route()
         except redis.RedisError:
@@ -251,6 +269,7 @@ class QueueHandler(BaseHTTPRequestHandler):
             self.send_json(500, {"error": "queue-internal-error"})
 
     def do_POST(self):
+        """Handle POST routes and translate Redis or unexpected failures to HTTP."""
         try:
             self.route()
         except redis.RedisError:
@@ -262,9 +281,12 @@ class QueueHandler(BaseHTTPRequestHandler):
 
 
 class PooledHTTPServer(HTTPServer):
+    """Run accepted Queue requests on a fixed worker pool and expose its counters."""
+
     request_queue_size = 8192
 
     def __init__(self, address, handler):
+        """Initialize queue-wait accounting before starting the HTTP listener."""
         self._pool_state_lock = threading.Lock()
         self._active_handlers = 0
         self._pending_tasks = {}
@@ -279,6 +301,7 @@ class PooledHTTPServer(HTTPServer):
         super().__init__(address, handler)
 
     def pool_snapshot(self):
+        """Return process-local cumulative counts and current pending/active work."""
         now = time.monotonic()
         with self._pool_state_lock:
             oldest_pending_ms = max(
@@ -298,6 +321,7 @@ class PooledHTTPServer(HTTPServer):
             }
 
     def process_request(self, request, client_address):
+        """Submit an accepted socket to the worker pool and track its queue delay."""
         with self._pool_state_lock:
             self._next_task_id += 1
             task_id = self._next_task_id
@@ -312,6 +336,7 @@ class PooledHTTPServer(HTTPServer):
             raise
 
     def _serve(self, request, client_address, task_id, accepted_at):
+        """Serve one socket and update active, completion, and duration counters."""
         started_at = time.monotonic()
         start_delay_ms = (started_at - accepted_at) * 1000
         with self._pool_state_lock:
@@ -334,15 +359,20 @@ class PooledHTTPServer(HTTPServer):
             self.shutdown_request(request)
 
     def server_close(self):
+        """Stop accepting sockets, then wait for active worker tasks to finish."""
         super().server_close()
         self.pool.shutdown(wait=True, cancel_futures=True)
 
 
 class QueueStatsHandler(BaseHTTPRequestHandler):
+    """Serve loopback-only diagnostics for the Queue API worker pool."""
+
     def log_message(self, _format, *_args):
+        """Suppress the base handler's default access log for the local endpoint."""
         return
 
     def do_GET(self):
+        """Return the process-local pool snapshot for the sole `/stats` path."""
         if urlsplit(self.path).path != "/stats":
             self.send_error(404)
             return

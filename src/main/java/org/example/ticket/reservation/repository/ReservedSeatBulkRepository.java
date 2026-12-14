@@ -8,11 +8,13 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.LongStream;
 
+/** 예약과 좌석 연결을 여러 행 INSERT로 저장하는 JDBC 최적화 경로다. */
 @Repository
 @RequiredArgsConstructor
 public class ReservedSeatBulkRepository {
     private final JdbcTemplate jdbcTemplate;
 
+    /** 예약 ID와 좌석 ID 쌍을 한 SQL로 삽입하고 실제 생성 행 수를 반환한다. */
     public int insertAll(Long reservationId, List<Long> seatIds) {
         if (seatIds.isEmpty()) {
             return 0;

@@ -1,0 +1,86 @@
+{
+  "version": "1.0-draft",
+  "profile": "peak",
+  "runs": [
+    {
+      "run": "baseline",
+      "bookingStatus": "fail",
+      "bookingLatencyMs": {
+        "seat-map": {
+          "p95": {
+            "limit": 500,
+            "good": 402,
+            "total": 3687,
+            "status": "fail"
+          },
+          "p99": {
+            "limit": 1000,
+            "good": 1097,
+            "total": 3687,
+            "status": "fail"
+          }
+        },
+        "pre-reserve": {
+          "p95": {
+            "limit": 500,
+            "good": 35,
+            "total": 1815,
+            "status": "fail"
+          },
+          "p99": {
+            "limit": 1000,
+            "good": 261,
+            "total": 1815,
+            "status": "fail"
+          }
+        },
+        "payment-verify": {
+          "p95": {
+            "limit": 1000,
+            "good": 78,
+            "total": 813,
+            "status": "fail"
+          },
+          "p99": {
+            "limit": 2000,
+            "good": 264,
+            "total": 813,
+            "status": "fail"
+          }
+        }
+      },
+      "correctResponses": {
+        "good": 9040,
+        "total": 9926,
+        "status": "fail"
+      },
+      "droppedIterations": {
+        "count": 0,
+        "status": "pass"
+      },
+      "confirmation": {
+        "status": "fail",
+        "latencySeconds": {
+          "p95": {
+            "limit": 10,
+            "good": 0,
+            "total": 702,
+            "status": "fail"
+          },
+          "p99": {
+            "limit": 60,
+            "good": 199,
+            "total": 702,
+            "status": "fail"
+          }
+        },
+        "accepted": 701,
+        "expected": 702,
+        "boundary": "event creation before commit to first gateway acceptance"
+      },
+      "integrity": {
+        "status": "fail"
+      }
+    }
+  ]
+}

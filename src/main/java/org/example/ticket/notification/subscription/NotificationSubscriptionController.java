@@ -16,10 +16,12 @@ import java.time.Instant;
 @RestController
 @RequestMapping("/api/notifications/performance-times")
 @RequiredArgsConstructor
+// 역할: 회원 구독 변경과 주최자 판매 시작 시각 변경 API를 제공한다.
 class NotificationSubscriptionController {
     private final NotificationSubscriptionService subscriptions;
 
     @PutMapping("/{timeId}/subscriptions/{type}")
+    // 인증 회원을 지정한 알림 종류와 leadMinutes로 활성화한다.
     ApiResponse<Void> subscribe(@AuthenticationPrincipal AuthenticatedMember member, @PathVariable Long timeId,
                                 @PathVariable NotificationSubscription.Type type,
                                 @RequestParam(defaultValue = "0") int leadMinutes) {
@@ -28,6 +30,7 @@ class NotificationSubscriptionController {
     }
 
     @DeleteMapping("/{timeId}/subscriptions/{type}")
+    // 인증 회원의 해당 구독 종류를 비활성화한다.
     ApiResponse<Void> unsubscribe(@AuthenticationPrincipal AuthenticatedMember member, @PathVariable Long timeId,
                                   @PathVariable NotificationSubscription.Type type,
                                   @RequestParam(defaultValue = "0") int leadMinutes) {
@@ -36,6 +39,7 @@ class NotificationSubscriptionController {
     }
 
     @PutMapping("/{timeId}/sale-opening")
+    // 주최자 역할을 확인하고 회차 판매 시각 및 예약 알림을 갱신한다.
     ApiResponse<Void> setSaleOpening(@AuthenticationPrincipal AuthenticatedMember member, @PathVariable Long timeId,
                                      @Valid @RequestBody SaleOpening request) {
         if (member.role() != MemberRole.ORGANIZER) {
@@ -45,5 +49,6 @@ class NotificationSubscriptionController {
         return ApiResponse.success(null);
     }
 
+    // 주최자 요청에서 새 판매 시작 시각 하나만 검증해 받는다.
     record SaleOpening(@NotNull Instant saleOpensAt) {}
 }

@@ -25,6 +25,7 @@ import java.util.HashSet;
 
 @Service
 @RequiredArgsConstructor
+// 역할: 상태 이벤트와 구독 이벤트를 본인 알림함 행으로 변환한다.
 public class InAppNotifications {
     private static final PageRequest FANOUT_PAGE = PageRequest.of(0, 200);
     private static final Duration SEAT_EVENT_TTL = Duration.ofMinutes(2);
@@ -38,6 +39,7 @@ public class InAppNotifications {
     private final EntityManager entityManager;
 
     @Transactional
+    // 예약이 현재 CONFIRMED이고 이벤트 회원과 예약 소유자가 일치할 때만 inbox 행을 쓴다.
     public void confirmed(ReservationConfirmedEvent event) {
         if (!"RESERVATION_CONFIRMED".equals(event.eventType())) {
             return;
@@ -51,6 +53,7 @@ public class InAppNotifications {
     }
 
     @Transactional
+    // 지원하는 만료·환불 대기 type만 회원별 문구로 저장한다.
     public void reservationStatus(InAppEvent event) {
         switch (event.type()) {
             case RESERVATION_EXPIRED -> writeForMember(event.memberId(), event.eventId(), event.eventType(),
@@ -62,6 +65,7 @@ public class InAppNotifications {
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
+    // 이벤트 TTL과 현재 좌석 상태를 확인하고 구독 대상 최대 200명을 중복 방지해 저장한다.
     public long releasedPage(InAppEvent event, long afterId) {
         if (Instant.now().isAfter(event.occurredAt().plus(SEAT_EVENT_TTL)) || event.seatIds().isEmpty()
                 || !seats.existsByPerformanceTimeIdAndIdInAndStatus(
@@ -83,6 +87,7 @@ public class InAppNotifications {
     }
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
+    // 판매 버전·구독 세대·시각을 재검증하고 유효 창 안의 회원 알림만 저장한다.
     public void saleOpening(InAppEvent event) {
         var time = times.lockById(event.performanceTimeId()).orElse(null);
         if (time == null || time.saleVersion() != event.saleVersion() || !event.saleOpensAt().equals(time.getSaleOpensAt())) {
@@ -111,6 +116,7 @@ public class InAppNotifications {
         }
     }
 
+    // 회원 행과 event 중복 여부를 확인한 다음 예약 상태 알림을 저장한다.
     private void writeForMember(Long memberId, String eventId, String type, String title, String body, Long reservationId) {
         if (entityManager.find(Member.class, memberId, LockModeType.PESSIMISTIC_WRITE) != null
                 && !inbox.existsByMemberIdAndEventId(memberId, eventId)) {

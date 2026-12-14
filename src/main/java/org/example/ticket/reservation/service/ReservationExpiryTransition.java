@@ -11,12 +11,13 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.util.List;
 
+/** 예약 만료와 좌석 반환, 인앱 이벤트를 호출자 transaction에서 함께 커밋한다. */
 @Component
 @RequiredArgsConstructor
 public class ReservationExpiryTransition {
     private final OutboxWriter outbox;
 
-    // Called with the reservation and its seats locked in the enclosing transaction.
+    /** 잠긴 예약과 좌석을 만료·반환하고 예약 상태 및 알림 Outbox를 한 transaction에 기록한다. */
     public void expire(Reservation reservation, List<Seat> seats) {
         Instant now = Instant.now();
         var released = seats.stream().filter(seat -> seat.getStatus() == SeatStatus.LOCKED).toList();

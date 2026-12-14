@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import org.example.ticket.seat.domain.Seat;
 
+/** 예약에 포함된 좌석 연결을 저장하며 예약별 같은 좌석 중복 연결을 DB 제약으로 막는다. */
 @Entity
 @Table(name = "reserved_seat",
         uniqueConstraints = @UniqueConstraint(name = "uk_reserved_seat_reservation_seat",

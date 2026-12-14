@@ -12,6 +12,7 @@ export const queueMetrics = {
   position: new Trend('queue_position'),
 };
 
+// Queue API와 보호 API가 공유하는 회원 인증 및 회차 식별 헤더를 구성한다.
 function headers(token, performanceTimeId, requestId) {
   return {
     Authorization: `Bearer ${token}`,
@@ -20,10 +21,12 @@ function headers(token, performanceTimeId, requestId) {
   };
 }
 
+// 한 VU의 join/poll/leave 요청을 로그에서 이어볼 식별자를 만든다.
 function queueRequestId(stage, sequence = 0) {
   return `k6-${__VU}-${__ITER}-${stage}-${sequence}`;
 }
 
+// HTTP body가 JSON 계약을 위반해도 부하 Journey를 예외 대신 실패로 분류한다.
 function parseStatus(response) {
   try {
     return response.json();
@@ -32,6 +35,7 @@ function parseStatus(response) {
   }
 }
 
+// Join 후 jitter polling으로 admitted 상태가 될 때까지 기다리고 실패 단계도 반환한다.
 export function waitForAdmission(config, token, random) {
   const startJitter = config.queue.joinStartJitterSeconds || 0;
   if (startJitter > 0) sleep(random() * startJitter);
@@ -81,6 +85,7 @@ export function waitForAdmission(config, token, random) {
   return {admitted: false, reason: 'queue-wait-timeout'};
 }
 
+// Journey 종료 시 회차의 waiting/active 상태에서 사용자를 제거하도록 요청한다.
 export function releaseQueue(config, token) {
   const path = `/queue/${config.performanceTimeId}/leave`;
   const requestId = queueRequestId('leave');

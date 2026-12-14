@@ -22,6 +22,7 @@ import java.time.LocalDateTime;
 import java.time.Instant;
 import java.util.List;
 
+/** 검증된 결제를 예약·좌석 상태로 반영하고 확정/환불 알림 의도를 기록한다. */
 @Service
 @RequiredArgsConstructor
 public class PaymentCompletionService {
@@ -34,6 +35,7 @@ public class PaymentCompletionService {
     private final OutboxWriter outboxWriter;
     private final ReservationExpiryTransition expiryTransition;
 
+    /** 소유권·결제 내용·락 상태를 확인하고 상태 변경과 알림 Outbox를 한 DB transaction에 반영한다. */
     @Transactional
     public PaymentVerificationResponse complete(Long memberId, Long paymentOrderId, VerifiedPayment verified) {
         Long reservationId = orderRepository.findReservationIdById(paymentOrderId)
@@ -83,6 +85,7 @@ public class PaymentCompletionService {
         return PaymentVerificationResponse.of(order, reservation, verified.providerTransactionId());
     }
 
+    // merchant order ID, 승인 금액, 통화가 주문과 같은지 검사한다.
     private void validate(PaymentOrder order, VerifiedPayment verified) {
         if (!order.getMerchantOrderId().equals(verified.merchantOrderId())
                 || !order.getAmount().equals(verified.amount())
@@ -91,6 +94,7 @@ public class PaymentCompletionService {
         }
     }
 
+    // 도메인 조회 실패를 공통 404 오류 계약으로 변환한다.
     private BusinessException notFound(String code, String message) {
         return new BusinessException(HttpStatus.NOT_FOUND, code, message);
     }

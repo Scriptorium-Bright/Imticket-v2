@@ -31,12 +31,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 )
 @AutoConfigureMockMvc(addFilters = false)
 @Import(HikariTimeoutHandlingIntegrationTest.ProbeConfiguration.class)
+// 역할: 커넥션 획득 timeout을 503으로 매핑하고 연결 회수 후 복구하는지 확인한다.
 class HikariTimeoutHandlingIntegrationTest {
 
     @Autowired private DataSource dataSource;
     @Autowired private MockMvc mockMvc;
 
     @Test
+    // Pool 고갈 때 timeout이 503으로 매핑되고 연결 반환 뒤 회복하는지 확인한다.
     void pool_acquisition_timeout_returns_503_and_recovers_after_connection_is_released() throws Exception {
         try (Connection heldConnection = dataSource.getConnection()) {
             mockMvc.perform(get("/__test/hikari-timeout"))
@@ -54,22 +56,27 @@ class HikariTimeoutHandlingIntegrationTest {
     }
 
     @TestConfiguration(proxyBeanMethods = false)
+    // 테스트에서만 Pool 획득 실패 endpoint를 등록한다.
     static class ProbeConfiguration {
         @Bean
+        // 실제 Spring MVC 요청으로 DataSource connection acquisition을 제한 시간 동안 기다리게 한다.
         HikariTimeoutProbeController hikariTimeoutProbeController(JdbcTemplate jdbcTemplate) {
             return new HikariTimeoutProbeController(jdbcTemplate);
         }
     }
 
     @RestController
+    // 한 요청 동안 JDBC connection을 보유해 실제 Hikari 획득 timeout을 재현한다.
     static class HikariTimeoutProbeController {
         private final JdbcTemplate jdbcTemplate;
 
+        // 테스트 요청에 필요한 JDBC query adapter를 주입받는다.
         HikariTimeoutProbeController(JdbcTemplate jdbcTemplate) {
             this.jdbcTemplate = jdbcTemplate;
         }
 
         @GetMapping("/__test/hikari-timeout")
+        // DB connection이 반환된 뒤 작은 query를 실행해 복구 응답을 확인한다.
         ApiResponse<Integer> acquireConnection() {
             return ApiResponse.success(jdbcTemplate.queryForObject("SELECT 1", Integer.class));
         }

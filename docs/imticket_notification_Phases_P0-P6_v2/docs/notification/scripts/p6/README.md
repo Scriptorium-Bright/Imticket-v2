@@ -35,13 +35,18 @@ python3 "$p6_phase/scripts/p6/verify-load.py" "$p6_run" \
 
 합성 Email은 `notification.events` Exchange의 `notification.bulk` 키로 발행한다. 배포 후 `rabbitmqctl list_bindings`로 확정과 대량 라우팅을 확인하고, 부하 도중 `rabbitmqctl list_consumers`로 각 Email 큐의 리스너가 1개, 2개인지 확인한다. 정상 및 병렬 비교는 P6 최초 검증과 같은 CPU 제한과 워크로드를 사용한다.
 
-Run37의 설정을 재현할 때는 앱·MySQL의 CPU 제한 해제, Hikari 최대 30개, Queue 인스턴스 2개와 HTTP Worker 각 256개, Permit X=200·Y=300, 120초 Lease, Nginx Join 1,000건/s 및 좌석 조회 300건/s를 적용한다. Run37의 30초 Join 분산과 Status 2초 폴링 조건은 저장된 설정에서 읽는다. 핫스팟 공개 경로로 접근할 수 있는 별도의 격리 Nginx가 있다면 `P6_PEAK_BASE_URL`로 지정한다. 변수를 비우면 12개 SSH 터널을 사용하는 측정이며, 실행 결과에 전달 경로가 함께 기록된다.
+피크 실행기는 데이터 준비 전에 fail-closed preflight를 실행한다. 기준 시나리오 JSON과 실제 전달 JSON, P6 컨테이너 이름·이미지·CPU 제한·purpose label·전용 네트워크, Queue 환경변수·헬스, RabbitMQ 확정/대량 Binding 및 Consumer 수, 유휴 Queue, Nginx 제한 설정, 부하 경로 Health를 읽기 전용으로 확인한다. 앞서 연 관리 터널도 확인한다. `38080`은 계정·fixture API, `35692`는 RabbitMQ 메트릭에 필요하므로 이 SSH 연결을 테스트 내내 유지해야 한다. 메모리 값은 관측해 보고서에 남기지만, 재현 기준 자료에 기대값이 없어 통과 조건으로 쓰지 않는다. 하나라도 다르면 `peak/preflight.json`을 남기고 계정·연락처·좌석 fixture를 만들지 않은 채 중단한다. 결과에는 허용된 설정값과 토폴로지만 저장하며 환경 전체나 인증정보는 수집하지 않는다.
+
+Run37의 설정을 재현할 때는 앱·MySQL의 CPU 제한 해제, Hikari 최대 30개, Queue 인스턴스 2개와 HTTP Worker 각 256개, Permit X=200·Y=300, 120초 Lease, Nginx Join 1,000건/s 및 좌석 조회 300건/s를 적용한다. Run37의 30초 Join 분산과 Status 2초 폴링 조건은 저장된 설정에서 읽는다. 기본 경로는 12개 SSH 터널이며, 직접 공개된 격리 Nginx를 사용하면 전용 direct manifest와 `P6_PEAK_BASE_URL`을 지정한다.
 
 ```sh
 p6_run=$(mktemp -d /tmp/imticket-p6-run.XXXXXXXX)
 P6_PEAK_CONFIG="$p6_phase/scripts/p6/peak-run37.json" \
+P6_PREFLIGHT_MANIFEST="$p6_phase/scripts/p6/peak-run37.preflight.json" \
   python3 "$p6_phase/scripts/p6/verify-load.py" "$p6_run" peak
 ```
+
+직접 경로를 사용할 때는 `P6_PREFLIGHT_MANIFEST="$p6_phase/scripts/p6/peak-run37-direct.preflight.json"`을 지정한다. preflight 자체는 OCI에 부하를 실행하지 않는다.
 
 ### Outbox와 Consumer 계측
 
@@ -52,9 +57,12 @@ p6_run=$(mktemp -d /tmp/imticket-p6-run.XXXXXXXX)
 jq '.queue.maxActive = 100 | .admissionTest.maxConcurrentJourneys = 100' \
   "$p6_phase/scripts/p6/peak-run37.json" > "$p6_run/peak-config.json"
 P6_PEAK_CONFIG="$p6_run/peak-config.json" \
+P6_PREFLIGHT_MANIFEST="$p6_phase/scripts/p6/peak-x100.preflight.json" \
   python3 "$p6_phase/scripts/p6/verify-load.py" --stage-metrics "$p6_run" smoke peak
 python3 "$p6_phase/scripts/p6/summarize-stages.py" "$p6_run/peak/baseline"
 ```
+
+결정론적 오프라인 검증은 `PYTHONDONTWRITEBYTECODE=1 python3 "$p6_phase/scripts/p6/test_preflight.py"`로 실행한다. 이 테스트는 fixture snapshot만 사용하고 OCI·DB·RabbitMQ를 변경하지 않는다.
 
 피크·병렬 측정과 과거 배치 쓰기 대조의 조건, 실패 복구 근거 및 원시 파일은 후속 판정에 정리했다. [Relay 계측 및 판정](../../results/p6/relay/decision.md)
 

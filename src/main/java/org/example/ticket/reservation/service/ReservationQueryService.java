@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+/** 예약 소유권을 확인하고 읽기 전용 상세 응답을 구성한다. */
 @Service
 @RequiredArgsConstructor
 public class ReservationQueryService {
@@ -20,6 +21,7 @@ public class ReservationQueryService {
     private final ReservationRepository reservationRepository;
     private final ReservedSeatRepository reservedSeatRepository;
 
+    /** 예약 소유 회원인지 확인한 뒤 예약 좌석을 함께 조회해 상세 응답을 반환한다. */
     @Transactional(readOnly = true)
     public ReservationDetailResponse find(Long memberId, Long reservationId) {
         Reservation reservation = reservationRepository.findById(reservationId)

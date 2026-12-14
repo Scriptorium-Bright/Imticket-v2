@@ -71,6 +71,7 @@ import static org.awaitility.Awaitility.await;
 })
 @RecordApplicationEvents
 @EnabledIfEnvironmentVariable(named = "NOTIFICATION_PERF", matches = "true")
+// 역할: 합성 Email batch의 publisher confirm, broker backlog, consumer drain을 계측한다.
 class NotificationQueueLoadExperimentTest {
 
     private static final HttpClient HTTP = HttpClient.newBuilder()
@@ -106,6 +107,7 @@ class NotificationQueueLoadExperimentTest {
     @Value("${notification.routing-key}") private String routingKey;
 
     @Test
+    // 합성 batch를 발행해 confirm 지연, 처리 수, Ready/Unacked, 최종 drain과 결과 파일을 측정한다.
     void publishes_synthetic_email_batch_and_measures_confirm_consumer_and_drain() throws Exception {
         assertThat(messageCount).isBetween(1, 50000);
         Fixture fixture = createConfirmedFixture();
@@ -290,6 +292,7 @@ class NotificationQueueLoadExperimentTest {
         assertThat(rabbitFinal.dlqReady()).isZero();
     }
 
+    // Email 소비자가 예약 상태를 확인할 수 있도록 합성 확정 예약 fixture를 저장한다.
     private Fixture createConfirmedFixture() {
         Member member = memberRepository.save(Member.builder()
                 .username("notification-p1-" + UUID.randomUUID())
@@ -336,6 +339,7 @@ class NotificationQueueLoadExperimentTest {
         return new Fixture(member.getId(), reservation.id());
     }
 
+    // Ready/Unacked가 0이 될 때까지 기다려 drain 종료 시점을 판정한다.
     private void awaitBrokerEmpty() {
         await().atMost(Duration.ofSeconds(20)).untilAsserted(() -> {
             MetricSnapshot metrics = readRabbitMetrics();
@@ -345,6 +349,7 @@ class NotificationQueueLoadExperimentTest {
         });
     }
 
+    // RabbitMQ Prometheus endpoint에서 관련 queue 누적 상태를 추출한다.
     private MetricSnapshot readRabbitMetrics() {
         try {
             HttpRequest request = HttpRequest.newBuilder(URI.create(rabbitMetricsUrl)).GET().build();
@@ -366,6 +371,7 @@ class NotificationQueueLoadExperimentTest {
         }
     }
 
+    // Prometheus exposition에서 queue label이 일치하는 특정 metric 값을 찾는다.
     private long labeledMetric(String exposition, String name, String queueName) {
         for (String line : exposition.split("\\R")) {
             if (line.startsWith(name + "{") && line.contains("queue=\"" + queueName + "\"")) {
@@ -375,6 +381,7 @@ class NotificationQueueLoadExperimentTest {
         return 0;
     }
 
+    // HTTP metrics endpoint에서 원문 exposition 또는 JSON을 읽는다.
     private String readText(String url) throws Exception {
         HttpRequest request = HttpRequest.newBuilder(URI.create(url)).GET().build();
         HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
@@ -384,6 +391,7 @@ class NotificationQueueLoadExperimentTest {
         return response.body();
     }
 
+    // Prometheus exposition에 반복 출력된 동일 이름 metric을 합산한다.
     private long sumMetric(String exposition, String name) {
         long total = 0;
         for (String line : exposition.split("\\R")) {
@@ -395,6 +403,7 @@ class NotificationQueueLoadExperimentTest {
         return total;
     }
 
+    // Fake Gateway에서 실험 prefix에 해당하는 수락·요청 통계를 읽는다.
     private JsonNode readGatewayMetrics(String prefix) {
         try {
             HttpRequest request = HttpRequest.newBuilder(
@@ -409,6 +418,7 @@ class NotificationQueueLoadExperimentTest {
         }
     }
 
+    // 정렬된 측정 표본에 실험 harness에서 정한 nearest-rank 백분위수를 적용한다.
     private long percentile(List<Long> sorted, double quantile) {
         if (sorted.isEmpty()) {
             return 0;
@@ -417,6 +427,7 @@ class NotificationQueueLoadExperimentTest {
         return sorted.get(index);
     }
 
+    // 실험 설정·측정·broker 상태·Gateway 대사를 JSON artifact로 저장한다.
     private void writeArtifacts(
             String runPrefix,
             Map<String, Object> summary,
@@ -448,9 +459,11 @@ class NotificationQueueLoadExperimentTest {
         Files.writeString(directory.resolve(runPrefix + ".csv"), csv, StandardCharsets.UTF_8);
     }
 
+    // 합성 Email 작업이 발송 전 예약 상태를 확인할 수 있도록 저장한 ID다.
     private record Fixture(Long memberId, Long reservationId) {
     }
 
+    // 한 시점의 broker queue와 consumer 처리 누적값을 함께 보존한다.
     private record MetricSnapshot(long ready, long unacked, long dlqReady, long acknowledged, long receivedConfirm) {
     }
 }

@@ -21,6 +21,7 @@ import java.util.Map;
 
 import static org.example.ticket.notification.gateway.EmailGatewayFailure.Kind.*;
 
+// 역할: Email·SMS HTTP adapter가 공유하는 timeout·오류·Retry-After 처리기다.
 final class HttpNotificationClient {
     private static final Logger log = LoggerFactory.getLogger(HttpNotificationClient.class);
 
@@ -31,6 +32,7 @@ final class HttpNotificationClient {
     private final Duration requestTimeout;
     private final String metricPrefix;
 
+    // HTTP endpoint와 연결·요청 timeout을 준비한다.
     HttpNotificationClient(ObjectMapper objectMapper, MeterRegistry meterRegistry, String endpoint,
                            long connectTimeoutMs, long requestTimeoutMs, String metricPrefix) {
         this.objectMapper = objectMapper;
@@ -43,6 +45,7 @@ final class HttpNotificationClient {
         this.metricPrefix = metricPrefix;
     }
 
+    // JSON 요청을 전송하고 HTTP code, Retry-After, timeout/응답 유실을 provider outcome으로 매핑한다.
     String send(String eventId, Map<String, String> message) {
         Timer.Sample sample = Timer.start(meterRegistry);
         String outcome = "failed";
@@ -75,6 +78,7 @@ final class HttpNotificationClient {
         }
     }
 
+    // 429/408/5xx/기타 4xx를 retryable·unknown·permanent로 구분한다.
     private EmailGatewayFailure failure(HttpResponse<Void> response) {
         int status = response.statusCode();
         var kind = switch (status) {
@@ -87,6 +91,7 @@ final class HttpNotificationClient {
         return new EmailGatewayFailure(kind, "HTTP_" + status, retryAfter);
     }
 
+    // delta-seconds와 RFC 1123 날짜를 지원하고 잘못된 값은 미지정으로 처리한다.
     private static Duration parseRetryAfter(String value) {
         try {
             return Duration.ofSeconds(Math.max(0, Long.parseLong(value.trim())));
@@ -101,6 +106,7 @@ final class HttpNotificationClient {
         }
     }
 
+    // 요청 outcome별 저카디널리티 HTTP Gateway counter를 기록한다.
     private void count(String outcome) {
         Counter.builder(metricPrefix + ".requests")
                 .tag("outcome", outcome)

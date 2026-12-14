@@ -9,6 +9,7 @@ import org.example.ticket.payment.repository.PaymentOrderRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
+/** 외부 Provider 결과를 검증하고 내부 결제 상태 반영 transaction으로 전달한다. */
 @Service
 @RequiredArgsConstructor
 public class PaymentVerificationService {
@@ -16,6 +17,7 @@ public class PaymentVerificationService {
     private final PaymentGatewayClient gateway;
     private final PaymentCompletionService completionService;
 
+    /** 회원 소유 주문을 읽어 Provider 승인 결과를 조회한 뒤 멱등 완료 로직을 호출한다. */
     public PaymentVerificationResponse verify(Long memberId, Long paymentOrderId, PaymentVerifyRequest request) {
         PaymentOrder order = orderRepository.findByIdWithOwner(paymentOrderId)
                 .orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND,

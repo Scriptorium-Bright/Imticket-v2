@@ -1,0 +1,5 @@
+{
+  "extends": "peak-run37.preflight.json",
+  "scenario": "run37-peak-x200-y300-direct-transport",
+  "transport": "direct"
+}

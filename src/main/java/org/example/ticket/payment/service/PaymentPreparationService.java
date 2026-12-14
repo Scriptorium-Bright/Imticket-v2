@@ -20,6 +20,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.UUID;
 
+/** 선점 예약을 결제 Provider가 승인할 주문과 시도로 변환한다. */
 @Service
 @RequiredArgsConstructor
 public class PaymentPreparationService {
@@ -29,6 +30,7 @@ public class PaymentPreparationService {
     private final PaymentAttemptRepository attemptRepository;
     private final PaymentGatewayClient gateway;
 
+    /** 회원 소유·결제 가능 상태를 확인하고 같은 멱등 키에는 기존 주문을 재사용한다. */
     @Transactional
     public PaymentPrepareResponse prepare(Long memberId, String idempotencyKey, PaymentPrepareRequest request) {
         if (idempotencyKey == null || idempotencyKey.isBlank()) {
@@ -65,12 +67,14 @@ public class PaymentPreparationService {
         return response(order);
     }
 
+    /** 내부 주문을 Provider 연동에 필요한 식별자와 API 응답으로 변환한다. */
     private PaymentPrepareResponse response(PaymentOrder order) {
         PaymentAuthorization authorization = new PaymentAuthorization(order.getId(), order.getReservation().getId(),
                 order.getMerchantOrderId(), order.getAmount(), order.getCurrency());
         return PaymentPrepareResponse.of(order, gateway.provider(), gateway.providerPaymentId(authorization));
     }
 
+    /** 요청 본문 동등성 비교에 사용할 SHA-256 값을 계산한다. */
     private String sha256(String value) {
         try {
             return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
@@ -80,6 +84,7 @@ public class PaymentPreparationService {
         }
     }
 
+    /** 결제 준비 오류를 상태·코드·메시지가 보존되는 공통 예외로 만든다. */
     private BusinessException error(HttpStatus status, String code, String message) {
         return new BusinessException(status, code, message);
     }

@@ -15,6 +15,7 @@ import java.util.Objects;
 @Table(name = "member_contact")
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
+// 역할: 회원이 선택한 Email/SMS 연락처, 검증·동의 상태와 변경 revision을 보관한다.
 public class MemberContact {
     @Id
     private Long memberId;
@@ -29,10 +30,12 @@ public class MemberContact {
     private long emailRevision;
     private long smsRevision;
 
+    // 회원 ID를 키로 연락처 상태의 새 aggregate를 만든다.
     MemberContact(Long memberId) {
         this.memberId = memberId;
     }
 
+    // 주소가 바뀌면 검증을 초기화하고 연락처·동의 변경마다 채널 revision을 증가시킨다.
     void update(String email, boolean emailConsent, String phoneE164, boolean smsConsent) {
         if (!Objects.equals(this.email, email)) {
             emailVerifiedAt = null;
@@ -52,10 +55,12 @@ public class MemberContact {
         this.smsConsent = smsConsent;
     }
 
+    // Email 주소·검증·동의 조건이 모두 참인 경우에만 수신 가능하다고 판정한다.
     public boolean canEmail() {
         return email != null && emailVerifiedAt != null && emailConsent;
     }
 
+    // 전화번호·검증·동의 조건이 모두 참인 경우에만 SMS 수신 가능하다고 판정한다.
     public boolean canText() {
         return phoneE164 != null && phoneVerifiedAt != null && smsConsent;
     }

@@ -24,6 +24,7 @@ sys.path.insert(0, str(K6 / "scripts"))
 from preparation import api_data, PreparationError
 from pilot_config import token_window
 from test_accounts import prepare_accounts
+import preflight as peak_preflight
 
 BASE = "http://127.0.0.1:38080"
 DIRECT_PEAK = os.environ.get("P6_PEAK_BASE_URL")
@@ -480,10 +481,22 @@ def run(root, name, stage_metrics=False):
     smoke = name == "smoke"
     bulk_rate = {"bulk-300": 300, "bulk-1000": 1000}.get(name, 0)
     output = root / name
-    output.mkdir()
+    if output.exists():
+        partial_files = {path.name for path in output.iterdir()}
+        if partial_files - {"pilot-config.json", "preflight.json"}:
+            raise SystemExit(f"Scenario output already contains run data; use a new scratch directory: {output}")
+    else:
+        output.mkdir()
     config = pilot_config(peak, smoke)
     config_path = output / "pilot-config.json"
     save(config_path, config)
+    if peak:
+        manifest_path = Path(os.environ.get("P6_PREFLIGHT_MANIFEST", peak_preflight.DEFAULT_MANIFEST))
+        report_path = output / "preflight.json"
+        report = peak_preflight.run_preflight(manifest_path, config_path, report_path, SSH, DIRECT_PEAK)
+        print(f"peak preflight: {report['status']} ({report_path})", flush=True)
+        if report["status"] != "PASS":
+            raise SystemExit(f"Peak workload blocked by preflight; see {report_path}")
     pool = root / ("peak-accounts.local.json" if peak else "accounts.local.json")
     preissued = root / "peak-preissued.local.json"
     tokens = None

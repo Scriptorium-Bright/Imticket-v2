@@ -23,7 +23,9 @@ import java.util.concurrent.TimeoutException;
 @Component
 @RequiredArgsConstructor
 @ConditionalOnProperty(name = "notification.enabled", havingValue = "true", matchIfMissing = true)
+// 역할: 이벤트를 durable AMQP 메시지로 발행하고 confirm·return 결과를 구분한다.
 public class NotificationPublisher {
+    // Outbox가 retry 또는 완료 저장을 선택할 수 있도록 발행 경계의 실패 유형을 보존한다.
     public enum Outcome { ACK, RETURNED, NACK, TIMEOUT, SEND_ERROR, CONFIRM_ERROR }
 
     private static final Logger log = LoggerFactory.getLogger(NotificationPublisher.class);
@@ -40,10 +42,12 @@ public class NotificationPublisher {
     @Value("${notification.in-app.routing-key}")
     private String inAppRoutingKey;
 
+    // 이벤트 타입에 맞는 업무 routing key를 선택해 공통 발행 경로로 전달한다.
     public CompletableFuture<Outcome> publish(NotificationEvent event, Duration confirmTimeout) {
         return publishTo(event, exchange, event instanceof InAppEvent ? inAppRoutingKey : routingKey, confirmTimeout);
     }
 
+    // persistent 메시지를 보내고 mandatory Return, Confirm, timeout, 제출 오류를 비동기 결과로 분류한다.
     public CompletableFuture<Outcome> publishTo(NotificationEvent event, String exchange, String routingKey,
                                                 Duration confirmTimeout) {
         log.debug("Notification publish requested: eventId={} occurredAtMs={}",
@@ -89,6 +93,7 @@ public class NotificationPublisher {
         }
     }
 
+    // 발행 결과별 counter와 전체 제출부터 확인까지의 시간을 기록한다.
     private void recordOutcome(Outcome outcome, long started) {
         String label = outcome.name().toLowerCase(Locale.ROOT);
         Counter.builder("notification.publisher.confirm").tag("outcome", label).register(meterRegistry).increment();

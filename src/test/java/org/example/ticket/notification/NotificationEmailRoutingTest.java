@@ -15,12 +15,14 @@ import static org.assertj.core.api.Assertions.assertThat;
         "spring.rabbitmq.listener.simple.auto-startup=false"
 })
 @ActiveProfiles("test")
+// 역할: bulk routing key가 확정 Email queue와 섞이지 않는지 검증한다.
 class NotificationEmailRoutingTest {
 
     @Autowired
     private Declarables notificationTopology;
 
     @Test
+    // bulk routing key가 bulk queue에만 도착하고 확정 Email 경로를 침범하지 않는지 확인한다.
     void bulkRoutingKeyReachesOnlyTheBulkEmailQueue() {
         var bindings = notificationTopology.getDeclarablesByType(Binding.class);
 

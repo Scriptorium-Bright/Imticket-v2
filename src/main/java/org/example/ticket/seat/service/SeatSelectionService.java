@@ -12,12 +12,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
+/** 결제 전 좌석 선택 목록을 검증하며 좌석 상태를 선점하지는 않는다. */
 @Service
 @RequiredArgsConstructor
 public class SeatSelectionService {
 
     private final SeatRepository seatRepository;
 
+    /** 중복·회차 불일치 좌석을 거부하고 사용자가 선택한 좌석의 요약을 만든다. */
     @Transactional(readOnly = true)
     public SeatSelectionSummaryResponse summarize(SeatSelectionRequest request) {
         List<Long> seatIds = request.seatIds().stream().distinct().sorted().toList();

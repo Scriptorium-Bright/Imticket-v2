@@ -27,6 +27,7 @@ import java.time.Instant;
 ))
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
+// 역할: event·channel·recipient 조합의 발송 진행 및 외부 부작용 상태를 표현한다.
 public class NotificationDelivery {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -77,6 +78,7 @@ public class NotificationDelivery {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
+    // event와 채널, 수신자 조합의 새로운 PENDING 작업을 만든다.
     private NotificationDelivery(String eventId, String channel, String recipientId) {
         this.eventId = eventId;
         this.channel = channel;
@@ -84,31 +86,37 @@ public class NotificationDelivery {
         this.status = NotificationDeliveryStatus.PENDING;
     }
 
+    // 외부 발송 전에 영속화할 신규 채널 작업을 생성한다.
     public static NotificationDelivery pending(String eventId, String channel, String recipientId) {
         return new NotificationDelivery(eventId, channel, recipientId);
     }
 
+    // 이벤트 payload, Provider 멱등성 보장 여부, 연락처 revision을 함께 고정한다.
     public void attachPayload(String payload, boolean idempotentProvider, Long contactRevision) {
         eventPayload = payload;
         this.idempotentProvider = idempotentProvider;
         this.contactRevision = contactRevision;
     }
 
+    // 외부 호출 시도를 PROCESSING으로 전환하고 시도 수를 올린 뒤 Lease를 설정한다.
     public void claimSend(String token, Instant leaseExpiresAt) {
         status = NotificationDeliveryStatus.PROCESSING;
         attempts = attempts == null ? 1 : attempts + 1;
         claim(token, leaseExpiresAt);
     }
 
+    // 기존 due 작업 또는 DLQ 처리를 특정 consumer token에 임대한다.
     public void claim(String token, Instant leaseExpiresAt) {
         leaseToken = token;
         nextActionAt = leaseExpiresAt;
     }
 
+    // Provider 수락 여부를 확인할 수 없는 시도가 있었음을 상태에 보존한다.
     public void noteAmbiguousAttempt() {
         ambiguous = true;
     }
 
+    // Provider가 수락한 작업을 ACCEPTED로 완료하고 실패·불명·DLQ 플래그를 정리한다.
     public void markAccepted(String providerMessageId) {
         status = NotificationDeliveryStatus.ACCEPTED;
         this.providerMessageId = providerMessageId;
@@ -117,6 +125,7 @@ public class NotificationDelivery {
         finishDeadLetter();
     }
 
+    // retry·UNKNOWN·FAILED 등 후속 처리를 상태와 시각, 원인 코드로 저장한다.
     public void defer(NotificationDeliveryStatus status, Instant nextActionAt,
                       String failure, boolean deadLetterPending) {
         this.status = status;
@@ -126,6 +135,7 @@ public class NotificationDelivery {
         leaseToken = null;
     }
 
+    // DLQ publish 이후 작업 Lease와 보류 상태를 지운다.
     public void finishDeadLetter() {
         deadLetterPending = false;
         nextActionAt = null;
@@ -133,6 +143,7 @@ public class NotificationDelivery {
     }
 
     @PrePersist
+    // 최초 insert 때 생성·수정 시각을 같은 기준 시각으로 설정한다.
     void initializeTimestamps() {
         Instant now = Instant.now();
         createdAt = now;
@@ -140,6 +151,7 @@ public class NotificationDelivery {
     }
 
     @PreUpdate
+    // 이후 상태 전이 update의 관측 시각을 갱신한다.
     void updateTimestamp() {
         updatedAt = Instant.now();
     }

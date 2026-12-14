@@ -1,0 +1,1297 @@
+{
+  "root_group": {
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [
+      {
+        "name": "booking-journey",
+        "path": "::booking-journey",
+        "id": "117964d1894ae2ceb743ae614ddef2f6",
+        "groups": [],
+        "checks": [
+            {
+              "passes": 3464,
+              "fails": 223,
+              "name": "seat-map contract",
+              "path": "::booking-journey::seat-map contract",
+              "id": "60983d12f8db8229f999d0ccd318b569"
+            },
+            {
+              "name": "selection-summary contract",
+              "path": "::booking-journey::selection-summary contract",
+              "id": "7701220edc3f8f5edcf4471d0a7bab46",
+              "passes": 1815,
+              "fails": 177
+            },
+            {
+              "name": "pre-reserve contract",
+              "path": "::booking-journey::pre-reserve contract",
+              "id": "6aec6d391c85a04c0b060bde14865ce0",
+              "passes": 1604,
+              "fails": 211
+            },
+            {
+              "name": "payment-prepare contract",
+              "path": "::booking-journey::payment-prepare contract",
+              "id": "51d20aee6d0d64d49153fa004e5158bb",
+              "passes": 814,
+              "fails": 103
+            },
+            {
+              "name": "payment-verify contract",
+              "path": "::booking-journey::payment-verify contract",
+              "id": "20b9e5ec3dcdfe553c620fa7a15d7702",
+              "passes": 702,
+              "fails": 111
+            },
+            {
+              "name": "reservation-detail contract",
+              "path": "::booking-journey::reservation-detail contract",
+              "id": "a1d24845516e3ee11dbaae0735740be8",
+              "passes": 641,
+              "fails": 61
+            },
+            {
+              "path": "::booking-journey::booking journey reached a normal terminal outcome",
+              "id": "cab01b7b56a2e2efba17ce2e11551c0b",
+              "passes": 2113,
+              "fails": 887,
+              "name": "booking journey reached a normal terminal outcome"
+            }
+          ]
+      }
+    ],
+    "checks": [
+      {
+        "id": "83843d05d8672bba4c2f0e26c5779f11",
+        "passes": 3000,
+        "fails": 0,
+        "name": "queue join accepted",
+        "path": "::queue join accepted"
+      },
+      {
+        "name": "queue status readable",
+        "path": "::queue status readable",
+        "id": "5e0f5acc0ace471aa46f55541da5e54f",
+        "passes": 83375,
+        "fails": 0
+      },
+      {
+        "passes": 3000,
+        "fails": 0,
+        "name": "queue permit released",
+        "path": "::queue permit released",
+        "id": "039f14d69230e48ee5e6bac079a257a6"
+      }
+    ],
+    "name": "",
+    "path": ""
+  },
+  "options": {
+    "summaryTrendStats": [
+      "count",
+      "avg",
+      "min",
+      "med",
+      "p(95)",
+      "p(99)",
+      "max"
+    ],
+    "summaryTimeUnit": "ms",
+    "noColor": true
+  },
+  "state": {
+    "isStdOutTTY": false,
+    "isStdErrTTY": false,
+    "testRunDurationMs": 135529.352
+  },
+  "metrics": {
+    "booking_journey_sold_out": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 1472,
+        "rate": 10.861115900561526
+      }
+    },
+    "pre_reserve_attempts": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 1815,
+        "rate": 13.391932988803784
+      }
+    },
+    "booking_completed": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 4.729602780067893,
+        "count": 641
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3000,
+        "rate": 22.13542642777485
+      }
+    },
+    "api_business_failures{api:payment-prepare}": {
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "http_req_sending": {
+      "values": {
+        "p(95)": 0.032,
+        "p(99)": 0.204,
+        "max": 309.089,
+        "count": 99301,
+        "avg": 0.11233869749549277,
+        "min": 0.002,
+        "med": 0.007
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "api_system_failures{api:seat-map}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 223,
+        "rate": 1.6454000311312638
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "journey_duration": {
+      "values": {
+        "max": 60318,
+        "count": 3000,
+        "avg": 7392.6973333333335,
+        "min": 70,
+        "med": 4718.5,
+        "p(95)": 21628.099999999984,
+        "p(99)": 34464.62999999999
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "seats_confirmed": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 7.7842916271008225,
+        "count": 1055
+      }
+    },
+    "checks{api:reservation-detail}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0.9131054131054132,
+        "passes": 641,
+        "fails": 61
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "api_business_failures": {
+      "contains": "default",
+      "values": {
+        "count": 687,
+        "rate": 5.069012651960441
+      },
+      "type": "counter"
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 4,
+        "min": 0,
+        "max": 3000
+      }
+    },
+    "seat_selection_attempts": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3464,
+        "rate": 25.559039048604028
+      }
+    },
+    "checks{api:payment-verify}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "passes": 702,
+        "fails": 111,
+        "rate": 0.8634686346863468
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "observed_seat_count": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 1500,
+        "min": 1500,
+        "max": 1500
+      }
+    },
+    "http_attempted{api:payment-prepare}": {
+      "contains": "default",
+      "values": {
+        "rate": 6.7660620114231795,
+        "count": 917
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter"
+    },
+    "business_failures": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      }
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "max": 0,
+        "count": 99301,
+        "avg": 0,
+        "min": 0
+      }
+    },
+    "queue_position": {
+      "values": {
+        "avg": 869.6904107946027,
+        "min": 0,
+        "med": 808,
+        "p(95)": 1936,
+        "p(99)": 2201.2599999999993,
+        "max": 2392,
+        "count": 83375
+      },
+      "type": "trend",
+      "contains": "default"
+    },
+    "http_req_duration{api:seat-map}": {
+      "thresholds": {
+        "p(99)>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 1633.584,
+        "p(95)": 4512.357499999999,
+        "p(99)": 5758.591099999999,
+        "max": 12380.531,
+        "count": 3687,
+        "avg": 1981.162335774344,
+        "min": 44.184
+      }
+    },
+    "http_completed{api:seat-map}": {
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3687,
+        "rate": 27.20443907973529
+      }
+    },
+    "http_req_duration{api:reservation-detail}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "count": 702,
+        "avg": 1970.7698048433053,
+        "min": 56.651,
+        "med": 1674.4935,
+        "p(95)": 4212.805999999999,
+        "p(99)": 10040.615179999992,
+        "max": 11887.484
+      },
+      "thresholds": {
+        "p(99)>=0": {
+          "ok": true
+        }
+      }
+    },
+    "api_business_failures{api:reservation-detail}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "api_business_failures{api:seat-map}": {
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter"
+    },
+    "http_contract_success": {
+      "contains": "default",
+      "values": {
+        "count": 8353,
+        "rate": 61.63240565040111
+      },
+      "type": "counter"
+    },
+    "checks{api:pre-reserve}": {
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      },
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "fails": 211,
+        "rate": 0.8837465564738292,
+        "passes": 1604
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "values": {
+        "count": 97728,
+        "avg": 447.4757550650894,
+        "min": 11.548,
+        "med": 89.1,
+        "p(95)": 2334.7673,
+        "p(99)": 5746.741259999994,
+        "max": 13236.898
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 0.017,
+        "p(95)": 0.232,
+        "p(99)": 4.024,
+        "max": 627.823,
+        "count": 99301,
+        "avg": 0.6822369361837367,
+        "min": 0.006
+      }
+    },
+    "group_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 60319.694417,
+        "count": 3000,
+        "avg": 7393.768647343991,
+        "min": 69.862459,
+        "med": 4718.9622285000005,
+        "p(95)": 21628.998085399984,
+        "p(99)": 34464.877984999985
+      }
+    },
+    "retries_per_journey": {
+      "type": "trend",
+      "contains": "default",
+      "values": {
+        "count": 3000,
+        "avg": 0.229,
+        "min": 0,
+        "med": 0,
+        "p(95)": 2,
+        "p(99)": 3,
+        "max": 6
+      }
+    },
+    "api_system_failures{api:payment-verify}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 0.8190107778276695,
+        "count": 111
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "reselection_stale_refreshes": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      }
+    },
+    "dropped_iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "thresholds": {
+        "count==0": {
+          "ok": true
+        }
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 44578071,
+        "rate": 328918.2036375412
+      }
+    },
+    "seat_conflicts": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 687,
+        "rate": 5.069012651960441
+      }
+    },
+    "workload_end_epoch_ms": {
+      "contains": "default",
+      "values": {
+        "value": 1796558595279,
+        "min": 1796558595279,
+        "max": 1796558595279
+      },
+      "type": "gauge"
+    },
+    "journey_started": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3000,
+        "rate": 22.13542642777485
+      }
+    },
+    "http_completed": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 9926,
+        "rate": 73.23874757403105
+      }
+    },
+    "scenario_start_epoch_ms": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 1796558459750,
+        "min": 1796558459750,
+        "max": 1796558459750
+      }
+    },
+    "reservation_success": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 917,
+        "rate": 6.7660620114231795
+      }
+    },
+    "http_attempted{api:payment-verify}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 813,
+        "rate": 5.998700561926984
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{api:payment-verify}": {
+      "thresholds": {
+        "p(99)>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "count": 813,
+        "avg": 2946.548119311194,
+        "min": 163.843,
+        "med": 2831.893,
+        "p(95)": 5465.164799999999,
+        "p(99)": 9065.384479999995,
+        "max": 13236.898
+      }
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0.015840726679489634,
+        "passes": 1573,
+        "fails": 97728
+      }
+    },
+    "seat_choices": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 1992,
+        "rate": 14.6979231480425
+      }
+    },
+    "http_req_waiting": {
+      "values": {
+        "p(99)": 6044.41,
+        "max": 13778.201,
+        "count": 99301,
+        "avg": 496.07893899356895,
+        "min": 11.532,
+        "med": 89.943,
+        "p(95)": 2756.543
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "queue_wait_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 107262,
+        "count": 3000,
+        "avg": 71601.00533333333,
+        "min": 2075,
+        "med": 89378.5,
+        "p(95)": 104398.05,
+        "p(99)": 105978.14
+      }
+    },
+    "iteration_duration{scenario:baseline}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 135143.23621908002,
+        "max": 135461.824708,
+        "count": 3000,
+        "avg": 94349.49485552563,
+        "min": 6946.502834,
+        "med": 115409.21664550001,
+        "p(95)": 133292.5684441
+      },
+      "thresholds": {
+        "p(99)>=0": {
+          "ok": true
+        }
+      }
+    },
+    "successful_booking_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 4402,
+        "med": 12869,
+        "p(95)": 30644,
+        "p(99)": 41771.8,
+        "max": 55884,
+        "count": 641,
+        "avg": 14518.737909516381
+      }
+    },
+    "http_attempted{api:selection-summary}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 1992,
+        "rate": 14.6979231480425
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_attempted{api:pre-reserve}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 1815,
+        "rate": 13.391932988803784
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 0.228,
+        "max": 204.127,
+        "count": 99301,
+        "avg": 0.024047703447080383,
+        "min": 0,
+        "med": 0.002,
+        "p(95)": 0.013
+      }
+    },
+    "http_attempted": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 9926,
+        "rate": 73.23874757403105
+      }
+    },
+    "http_completed{api:pre-reserve}": {
+      "contains": "default",
+      "values": {
+        "rate": 13.391932988803784,
+        "count": 1815
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter"
+    },
+    "api_system_failures{api:pre-reserve}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 211,
+        "rate": 1.5568583254201644
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 3000,
+        "min": 1998,
+        "max": 3000
+      }
+    },
+    "api_system_failures{api:reservation-detail}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 61,
+        "rate": 0.45008700403142193
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_completed{api:payment-verify}": {
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 813,
+        "rate": 5.998700561926984
+      }
+    },
+    "api_business_failures{api:payment-verify}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_completed{api:payment-prepare}": {
+      "contains": "default",
+      "values": {
+        "rate": 6.7660620114231795,
+        "count": 917
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter"
+    },
+    "api_system_failures{api:selection-summary}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 177,
+        "rate": 1.3059901592387162
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_attempted{api:seat-map}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3687,
+        "rate": 27.20443907973529
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "booking_journey_system_failed": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 886,
+        "rate": 6.537329271669506
+      }
+    },
+    "queue_join_requests": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 22.13542642777485,
+        "count": 3000
+      }
+    },
+    "queue_admissions": {
+      "contains": "default",
+      "values": {
+        "count": 3000,
+        "rate": 22.13542642777485
+      },
+      "type": "counter"
+    },
+    "failed_journey_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 44474,
+        "count": 886,
+        "avg": 10871.318284424378,
+        "min": 3202,
+        "med": 9447,
+        "p(95)": 23028.25,
+        "p(99)": 33775.099999999984
+      }
+    },
+    "iteration_started": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 22.13542642777485,
+        "count": 3000
+      }
+    },
+    "http_attempted{api:reservation-detail}": {
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 5.179689784099315,
+        "count": 702
+      }
+    },
+    "http_completed{api:reservation-detail}": {
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 702,
+        "rate": 5.179689784099315
+      }
+    },
+    "booking_journey_abandoned": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      }
+    },
+    "http_req_duration{api:pre-reserve}": {
+      "thresholds": {
+        "p(99)>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 2373.878,
+        "p(95)": 5244.156699999999,
+        "p(99)": 7514.626619999999,
+        "max": 13778.305,
+        "count": 1815,
+        "avg": 2631.081484848483,
+        "min": 267.094
+      }
+    },
+    "booking_journey_started": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3000,
+        "rate": 22.13542642777485
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 90.081,
+        "p(95)": 2758.954,
+        "p(99)": 6046.096,
+        "max": 13778.305,
+        "count": 99301,
+        "avg": 496.8735146272503,
+        "min": 11.548
+      }
+    },
+    "reselections": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 5.069012651960441,
+        "count": 687
+      }
+    },
+    "api_business_failures{api:pre-reserve}": {
+      "values": {
+        "count": 687,
+        "rate": 5.069012651960441
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "booking_journey_guard_stopped": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 1,
+        "rate": 0.00737847547592495
+      },
+      "thresholds": {
+        "count==0": {
+          "ok": false
+        }
+      }
+    },
+    "api_system_failures{api:payment-prepare}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 103,
+        "rate": 0.7599829740202698
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 68450630,
+        "rate": 505061.29476661264
+      }
+    },
+    "sold_out_journey_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "count": 1472,
+        "avg": 2159.8335597826085,
+        "min": 70,
+        "med": 1140,
+        "p(95)": 8578.15,
+        "p(99)": 21475.239999999994,
+        "max": 35180
+      }
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0.9826687911164114,
+        "passes": 100528,
+        "fails": 1773
+      }
+    },
+    "api_business_failures{api:selection-summary}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "count": 0
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "first_request_started": {
+      "contains": "default",
+      "values": {
+        "rate": 22.13542642777485,
+        "count": 3000
+      },
+      "type": "counter"
+    },
+    "http_completed{api:selection-summary}": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 1992,
+        "rate": 14.6979231480425
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      }
+    },
+    "journey_finished": {
+      "values": {
+        "count": 3000,
+        "rate": 22.13542642777485
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "checks{api:payment-prepare}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0.8876772082878953,
+        "passes": 814,
+        "fails": 103
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "booking_journey_business_terminated": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 0,
+        "rate": 0
+      }
+    },
+    "guard_stopped_journey_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 60318,
+        "p(95)": 60318,
+        "p(99)": 60318,
+        "max": 60318,
+        "count": 1,
+        "avg": 60318,
+        "min": 60318
+      }
+    },
+    "booking_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 41771.8,
+        "max": 55884,
+        "count": 641,
+        "avg": 14518.737909516381,
+        "min": 4402,
+        "med": 12869,
+        "p(95)": 30644
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 0,
+        "p(95)": 0,
+        "p(99)": 0.193,
+        "max": 141.434,
+        "count": 99301,
+        "avg": 0.016505725017874895,
+        "min": 0
+      }
+    },
+    "iteration_duration": {
+      "contains": "time",
+      "values": {
+        "avg": 94349.49485552563,
+        "min": 6946.502834,
+        "med": 115409.21664550001,
+        "p(95)": 133292.5684441,
+        "p(99)": 135143.23621908002,
+        "max": 135461.824708,
+        "count": 3000
+      },
+      "type": "trend"
+    },
+    "checks{api:seat-map}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "passes": 3464,
+        "fails": 223,
+        "rate": 0.939517222674261
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "queue_status_polls": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 83375,
+        "rate": 615.1803928052427
+      }
+    },
+    "http_req_duration{api:payment-prepare}": {
+      "values": {
+        "min": 94.585,
+        "med": 2068.144,
+        "p(95)": 4437.769399999998,
+        "p(99)": 6570.718079999993,
+        "max": 13724.688,
+        "count": 917,
+        "avg": 2276.798202835333
+      },
+      "thresholds": {
+        "p(99)>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "checks{api:selection-summary}": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0.911144578313253,
+        "passes": 1815,
+        "fails": 177
+      },
+      "thresholds": {
+        "rate>=0": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 99301,
+        "rate": 732.6899932348234
+      }
+    },
+    "api_system_failures": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 886,
+        "rate": 6.537329271669506
+      }
+    },
+    "http_req_duration{api:selection-summary}": {
+      "values": {
+        "count": 1992,
+        "avg": 1985.2501395582312,
+        "min": 36.966,
+        "med": 1771.3465,
+        "p(95)": 4377.6873,
+        "p(99)": 6253.172469999997,
+        "max": 13014.934
+      },
+      "thresholds": {
+        "p(99)>=0": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "seat_selection_fallbacks": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 737,
+        "rate": 5.437936425756688
+      }
+    },
+    "queue_releases": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 3000,
+        "rate": 22.13542642777485
+      }
+    },
+    "retries_per_successful_booking": {
+      "type": "trend",
+      "contains": "default",
+      "values": {
+        "p(99)": 3,
+        "max": 5,
+        "count": 641,
+        "avg": 0.26365054602184085,
+        "min": 0,
+        "med": 0,
+        "p(95)": 2
+      }
+    },
+    "booking_journey_completed": {
+      "values": {
+        "count": 641,
+        "rate": 4.729602780067893
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "payment_applied": {
+      "contains": "default",
+      "values": {
+        "count": 702,
+        "rate": 5.179689784099315
+      },
+      "type": "counter"
+    },
+    "system_failures": {
+      "values": {
+        "count": 886,
+        "rate": 6.537329271669506
+      },
+      "thresholds": {
+        "count>=0": {
+          "ok": true
+        }
+      },
+      "type": "counter",
+      "contains": "default"
+    }
+  },
+  "experiment": {
+    "tokenSelection": "vu-id-to-unique-member",
+    "smokeSeatsPerJourney": null,
+    "requestTimeout": "30s",
+    "randomSeed": 20261202,
+    "kind": "baseline",
+    "phase": "baseline",
+    "runId": "p6-52498eef0b84",
+    "tokenPoolSize": 3000,
+    "execution": {
+      "executor": "per-vu-iterations",
+      "vus": 3000,
+      "iterations": 1,
+      "maxDuration": "15m",
+      "gracefulStop": "30s"
+    },
+    "workloadModel": "reselection",
+    "workloadAxis": "target-vus",
+    "profile": "musical-high",
+    "performanceTimeId": 73,
+    "targetVUs": 3000,
+    "authMode": "preissued-token-pool",
+    "configuredVUs": 3000
+  }
+}

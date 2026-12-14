@@ -5,6 +5,7 @@ import lombok.*;
 import org.example.ticket.member.domain.Member;
 import org.example.ticket.reservation.domain.Reservation;
 
+/** 예약당 결제 주문 하나의 승인 금액, 멱등 키와 반영·환불 상태를 보존한다. */
 @Entity
 @Table(name = "payment_order",
         uniqueConstraints = {
@@ -39,8 +40,15 @@ public class PaymentOrder {
     @Column(name = "request_hash", nullable = false, length = 64)
     private String requestHash;
 
+    /** Provider 승인은 확인했으나 예약·좌석에는 아직 적용되지 않은 상태로 바꾼다. */
     public void markPaidUnapplied() { status = PaymentOrderStatus.PAID_UNAPPLIED; }
+
+    /** 예약과 좌석 상태까지 반영된 결제 주문을 완료 상태로 바꾼다. */
     public void apply() { status = PaymentOrderStatus.APPLIED; }
+
+    /** 만료 예약 결제를 외부 환불해야 하는 대기 상태로 바꾼다. */
     public void requestRefund() { status = PaymentOrderStatus.REFUND_PENDING; }
+
+    /** Provider 환불 완료가 확인된 주문을 최종 환불 상태로 바꾼다. */
     public void refund() { status = PaymentOrderStatus.REFUNDED; }
 }

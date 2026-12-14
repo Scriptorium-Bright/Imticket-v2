@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "scenario": "run37-peak-x200-y300",
+  "referenceConfig": "peak-run37.json",
+  "transport": "sharded-ssh",
+  "localDependencies": {"appApiPort": 38080, "brokerMetricsPort": 35692},
+  "criticalConfigPaths": [
+    "schemaVersion",
+    "workloadAxis",
+    "profile",
+    "fixtureTemplate",
+    "randomSeed",
+    "requestTimeout",
+    "auth.mode",
+    "auth.tokenPoolSize",
+    "auth.accountWorkers",
+    "auth.tokenValidityMarginSeconds",
+    "measurement.executor",
+    "measurement.vus",
+    "measurement.iterations",
+    "measurement.maxDuration",
+    "measurement.gracefulStop",
+    "warmup.enabled",
+    "validation.journeyCountExact",
+    "validation.minimumApiSamples",
+    "inventory.mode",
+    "workloadModel",
+    "reselection.selectionPolicy",
+    "reselection.thinkTime.enabled",
+    "reselection.abandonment.enabled",
+    "reselection.safetyGuard.maxJourneyDuration",
+    "queue.enabled",
+    "queue.maxActive",
+    "queue.admissionsPerSecond",
+    "queue.httpWorkers",
+    "queue.pollIntervalSeconds",
+    "queue.pollJitterSeconds",
+    "queue.maxWaitSeconds",
+    "queue.httpInstances",
+    "queue.joinStartJitterSeconds",
+    "admissionTest.totalUsers",
+    "admissionTest.maxConcurrentJourneys",
+    "admissionTest.admissionsPerSecond",
+    "admissionTest.nginxRateLimitPerSecond",
+    "admissionTest.gzipEnabled",
+    "admissionTest.concurrencyEnforcedBy",
+    "admissionTest.queueJoinIngressRatePerSecond"
+  ],
+  "containers": {
+    "app": {
+      "candidates": [
+        "imticket-p6-app-peak-restored",
+        "imticket-p6-app-email-fixed",
+        "imticket-p6-app-followup",
+        "imticket-p6-app-bulk-three",
+        "imticket-p6-app-bulk-uncapped",
+        "imticket-p6-app"
+      ],
+      "image": "imticket-v2-app:latest",
+      "nanocpus": 0,
+      "requiredPurposeLabel": "imticket-p6-test",
+      "requiredNetwork": "imticket-p6",
+      "env": {"DB_POOL_MAX_SIZE": "30"}
+    },
+    "mysql": {
+      "candidates": ["imticket-p6-mysql"],
+      "image": "mysql:8.4",
+      "nanocpus": 0,
+      "requiredPurposeLabel": "imticket-p6-test",
+      "requiredNetwork": "imticket-p6"
+    },
+    "rabbitmq": {
+      "candidates": ["imticket-p6-rabbitmq"],
+      "image": "rabbitmq:3.13-management",
+      "requiredPurposeLabel": "imticket-p6-test",
+      "requiredNetwork": "imticket-p6"
+    },
+    "redis": {
+      "candidates": ["imticket-p6-redis"],
+      "image": "redis:7.4-alpine",
+      "requiredPurposeLabel": "imticket-p6-test",
+      "requiredNetwork": "imticket-p6"
+    },
+    "queue1": {
+      "candidates": ["imticket-p6-queue-restored", "imticket-p6-queue-x200", "imticket-p6-queue-x100"],
+      "image": "imticket-v2-queue:latest",
+      "nanocpus": 0,
+      "requiredPurposeLabel": "imticket-p6-test",
+      "requiredNetwork": "imticket-p6",
+      "env": {
+        "QUEUE_MAX_ACTIVE": "200",
+        "QUEUE_ADMISSIONS_PER_SECOND": "300",
+        "QUEUE_LEASE_MS": "120000",
+        "QUEUE_HTTP_WORKERS": "256",
+        "QUEUE_GATE_ENABLED": "true"
+      }
+    },
+    "queue2": {
+      "candidates": ["imticket-p6-queue2-restored", "imticket-p6-queue2-x200", "imticket-p6-queue2-x100"],
+      "image": "imticket-v2-queue2:latest",
+      "nanocpus": 0,
+      "requiredPurposeLabel": "imticket-p6-test",
+      "requiredNetwork": "imticket-p6",
+      "env": {
+        "QUEUE_MAX_ACTIVE": "200",
+        "QUEUE_ADMISSIONS_PER_SECOND": "300",
+        "QUEUE_LEASE_MS": "120000",
+        "QUEUE_HTTP_WORKERS": "256",
+        "QUEUE_GATE_ENABLED": "true"
+      }
+    },
+    "nginx": {
+      "candidates": ["imticket-p6-nginx-restored"],
+      "image": "nginx:stable-alpine",
+      "nanocpus": 0,
+      "requiredPurposeLabel": "imticket-p6-test",
+      "requiredNetwork": "imticket-p6"
+    }
+  },
+  "queueHealth": {"queue1": true, "queue2": true},
+  "rabbit": {
+    "requiredBindings": [
+      ["notification.events", "notification.email", "reservation.confirmed"],
+      ["notification.events", "notification.email.bulk", "notification.bulk"]
+    ],
+    "forbiddenBindings": [
+      ["notification.events", "notification.email", "notification.bulk"],
+      ["notification.events", "notification.email.bulk", "reservation.confirmed"]
+    ],
+    "queues": {
+      "notification.email": {"consumers": 1, "messagesReady": 0, "messagesUnacknowledged": 0},
+      "notification.email.bulk": {"consumers": 2, "messagesReady": 0, "messagesUnacknowledged": 0}
+    }
+  },
+  "nginx": {
+    "joinRatePerSecond": 1000,
+    "seatRatePerSecond": 300,
+    "joinLimitEnabled": true,
+    "seatLimitEnabled": true,
+    "gzipEnabled": true
+  }
+}

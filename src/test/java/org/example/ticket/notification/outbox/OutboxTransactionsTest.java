@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @ActiveProfiles("test")
 @SpringBootTest(properties =
         "spring.datasource.url=jdbc:h2:mem:outbox-claims;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE")
+// 역할: Lease Token, 동시 poller, timeout backoff의 DB 상태 전이를 검증한다.
 class OutboxTransactionsTest {
     private static final Duration LEASE = Duration.ofSeconds(10);
 
@@ -27,11 +28,13 @@ class OutboxTransactionsTest {
     @Autowired private NotificationOutboxRepository repository;
 
     @BeforeEach
+    // 각 테스트가 이전 Outbox row를 읽지 않도록 테이블을 정리한다.
     void clear() {
         repository.deleteAllInBatch();
     }
 
     @Test
+    // 만료 뒤 재claim한 작업자만 현재 token으로 이벤트를 완료할 수 있는지 확인한다.
     void onlyTheCurrentLeaseCanFinishAnEvent() {
         var event = createEvent();
         var now = event.occurredAt().plusSeconds(1);
@@ -48,6 +51,7 @@ class OutboxTransactionsTest {
     }
 
     @Test
+    // 동시 poller가 SKIP LOCKED로 동일 대기 행을 중복 claim하지 않는지 검증한다.
     void concurrentPollersClaimAnEventOnlyOnce() throws Exception {
         var event = createEvent();
         var now = event.occurredAt().plusSeconds(1);
@@ -67,6 +71,7 @@ class OutboxTransactionsTest {
     }
 
     @Test
+    // confirm timeout 뒤 이벤트가 backoff 시각까지 대기하고 이후 다시 claim되는지 확인한다.
     void timeoutKeepsTheEventPendingUntilBackoffCompletes() {
         var event = createEvent();
         var now = event.occurredAt().plusSeconds(1);
@@ -81,6 +86,7 @@ class OutboxTransactionsTest {
                 .isEqualTo(event.eventId());
     }
 
+    // transaction 상태 테스트용 고유 확정 이벤트를 만든다.
     private ReservationConfirmedEvent createEvent() {
         var event = ReservationConfirmedEvent.create(1L, 2L);
         repository.saveAndFlush(NotificationOutbox.pending(event, 3L));

@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+/** 결제 대기 시간이 지난 예약을 잠그고 만료 전이를 배치 적용한다. */
 @Service
 @RequiredArgsConstructor
 public class ReservationExpirationService {
@@ -22,6 +23,7 @@ public class ReservationExpirationService {
     private final SeatRepository seatRepository;
     private final ReservationExpiryTransition expiryTransition;
 
+    // 후보 ID를 batch 조회한 뒤 예약과 좌석을 잠그고 만료 조건을 다시 확인해 전이한다.
     @Transactional
     public int expire(LocalDateTime now, int batchSize) {
         List<Long> ids = reservationRepository.findExpiredIds(

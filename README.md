@@ -13,6 +13,7 @@
 | [재현 안내](docs/재현_안내.md) | 실행 명령, 결과 파일, 과거 원본의 위치와 복원 방법 |
 | [대기열 포트폴리오](docs/대기열_포트폴리오.md) | 핵심 아키텍처 결정과 검증 성과를 정리한 채용용 3개 섹션 요약 |
 | [대기열 기술 분석](docs/대기열_기술분석.md) | 상세 실험 과정, 설계 근거, 실패 분석과 원자료 링크 |
+| [대기열·알림 코드 해부](docs/대기열_알림_코드_해부.md) | Queue부터 Notification P0~P6까지의 호출 흐름, 구현 이유, 검토 결과와 코드 읽기 순서 |
 | [Performance Review Skill 검증 기록](docs/performance-review-baseline/README.md) | 성능 리뷰 Skill의 평가 방법, 실행 결과와 검증 한계 |
 
 과거 계획·검토 문서와 개별 실행 보고서는 로컬 `performance-results/archives/열람본/`에 보관합니다.
@@ -55,7 +56,7 @@
 
 대기열은 실행 설정에서 활성화합니다. 알림의 보장 범위와 검증 이력은 [알림 개발·실험 기록](docs/imticket_notification_Phases_P0-P6_v2/docs/notification/README.md)에 있습니다.
 
-P6에서는 OCI 정상 부하와 1만 명 인앱 팬아웃 병렬 부하가 SLO를 충족했습니다. 확정 Email과 대량 Email을 분리한 뒤 병렬 부하의 확정 Email SLO도 충족했습니다. 마지막 X=100 피크 세 구성에서 3,000명 전원 여정 종료와 1,500석 판매, 데이터 정합성을 검증했습니다. 공용 연결 풀과 확정 Email Consumer 1개를 유지했으며, 피크 지연과 1,000건/s 대량 Email의 미달 SLO를 기록하고 개발을 마쳤습니다. [최종 수용 범위](docs/imticket_notification_Phases_P0-P6_v2/docs/notification/results/p6/closure/decision.md) · [Relay 계측 및 대조](docs/imticket_notification_Phases_P0-P6_v2/docs/notification/results/p6/relay/decision.md) · [재현 명령](docs/imticket_notification_Phases_P0-P6_v2/docs/notification/scripts/p6/README.md)
+P6 정상 부하와 인앱 팬아웃은 SLO를 충족했습니다. 확정 Email과 대량 Email을 분리한 뒤 확정 Email 지연도 개선됐습니다. X=100 피크 세 실행에서 3,000명 전원 여정 종료와 1,500석 판매, 데이터 정합성을 확인했습니다. 피크 응답시간과 1,000건/s 대량 Email SLO는 미달 상태로 종료했습니다. 최근 Run37은 X=200/Y=300의 별도 조건에서 수행되어 실패 기록으로 남아 있으며 X=100 결과와 성능 개선율 비교에 사용하지 않았습니다. [최종 수용 범위](docs/imticket_notification_Phases_P0-P6_v2/docs/notification/results/p6/closure/decision.md) · [Run37 결과](docs/imticket_notification_Phases_P0-P6_v2/docs/notification/results/p6/follow-up/run37-20261206/README.md) · [Relay 계측 및 대조](docs/imticket_notification_Phases_P0-P6_v2/docs/notification/results/p6/relay/decision.md) · [재현 명령](docs/imticket_notification_Phases_P0-P6_v2/docs/notification/scripts/p6/README.md)
 
 ## 실행
 

@@ -1,0 +1,485 @@
+{
+  "status": "PASS",
+  "scenario": "run37-peak-x200-y300",
+  "checkedAtUtc": "2026-12-06T11:57:33.621203+00:00",
+  "configs": {
+    "reference": "docs/imticket_notification_Phases_P0-P6_v2/docs/notification/scripts/p6/peak-run37.json",
+    "referenceSha256": "bd41ff78369fcf07026e0464acbe77563e0a70bee9519167e0b1d354f6621d19",
+    "actual": "docs/imticket_notification_Phases_P0-P6_v2/docs/notification/scripts/p6/peak-run37.json",
+    "actualSha256": "bd41ff78369fcf07026e0464acbe77563e0a70bee9519167e0b1d354f6621d19"
+  },
+  "transport": "sharded-ssh",
+  "management": {
+    "appApi": true,
+    "brokerMetrics": true
+  },
+  "runtime": {
+    "containers": {
+      "app": {
+        "candidates": [
+          {
+            "name": "imticket-p6-app-peak-restored",
+            "image": "imticket-v2-app:latest",
+            "state": "running",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {
+              "DB_POOL_MAX_SIZE": "30"
+            }
+          },
+          {
+            "name": "imticket-p6-app-email-fixed",
+            "image": "imticket-v2-app:latest",
+            "state": "exited",
+            "nanocpus": 2000000000,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          },
+          {
+            "name": "imticket-p6-app-followup",
+            "image": "imticket-v2-app:latest",
+            "state": "exited",
+            "nanocpus": 2000000000,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          },
+          {
+            "name": "imticket-p6-app-bulk-three",
+            "image": "imticket-v2-app:latest",
+            "state": "exited",
+            "nanocpus": 2000000000,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          },
+          {
+            "name": "imticket-p6-app-bulk-uncapped",
+            "image": "imticket-v2-app:latest",
+            "state": "exited",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          },
+          {
+            "name": "imticket-p6-app",
+            "image": "imticket-v2-app:latest",
+            "state": "exited",
+            "nanocpus": 2000000000,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          }
+        ]
+      },
+      "mysql": {
+        "candidates": [
+          {
+            "name": "imticket-p6-mysql",
+            "image": "mysql:8.4",
+            "state": "running",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          }
+        ]
+      },
+      "rabbitmq": {
+        "candidates": [
+          {
+            "name": "imticket-p6-rabbitmq",
+            "image": "rabbitmq:3.13-management",
+            "state": "running",
+            "nanocpus": 1000000000,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          }
+        ]
+      },
+      "redis": {
+        "candidates": [
+          {
+            "name": "imticket-p6-redis",
+            "image": "redis:7.4-alpine",
+            "state": "running",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          }
+        ]
+      },
+      "queue1": {
+        "candidates": [
+          {
+            "name": "imticket-p6-queue-restored",
+            "image": "imticket-v2-queue:latest",
+            "state": "running",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {
+              "QUEUE_MAX_ACTIVE": "200",
+              "QUEUE_ADMISSIONS_PER_SECOND": "300",
+              "QUEUE_LEASE_MS": "120000",
+              "QUEUE_HTTP_WORKERS": "256",
+              "QUEUE_GATE_ENABLED": "true"
+            }
+          },
+          {
+            "name": "imticket-p6-queue-x100",
+            "image": "imticket-v2-queue:latest",
+            "state": "exited",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          }
+        ]
+      },
+      "queue2": {
+        "candidates": [
+          {
+            "name": "imticket-p6-queue2-restored",
+            "image": "imticket-v2-queue2:latest",
+            "state": "running",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {
+              "QUEUE_MAX_ACTIVE": "200",
+              "QUEUE_ADMISSIONS_PER_SECOND": "300",
+              "QUEUE_LEASE_MS": "120000",
+              "QUEUE_HTTP_WORKERS": "256",
+              "QUEUE_GATE_ENABLED": "true"
+            }
+          },
+          {
+            "name": "imticket-p6-queue2-x100",
+            "image": "imticket-v2-queue2:latest",
+            "state": "exited",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          }
+        ]
+      },
+      "nginx": {
+        "candidates": [
+          {
+            "name": "imticket-p6-nginx-restored",
+            "image": "nginx:stable-alpine",
+            "state": "running",
+            "nanocpus": 0,
+            "memory": 0,
+            "purpose": "imticket-p6-test",
+            "networks": [
+              "imticket-p6"
+            ],
+            "env": {}
+          }
+        ]
+      }
+    },
+    "queueHealth": {
+      "queue1": true,
+      "queue2": true
+    },
+    "rabbit": {
+      "bindings": [
+        [
+          "",
+          "p4.d1f92207ac.email",
+          "p4.d1f92207ac.email"
+        ],
+        [
+          "",
+          "p4.d1f92207ac.email.bulk",
+          "p4.d1f92207ac.email.bulk"
+        ],
+        [
+          "",
+          "p4.d1f92207ac.email.in-app.dlq",
+          "p4.d1f92207ac.email.in-app.dlq"
+        ],
+        [
+          "",
+          "notification.email.in-app",
+          "notification.email.in-app"
+        ],
+        [
+          "",
+          "notification.email",
+          "notification.email"
+        ],
+        [
+          "",
+          "notification.email.sms.dlq",
+          "notification.email.sms.dlq"
+        ],
+        [
+          "",
+          "p4.d1f92207ac.email.sms",
+          "p4.d1f92207ac.email.sms"
+        ],
+        [
+          "",
+          "p4.d1f92207ac.email.in-app",
+          "p4.d1f92207ac.email.in-app"
+        ],
+        [
+          "",
+          "notification.email.bulk",
+          "notification.email.bulk"
+        ],
+        [
+          "",
+          "notification.email.in-app.dlq",
+          "notification.email.in-app.dlq"
+        ],
+        [
+          "",
+          "p4.d1f92207ac.email.sms.dlq",
+          "p4.d1f92207ac.email.sms.dlq"
+        ],
+        [
+          "",
+          "p4.d1f92207ac.dlq",
+          "p4.d1f92207ac.dlq"
+        ],
+        [
+          "",
+          "notification.email.sms",
+          "notification.email.sms"
+        ],
+        [
+          "",
+          "notification.email.dlq",
+          "notification.email.dlq"
+        ],
+        [
+          "notification.dlx",
+          "notification.email.in-app.dlq",
+          "notification.in-app.failed"
+        ],
+        [
+          "notification.dlx",
+          "notification.email.dlq",
+          "reservation.confirmed.failed"
+        ],
+        [
+          "notification.dlx",
+          "notification.email.sms.dlq",
+          "reservation.confirmed.sms.failed"
+        ],
+        [
+          "notification.events",
+          "notification.email.bulk",
+          "notification.bulk"
+        ],
+        [
+          "notification.events",
+          "notification.email.in-app",
+          "notification.in-app"
+        ],
+        [
+          "notification.events",
+          "notification.email",
+          "reservation.confirmed"
+        ],
+        [
+          "notification.events",
+          "notification.email.in-app",
+          "reservation.confirmed"
+        ],
+        [
+          "notification.events",
+          "notification.email.sms",
+          "reservation.confirmed"
+        ],
+        [
+          "p4.d1f92207ac",
+          "p4.d1f92207ac.email.bulk",
+          "notification.bulk"
+        ],
+        [
+          "p4.d1f92207ac",
+          "p4.d1f92207ac.email.in-app",
+          "notification.in-app"
+        ],
+        [
+          "p4.d1f92207ac",
+          "p4.d1f92207ac.email",
+          "reservation.confirmed"
+        ],
+        [
+          "p4.d1f92207ac",
+          "p4.d1f92207ac.email.in-app",
+          "reservation.confirmed"
+        ],
+        [
+          "p4.d1f92207ac",
+          "p4.d1f92207ac.email.sms",
+          "reservation.confirmed"
+        ],
+        [
+          "p4.d1f92207ac.dlx",
+          "p4.d1f92207ac.email.in-app.dlq",
+          "notification.in-app.failed"
+        ],
+        [
+          "p4.d1f92207ac.dlx",
+          "p4.d1f92207ac.dlq",
+          "reservation.confirmed.failed"
+        ],
+        [
+          "p4.d1f92207ac.dlx",
+          "p4.d1f92207ac.email.sms.dlq",
+          "reservation.confirmed.sms.failed"
+        ]
+      ],
+      "queues": [
+        {
+          "name": "p4.d1f92207ac.email",
+          "consumers": 0,
+          "messagesReady": 0,
+          "messagesUnacknowledged": 0
+        },
+        {
+          "name": "p4.d1f92207ac.email.bulk",
+          "consumers": 0,
+          "messagesReady": 0,
+          "messagesUnacknowledged": 0
+        },
+        {
+          "name": "p4.d1f92207ac.email.in-app.dlq",
+          "consumers": 0,
+          "messagesReady": 0,
+          "messagesUnacknowledged": 0
+        },
+        {
+          "name": "notification.email.in-app",
+          "consumers": 1,
+          "messagesReady": 0,
+          "messagesUnacknowledged": 0
+        },
+        {
+          "name": "notification.email",
+          "consumers": 1,
+          "messagesReady": 0,
+          "messagesUnacknowledged": 0
+        },
+        {
+          "name": "notification.email.sms.dlq",
+          "consumers": 0,
+          "messagesReady": 1,
+          "messagesUnacknowledged": 0
+        },
+        {
+          "name": "p4.d1f92207ac.email.sms",
+          "consumers": 0,
+          "messagesReady": 0,
+          "messagesUnacknowledged": 0
+        },
+        {
+          "name": "p4.d1f92207ac.email.in-app",
+          "consumers": 0,
+          "messagesReady": 0,
+          "messagesUnacknowledged": 0
+        },
+        {
+          "name": "notification.email.bulk",
+          "consumers": 2,
+          "messagesReady": 0,
+          "messagesUnacknowledged": 0
+        },
+        {
+          "name": "notification.email.in-app.dlq",
+          "consumers": 0,
+          "messagesReady": 0,
+          "messagesUnacknowledged": 0
+        },
+        {
+          "name": "p4.d1f92207ac.email.sms.dlq",
+          "consumers": 0,
+          "messagesReady": 0,
+          "messagesUnacknowledged": 0
+        },
+        {
+          "name": "p4.d1f92207ac.dlq",
+          "consumers": 0,
+          "messagesReady": 0,
+          "messagesUnacknowledged": 0
+        },
+        {
+          "name": "notification.email.sms",
+          "consumers": 1,
+          "messagesReady": 0,
+          "messagesUnacknowledged": 0
+        },
+        {
+          "name": "notification.email.dlq",
+          "consumers": 0,
+          "messagesReady": 1,
+          "messagesUnacknowledged": 0
+        }
+      ]
+    },
+    "nginx": {
+      "joinRatePerSecond": 1000,
+      "seatRatePerSecond": 300,
+      "joinLimitEnabled": true,
+      "seatLimitEnabled": true,
+      "gzipEnabled": true
+    },
+    "collectionErrors": []
+  },
+  "findingCount": 0,
+  "findings": [],
+  "scope": "read-only local workload and OCI runtime preflight; no load or seed data was started"
+}

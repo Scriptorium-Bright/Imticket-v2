@@ -1,0 +1,72 @@
+{
+  "integrityPassed": false,
+  "bookingConfirmedApplied": 702,
+  "gatewayBookingEvents": 701,
+  "smsAccepted": 695,
+  "inboxConfirmations": 702,
+  "reservedSeats": 1152,
+  "capacity": 1500,
+  "k6ConfirmedSeats": 1055,
+  "journeyStarts": 3000,
+  "journeyFinished": 3000,
+  "violations": [
+    [
+      "06b78ebe-8237-4f48-b571-7be044387883",
+      "EMAIL",
+      "PUBLISHED",
+      "UNKNOWN"
+    ],
+    [
+      "0e9ecb8f-1930-45a4-879a-a4c9b793829e",
+      "SMS",
+      "PUBLISHED",
+      "UNKNOWN"
+    ],
+    [
+      "1dd5faa6-a2ba-416a-839a-78b688b480f0",
+      "SMS",
+      "PUBLISHED",
+      "UNKNOWN"
+    ],
+    [
+      "37e8aa19-3d95-45b4-927c-57f66b619347",
+      "SMS",
+      "PUBLISHED",
+      "UNKNOWN"
+    ],
+    [
+      "867baa89-ec44-4c1f-b61c-e2a8f1c3e5c4",
+      "SMS",
+      "PUBLISHED",
+      "UNKNOWN"
+    ],
+    [
+      "ae6e9726-67ed-4d71-90d0-7245b468a9f7",
+      "SMS",
+      "PUBLISHED",
+      "UNKNOWN"
+    ],
+    [
+      "bb87661b-e4ee-4e1b-bc22-ae70217e9990",
+      "SMS",
+      "PUBLISHED",
+      "UNKNOWN"
+    ],
+    [
+      "bd8f3a9c-b8dd-4552-9bfc-7c3869ac59d2",
+      "SMS",
+      "PUBLISHED",
+      "UNKNOWN"
+    ]
+  ],
+  "missingAppliedPayment": 0,
+  "seatViolations": 0,
+  "bulkAccepted": 0,
+  "bulkSent": 0,
+  "k6SystemFailures": 886,
+  "queueAdmissions": 3000,
+  "queueSystemFailures": 0,
+  "bookingTps": 5.179703236945598,
+  "bookingStartMs": 1796558459750,
+  "bookingEndMs": 1796558595279
+}

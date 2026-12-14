@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "run": {
+    "scenario": "run37-peak-x200-y300",
+    "date": "2026-12-06",
+    "gitHead": "8c02abaeae472e37c56ffc514beb95c067ea4166",
+    "workingTreeHadChangesAtCapture": true,
+    "preflight": {
+      "status": "PASS",
+      "findingCount": 0,
+      "transport": "sharded-ssh"
+    },
+    "processResults": {
+      "verifyLoadExitCode": 0,
+      "k6ExitCode": 99
+    },
+    "load": {
+      "profile": "musical-high",
+      "vus": 3000,
+      "iterationsPerVu": 1,
+      "journeyStarts": 3000,
+      "maxDuration": "15m",
+      "warmupEnabled": false,
+      "seatCapacity": 1500,
+      "randomSeed": 20261202,
+      "queue": {
+        "enabled": true,
+        "maxActive": 200,
+        "admissionsPerSecond": 300,
+        "httpWorkers": 256,
+        "pollIntervalSeconds": 2,
+        "pollJitterSeconds": 0.5,
+        "maxWaitSeconds": 600,
+        "httpInstances": 2,
+        "joinStartJitterSeconds": 30
+      },
+      "transportTunnelCount": 12
+    },
+    "appContainer": "imticket-p6-app-peak-restored",
+    "database": "isolated imticket-p6-mysql",
+    "dbPoolMaximum": 30,
+    "comparisonCaveat": "Single run; X=200/Y=300 and sharded SSH. Not an apples-to-apples comparison with X=100 or the prior public hot-spot transport.",
+    "activeContainerLimitsAtPreflight": {
+      "app": {
+        "container": "imticket-p6-app-peak-restored",
+        "nanoCpus": 0,
+        "memoryBytes": 0
+      },
+      "mysql": {
+        "container": "imticket-p6-mysql",
+        "nanoCpus": 0,
+        "memoryBytes": 0
+      },
+      "rabbitmq": {
+        "container": "imticket-p6-rabbitmq",
+        "nanoCpus": 1000000000,
+        "memoryBytes": 0
+      },
+      "redis": {
+        "container": "imticket-p6-redis",
+        "nanoCpus": 0,
+        "memoryBytes": 0
+      },
+      "queue1": {
+        "container": "imticket-p6-queue-restored",
+        "nanoCpus": 0,
+        "memoryBytes": 0
+      },
+      "queue2": {
+        "container": "imticket-p6-queue2-restored",
+        "nanoCpus": 0,
+        "memoryBytes": 0
+      },
+      "nginx": {
+        "container": "imticket-p6-nginx-restored",
+        "nanoCpus": 0,
+        "memoryBytes": 0
+      }
+    }
+  },
+  "outcome": {
+    "overall": "FAIL",
+    "bookingSlo": "fail",
+    "admissionSlo": "fail",
+    "emailSlo": "fail",
+    "smsSlo": "fail",
+    "integrityAudit": false,
+    "queueDrainFinished": true
+  },
+  "slo": {
+    "correctResponses": {
+      "good": 9040,
+      "total": 9926,
+      "ratioPercent": 91.074,
+      "targetPercent": 99.9,
+      "status": "fail"
+    },
+    "droppedIterations": {
+      "count": 0,
+      "status": "pass"
+    },
+    "bookingApi": {
+      "seat-map": {
+        "p95": {
+          "limit": 500,
+          "good": 402,
+          "total": 3687,
+          "status": "fail"
+        },
+        "p99": {
+          "limit": 1000,
+          "good": 1097,
+          "total": 3687,
+          "status": "fail"
+        }
+      },
+      "pre-reserve": {
+        "p95": {
+          "limit": 500,
+          "good": 35,
+          "total": 1815,
+          "status": "fail"
+        },
+        "p99": {
+          "limit": 1000,
+          "good": 261,
+          "total": 1815,
+          "status": "fail"
+        }
+      },
+      "payment-verify": {
+        "p95": {
+          "limit": 1000,
+          "good": 78,
+          "total": 813,
+          "status": "fail"
+        },
+        "p99": {
+          "limit": 2000,
+          "good": 264,
+          "total": 813,
+          "status": "fail"
+        }
+      }
+    },
+    "admission": {
+      "joinP95Ms": 739.785,
+      "joinTargetP95Ms": 500,
+      "statusP95Ms": 957.227,
+      "statusTargetP95Ms": 200,
+      "statusP99Ms": 6010.85,
+      "statusTargetP99Ms": 1000,
+      "waitP95Ms": 104398,
+      "waitTargetP95Ms": 120000,
+      "queueSnapshotMax": {
+        "active": 200,
+        "waiting": 2399,
+        "admittedRecently": 112
+      },
+      "limits": {
+        "maxActive": 200,
+        "admissionsPerSecond": 300
+      },
+      "sampledInvariantExcess": 0,
+      "bypassAccepted": false
+    },
+    "email": {
+      "status": "fail",
+      "quantilesMs": {
+        "p50": 77708,
+        "p95": 122160,
+        "p99": 122570
+      },
+      "withinTarget": {
+        "p95": 0,
+        "p99": 199
+      },
+      "accepted": 701,
+      "expected": 702,
+      "boundary": "delivery ACCEPTED commit, following test gateway return"
+    },
+    "sms": {
+      "status": "fail",
+      "quantilesMs": {
+        "p50": 67837,
+        "p95": 108656,
+        "p99": 111453
+      },
+      "withinTarget": {
+        "p95": 0,
+        "p99": 250
+      },
+      "accepted": 695,
+      "expected": 702,
+      "boundary": "delivery ACCEPTED commit, following test gateway return"
+    },
+    "bookingApiObservedNearestRankMs": {
+      "seat-map": {
+        "p50": 1633.584,
+        "p95": 4513.205,
+        "p99": 5791.155,
+        "count": 3687
+      },
+      "pre-reserve": {
+        "p50": 2373.878,
+        "p95": 5257.603,
+        "p99": 7525.759,
+        "count": 1815
+      },
+      "payment-verify": {
+        "p50": 2831.893,
+        "p95": 5488.152,
+        "p99": 9136.256,
+        "count": 813
+      }
+    }
+  },
+  "trafficAndErrors": {
+    "httpRequests": 99301,
+    "journeysStarted": 3000,
+    "journeysFinished": 3000,
+    "queueAdmissions": 3000,
+    "queueStatusPolls": 83375,
+    "systemFailures": 886,
+    "http503": 886,
+    "http409BusinessConflicts": 687,
+    "completedBookings": 641,
+    "soldOutJourneys": 1472,
+    "guardStoppedJourneys": 1,
+    "droppedIterations": 0,
+    "bookingTpsFromDbApplied": 5.179703236945598
+  },
+  "integrity": {
+    "integrityPassed": false,
+    "confirmedApplied": 702,
+    "emailAccepted": 701,
+    "smsAccepted": 695,
+    "inboxConfirmations": 702,
+    "publishedUnknownByChannel": {
+      "EMAIL:PUBLISHED->UNKNOWN": 1,
+      "SMS:PUBLISHED->UNKNOWN": 7
+    },
+    "unknownViolationCount": 8,
+    "missingAppliedPayment": 0,
+    "seatViolations": 0,
+    "reservedSeats": 1152,
+    "capacity": 1500,
+    "k6ConfirmedSeats": 1055,
+    "clientBookingCompleted": 641,
+    "interpretation": "The audit is false. It found 8 PUBLISHED→UNKNOWN channel outcomes (1 EMAIL, 7 SMS), and client completion counters do not match DB-confirmed counts. No missing applied payment or over/duplicate seat violation was found. The 61-count gap between DB-confirmed (702) and client booking_completed (641) equals the 61 reservation-detail HTTP 503s, but this run did not join individual reservation IDs to prove they are the same records."
+  },
+  "broker": {
+    "sampleCount": 98,
+    "readyPeak": {
+      "notification.email": 204,
+      "notification.email.bulk": 0,
+      "notification.email.dlq": 2,
+      "notification.email.in-app": 17,
+      "notification.email.in-app.dlq": 0,
+      "notification.email.sms": 60,
+      "notification.email.sms.dlq": 7,
+      "p4.d1f92207ac.dlq": 0,
+      "p4.d1f92207ac.email": 0,
+      "p4.d1f92207ac.email.bulk": 0,
+      "p4.d1f92207ac.email.in-app": 0,
+      "p4.d1f92207ac.email.in-app.dlq": 0,
+      "p4.d1f92207ac.email.sms": 0,
+      "p4.d1f92207ac.email.sms.dlq": 0
+    },
+    "unackedPeak": {
+      "notification.email": 10,
+      "notification.email.bulk": 0,
+      "notification.email.dlq": 0,
+      "notification.email.in-app": 20,
+      "notification.email.in-app.dlq": 0,
+      "notification.email.sms": 30,
+      "notification.email.sms.dlq": 0,
+      "p4.d1f92207ac.dlq": 0,
+      "p4.d1f92207ac.email": 0,
+      "p4.d1f92207ac.email.bulk": 0,
+      "p4.d1f92207ac.email.in-app": 0,
+      "p4.d1f92207ac.email.in-app.dlq": 0,
+      "p4.d1f92207ac.email.sms": 0,
+      "p4.d1f92207ac.email.sms.dlq": 0
+    },
+    "finalReady": {
+      "p4.d1f92207ac.email": 0,
+      "p4.d1f92207ac.email.sms.dlq": 0,
+      "notification.email.in-app.dlq": 0,
+      "notification.email.sms": 0,
+      "p4.d1f92207ac.email.bulk": 0,
+      "notification.email": 0,
+      "notification.email.sms.dlq": 7,
+      "notification.email.dlq": 2,
+      "p4.d1f92207ac.email.sms": 0,
+      "p4.d1f92207ac.email.in-app": 0,
+      "p4.d1f92207ac.email.in-app.dlq": 0,
+      "notification.email.bulk": 0,
+      "p4.d1f92207ac.dlq": 0,
+      "notification.email.in-app": 0
+    },
+    "finalUnacked": {
+      "p4.d1f92207ac.email": 0,
+      "p4.d1f92207ac.email.sms.dlq": 0,
+      "notification.email.in-app.dlq": 0,
+      "notification.email.sms": 0,
+      "p4.d1f92207ac.email.bulk": 0,
+      "notification.email": 0,
+      "notification.email.sms.dlq": 0,
+      "notification.email.dlq": 0,
+      "p4.d1f92207ac.email.sms": 0,
+      "p4.d1f92207ac.email.in-app": 0,
+      "p4.d1f92207ac.email.in-app.dlq": 0,
+      "notification.email.bulk": 0,
+      "p4.d1f92207ac.dlq": 0,
+      "notification.email.in-app": 0
+    },
+    "drainMeaning": "Primary notification queues reached Ready=0 and Unacked=0. DLQs retained messages.",
+    "dlqBefore": {
+      "notification.email.dlq": 1,
+      "notification.email.sms.dlq": 1
+    },
+    "dlqAfter": {
+      "notification.email.dlq": 2,
+      "notification.email.sms.dlq": 7
+    }
+  },
+  "rootCauseAssessment": {
+    "observed": "886 HTTP 503 responses; booking API and queue latency SLOs failed; 8 notification outcomes remained UNKNOWN.",
+    "verifiedCause": null,
+    "notMeasuredHere": [
+      "per-run CPU/GC time series",
+      "Hikari acquisition/timeout series",
+      "MySQL wait/CPU series",
+      "event-level trace linking the 61 DB-confirmed/client-incomplete bookings",
+      "load-generator CPU/network utilization"
+    ]
+  },
+  "artifactNotes": {
+    "rawK6Points": "k6-points.json.gz",
+    "rawK6PointsUncompressedBytes": 446086419,
+    "compressedBytes": 18042169,
+    "rawSha256": "af9902cb8065d8e2fd79c1116cc4474246503935a2552a1b2b6a162438535948",
+    "compressedSha256": "e6298f2e20bc0053d943ad9200f01cd9e0063bc0a00665991fbb461d81262f0b",
+    "k6NativeSummaryFile": "k6-summary.json",
+    "rawAuditFile": "decision.json"
+  }
+}

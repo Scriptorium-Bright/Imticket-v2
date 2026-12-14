@@ -26,10 +26,12 @@ import java.util.Map;
 
 @Configuration
 @ConditionalOnProperty(name = "notification.enabled", havingValue = "true", matchIfMissing = true)
+// 역할: 알림 exchange·queue·binding과 메시지 변환 및 publisher return 관측을 구성한다.
 public class NotificationRabbitConfig {
     private static final Logger log = LoggerFactory.getLogger(NotificationRabbitConfig.class);
 
     @Bean
+    // 환경 설정을 읽어 durable exchange, 업무 queue, DLQ와 routing binding을 한 번에 선언한다.
     Declarables notificationTopology(
             org.springframework.core.env.Environment environment
     ) {
@@ -80,6 +82,7 @@ public class NotificationRabbitConfig {
                 inboxDead, BindingBuilder.bind(inboxDead).to(deadLetterExchange).with(inboxFailed));
     }
 
+    // 채널 queue에 실패 메시지를 지정한 DLX/routing key로 넘기도록 구성한다.
     private Queue channelQueue(String name, String deadLetterExchange, String deadLetterKey) {
         return QueueBuilder.durable(name)
                 .deadLetterExchange(deadLetterExchange)
@@ -88,12 +91,14 @@ public class NotificationRabbitConfig {
     }
 
     @Bean
+    // AMQP payload를 Java Time 타입이 포함된 JSON으로 직렬화한다.
     MessageConverter notificationMessageConverter() {
         ObjectMapper objectMapper = new ObjectMapper().registerModule(new JavaTimeModule());
         return new Jackson2JsonMessageConverter(objectMapper);
     }
 
     @Bean
+    // unroutable Return을 계측하고 event ID와 broker 응답 정보를 오류 로그에 남긴다.
     RabbitTemplateCustomizer notificationRabbitTemplateCustomizer(MeterRegistry meterRegistry) {
         return (RabbitTemplate rabbitTemplate) -> rabbitTemplate.setReturnsCallback(returned -> {
             Counter.builder("notification.publisher.returned")
