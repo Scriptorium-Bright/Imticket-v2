@@ -40,6 +40,7 @@ public class ReservationBookingService {
     }
 
     /** 저장된 claim의 요청 hash와 상태를 확인해 기존 응답을 반환하거나 만료 작업을 재개한다. */
+    // 책임분리가 좀 필요함
     private ReservationResponse resolveExisting(Long memberId, String key, String hash, ReservationRequest request) {
         ReservationIdempotency existing = idempotencyService.find(memberId, key)
                 .orElseThrow(() -> new BusinessException(HttpStatus.CONFLICT, "IDEMPOTENCY_PROCESSING",
