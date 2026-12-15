@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -35,4 +36,7 @@ public interface NotificationOutboxRepository extends JpaRepository<Notification
 
     // 예약 기준 Outbox 레코드 대사와 운영 진단에 사용한다.
     List<NotificationOutbox> findByReservationId(Long reservationId);
+
+    // 여러 예약의 Outbox 이벤트 ID를 한 번의 조회로 대사한다.
+    List<NotificationOutbox> findAllByReservationIdIn(Collection<Long> reservationIds);
 }

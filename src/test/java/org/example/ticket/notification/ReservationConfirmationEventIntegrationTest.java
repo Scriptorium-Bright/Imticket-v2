@@ -3,7 +3,6 @@ package org.example.ticket.notification;
 import org.example.ticket.member.domain.Member;
 import org.example.ticket.member.domain.MemberRole;
 import org.example.ticket.member.repository.MemberRepository;
-import org.example.ticket.notification.event.ReservationConfirmedEvent;
 import org.example.ticket.notification.outbox.NotificationOutboxRepository;
 import org.example.ticket.notification.outbox.OutboxStatus;
 import org.example.ticket.payment.dto.PaymentPrepareRequest;
@@ -30,8 +29,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.event.ApplicationEvents;
-import org.springframework.test.context.event.RecordApplicationEvents;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
 
@@ -49,11 +46,9 @@ import static org.assertj.core.api.Assertions.assertThat;
         "spring.rabbitmq.dynamic=false",
         "spring.rabbitmq.listener.simple.auto-startup=false"
 })
-@RecordApplicationEvents
 // 역할: 새 결제 확정의 Outbox 원자성과 중복/만료 분기를 애플리케이션 통합으로 확인한다.
 class ReservationConfirmationEventIntegrationTest {
 
-    @Autowired private ApplicationEvents applicationEvents;
     @Autowired private MemberRepository memberRepository;
     @Autowired private VenueHallRepository venueHallRepository;
     @Autowired private PerformanceRepository performanceRepository;
@@ -67,7 +62,7 @@ class ReservationConfirmationEventIntegrationTest {
     @Autowired private PlatformTransactionManager transactionManager;
 
     @Test
-    // 새 예매 확정이 Outbox 한 행과 하나의 local event만 만들고 재검증은 중복 발행하지 않는지 확인한다.
+    // 새 예매 확정이 Outbox 한 행만 만들고 재검증은 추가 이벤트를 만들지 않는지 확인한다.
     void 신규_예매_확정은_이벤트_한_건만_만들고_동일_결제_재검증은_추가_발행하지_않는다() {
         Fixture fixture = createFixture();
         ReservationResponse reservation = reserve(fixture);
@@ -84,14 +79,12 @@ class ReservationConfirmationEventIntegrationTest {
             );
         }
 
-        List<ReservationConfirmedEvent> events = applicationEvents.stream(ReservationConfirmedEvent.class).toList();
-        assertThat(events).hasSize(1);
-        assertThat(events.getFirst().reservationId()).isEqualTo(reservation.id());
-        assertThat(events.getFirst().memberId()).isEqualTo(fixture.member().getId());
-        assertThat(events.getFirst().eventType()).isEqualTo("RESERVATION_CONFIRMED");
-        assertThat(events.getFirst().eventVersion()).isEqualTo(1);
         assertThat(outboxRepository.findByReservationId(reservation.id())).singleElement().satisfies(row -> {
-            assertThat(row.getEventId()).isEqualTo(events.getFirst().eventId());
+            assertThat(row.getEventId()).isNotBlank();
+            assertThat(row.getReservationId()).isEqualTo(reservation.id());
+            assertThat(row.getMemberId()).isEqualTo(fixture.member().getId());
+            assertThat(row.getEventType()).isEqualTo("RESERVATION_CONFIRMED");
+            assertThat(row.getEventVersion()).isEqualTo(1);
             assertThat(row.getPaymentOrderId()).isEqualTo(payment.paymentOrderId());
             assertThat(row.getStatus()).isEqualTo(OutboxStatus.PENDING);
         });
@@ -113,7 +106,6 @@ class ReservationConfirmationEventIntegrationTest {
         assertThat(result.reservationStatus()).isEqualTo(ReservationStatus.EXPIRED);
         assertThat(seatRepository.findById(fixture.seat().getId()).orElseThrow().getStatus())
                 .isEqualTo(SeatStatus.AVAILABLE);
-        assertThat(applicationEvents.stream(ReservationConfirmedEvent.class)).isEmpty();
         assertThat(outboxRepository.findByReservationId(reservation.id())).extracting(row -> row.getEventType())
                 .containsExactlyInAnyOrder("RESERVATION_EXPIRED", "SEATS_RELEASED", "REFUND_PENDING");
     }

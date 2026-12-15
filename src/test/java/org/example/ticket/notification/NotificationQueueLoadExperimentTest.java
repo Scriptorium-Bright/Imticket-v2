@@ -9,6 +9,7 @@ import org.example.ticket.member.repository.MemberRepository;
 import org.example.ticket.notification.domain.NotificationDelivery;
 import org.example.ticket.notification.domain.NotificationDeliveryStatus;
 import org.example.ticket.notification.event.ReservationConfirmedEvent;
+import org.example.ticket.notification.outbox.NotificationOutboxRepository;
 import org.example.ticket.notification.repository.NotificationDeliveryRepository;
 import org.example.ticket.payment.dto.PaymentPrepareRequest;
 import org.example.ticket.payment.dto.PaymentVerifyRequest;
@@ -34,8 +35,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.event.ApplicationEvents;
-import org.springframework.test.context.event.RecordApplicationEvents;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -69,7 +68,6 @@ import static org.awaitility.Awaitility.await;
         "notification.enabled=true",
         "notification.email.gateway=http"
 })
-@RecordApplicationEvents
 @EnabledIfEnvironmentVariable(named = "NOTIFICATION_PERF", matches = "true")
 // 역할: 합성 Email batch의 publisher confirm, broker backlog, consumer drain을 계측한다.
 class NotificationQueueLoadExperimentTest {
@@ -86,8 +84,8 @@ class NotificationQueueLoadExperimentTest {
     @Autowired private ReservationBookingService bookingService;
     @Autowired private PaymentPreparationService paymentPreparationService;
     @Autowired private PaymentVerificationService paymentVerificationService;
+    @Autowired private NotificationOutboxRepository outboxRepository;
     @Autowired private NotificationDeliveryRepository deliveryRepository;
-    @Autowired private ApplicationEvents applicationEvents;
     @Autowired private RabbitTemplate rabbitTemplate;
     @Autowired private MeterRegistry meterRegistry;
     @Autowired private ObjectMapper objectMapper;
@@ -327,13 +325,13 @@ class NotificationQueueLoadExperimentTest {
                 new PaymentPrepareRequest(reservation.id()));
         paymentVerificationService.verify(
                 member.getId(), payment.paymentOrderId(), new PaymentVerifyRequest(payment.providerPaymentId()));
-        ReservationConfirmedEvent businessEvent = applicationEvents.stream(ReservationConfirmedEvent.class)
-                .filter(event -> event.reservationId().equals(reservation.id()))
+        var businessEvent = outboxRepository.findByReservationId(reservation.id()).stream()
+                .filter(event -> "RESERVATION_CONFIRMED".equals(event.getEventType()))
                 .findFirst()
                 .orElseThrow();
         await().atMost(Duration.ofSeconds(30)).untilAsserted(() -> {
             var delivery = deliveryRepository.findByEventIdAndChannelAndRecipientId(
-                    businessEvent.eventId(), "EMAIL", recipient).orElseThrow();
+                    businessEvent.getEventId(), "EMAIL", recipient).orElseThrow();
             assertThat(delivery.getStatus()).isEqualTo(NotificationDeliveryStatus.ACCEPTED);
         });
         return new Fixture(member.getId(), reservation.id());

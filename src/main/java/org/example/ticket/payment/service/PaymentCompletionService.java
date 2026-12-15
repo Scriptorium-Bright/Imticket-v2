@@ -14,7 +14,6 @@ import org.example.ticket.reservation.service.ReservationExpiryTransition;
 import org.example.ticket.seat.domain.Seat;
 import org.example.ticket.seat.repository.SeatRepository;
 import org.springframework.http.HttpStatus;
-import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,7 +30,6 @@ public class PaymentCompletionService {
     private final ReservationRepository reservationRepository;
     private final ReservedSeatRepository reservedSeatRepository;
     private final SeatRepository seatRepository;
-    private final ApplicationEventPublisher applicationEventPublisher;
     private final OutboxWriter outboxWriter;
     private final ReservationExpiryTransition expiryTransition;
 
@@ -80,7 +78,6 @@ public class PaymentCompletionService {
             order.apply();
             var event = ReservationConfirmedEvent.create(reservation.getId(), reservation.getMember().getId());
             outboxWriter.enqueue(event, order.getId());
-            applicationEventPublisher.publishEvent(event);
         }
         return PaymentVerificationResponse.of(order, reservation, verified.providerTransactionId());
     }

@@ -9,6 +9,8 @@ import org.example.ticket.member.domain.MemberRole;
 import org.example.ticket.member.repository.MemberRepository;
 import org.example.ticket.notification.domain.NotificationDeliveryStatus;
 import org.example.ticket.notification.event.ReservationConfirmedEvent;
+import org.example.ticket.notification.outbox.NotificationOutbox;
+import org.example.ticket.notification.outbox.NotificationOutboxRepository;
 import org.example.ticket.notification.repository.NotificationDeliveryRepository;
 import org.example.ticket.payment.dto.PaymentPrepareRequest;
 import org.example.ticket.payment.dto.PaymentPrepareResponse;
@@ -44,8 +46,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.amqp.rabbit.connection.CorrelationData;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.event.ApplicationEvents;
-import org.springframework.test.context.event.RecordApplicationEvents;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -70,14 +70,12 @@ import static org.awaitility.Awaitility.await;
         "notification.enabled=true",
         "notification.email.gateway=smtp"
 })
-@RecordApplicationEvents
 @EnabledIfEnvironmentVariable(named = "NOTIFICATION_E2E", matches = "true")
 // 역할: RabbitMQ와 Mailpit을 연결해 확정 이벤트 발행·수락·중복 억제를 대사한다.
 class ReservationEmailBrokerE2ETest {
 
     private static final String SUBJECT = "예매가 확정되었습니다.";
 
-    @Autowired private ApplicationEvents applicationEvents;
     @Autowired private MemberRepository memberRepository;
     @Autowired private VenueHallRepository venueHallRepository;
     @Autowired private PerformanceRepository performanceRepository;
@@ -86,6 +84,7 @@ class ReservationEmailBrokerE2ETest {
     @Autowired private ReservationBookingService bookingService;
     @Autowired private PaymentPreparationService paymentPreparationService;
     @Autowired private PaymentVerificationService paymentVerificationService;
+    @Autowired private NotificationOutboxRepository outboxRepository;
     @Autowired private NotificationDeliveryRepository deliveryRepository;
     @Autowired private ObjectMapper objectMapper;
     @Autowired private RabbitTemplate rabbitTemplate;
@@ -226,13 +225,16 @@ class ReservationEmailBrokerE2ETest {
         Set<Long> reservationIds = reservations.stream()
                 .map(ReservationResponse::id)
                 .collect(Collectors.toSet());
-        List<ReservationConfirmedEvent> events = applicationEvents.stream(ReservationConfirmedEvent.class)
-                .filter(event -> reservationIds.contains(event.reservationId()))
+        List<NotificationOutbox> outboxRows = outboxRepository.findAllByReservationIdIn(reservationIds).stream()
+                .filter(row -> "RESERVATION_CONFIRMED".equals(row.getEventType()))
+                .toList();
+        List<ReservationConfirmedEvent> events = outboxRows.stream()
+                .map(ReservationEmailBrokerE2ETest::toEvent)
                 .toList();
         Set<String> eventIds = events.stream()
                 .map(ReservationConfirmedEvent::eventId)
                 .collect(Collectors.toSet());
-        assertThat(events).hasSize(expected);
+        assertThat(outboxRows).hasSize(expected);
         assertThat(eventIds).hasSize(expected);
 
         await().atMost(Duration.ofSeconds(60)).untilAsserted(() -> {
@@ -298,6 +300,11 @@ class ReservationEmailBrokerE2ETest {
         assertThat(matchingMailMessages).isEqualTo(expected);
         System.out.printf("P0-100 expected=%d unique_event_ids=%d accepted_deliveries=%d mailpit_messages=%d replay_skipped=%d queue=%s%n",
                 expected, eventIds.size(), reconciled.size(), matchingMailMessages, expected, queue);
+    }
+
+    private static ReservationConfirmedEvent toEvent(NotificationOutbox row) {
+        return new ReservationConfirmedEvent(row.getEventId(), row.getEventType(), row.getEventVersion(),
+                row.getReservationId(), row.getMemberId(), row.getOccurredAt());
     }
 
     // Mailpit REST API에서 받은 메시지 메타데이터와 본문을 읽는다.
