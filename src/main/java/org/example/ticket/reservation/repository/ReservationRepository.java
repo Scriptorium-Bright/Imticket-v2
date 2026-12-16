@@ -2,7 +2,7 @@ package org.example.ticket.reservation.repository;
 
 import jakarta.persistence.LockModeType;
 import org.example.ticket.reservation.domain.Reservation;
-import org.example.ticket.reservation.domain.ReservationStatus;
+import org.example.ticket.reservation.constant.ReservationStatus;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;

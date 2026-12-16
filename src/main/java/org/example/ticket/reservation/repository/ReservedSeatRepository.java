@@ -1,6 +1,7 @@
 package org.example.ticket.reservation.repository;
 
 import org.example.ticket.reservation.domain.ReservedSeat;
+import org.example.ticket.reservation.repository.projection.SeatLinkProjection;
 import org.example.ticket.seat.dto.SeatResponse;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
@@ -18,16 +19,7 @@ public interface ReservedSeatRepository extends JpaRepository<ReservedSeat, Long
             select rs.reservation.id as reservationId, rs.seat.id as seatId from ReservedSeat rs
             where rs.reservation.id in :reservationIds order by rs.seat.id
             """)
-    List<SeatLink> findSeatLinks(List<Long> reservationIds);
-
-    /** 만료 batch의 예약과 잠금 대상 좌석 ID를 반환하는 projection 계약이다. */
-    interface SeatLink {
-        /** 좌석 연결이 속한 예약 ID다. */
-        Long getReservationId();
-
-        /** 반환해야 할 좌석 row ID다. */
-        Long getSeatId();
-    }
+    List<SeatLinkProjection> findSeatLinks(List<Long> reservationIds);
 
     /** 한 예약의 좌석 표시 정보를 ID 순으로 읽어 상세 응답을 구성한다. */
     @Query("select new org.example.ticket.seat.dto.SeatResponse(s.id, s.section, s.rowNumber, s.seatNumber, s.grade, s.price, s.status) " +

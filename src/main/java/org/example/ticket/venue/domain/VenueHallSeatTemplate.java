@@ -1,5 +1,7 @@
 package org.example.ticket.venue.domain;
 
+import org.example.ticket.venue.constant.SeatGrade;
+
 import jakarta.persistence.*;
 import lombok.*;
 

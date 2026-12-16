@@ -2,10 +2,9 @@
 import json
 import math
 from collections import Counter, defaultdict
-from datetime import datetime
 from pathlib import Path
 
-from common import APIS, metric_values, read_json, result_time, write_json
+from common import APIS, metric_values, parse_result_timestamp, read_json, result_time, write_json
 from pilot_observations import distribution
 
 COUNTERS = (
@@ -48,7 +47,7 @@ TRENDS = (
 
 
 def epoch(value):
-    return datetime.fromisoformat(value.replace('Z', '+00:00')).timestamp()
+    return parse_result_timestamp(value).timestamp()
 
 
 def iso(value):

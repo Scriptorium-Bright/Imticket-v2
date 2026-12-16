@@ -1,0 +1,27 @@
+{
+  "before": {
+    "payment": "APPLIED",
+    "pending": 2,
+    "attempts": 1,
+    "reservation": "CONFIRMED",
+    "physical_seat": "AVAILABLE"
+  },
+  "after": {
+    "payment": "APPLIED",
+    "pending": 0,
+    "attempts": 1,
+    "reservation": "CONFIRMED",
+    "physical_seat": "RESERVED"
+  },
+  "rebuilt_map_status": "RESERVED",
+  "confirmed_at": "2026-12-15T17:10:11.389400+09:00",
+  "observed_at": "2026-12-15T17:10:34.844632+09:00",
+  "raw_artifact": "seat-cache-observations/20261215T080941912331409Z-v4-recovery",
+  "redis_keys_after_restart": 0,
+  "killed_at": "2026-12-15T08:10:11.423988985Z",
+  "jobs_completed_total": 2,
+  "seats_candidates_total": 2,
+  "seats_coalesced_total": 1,
+  "seats_updated_total": 1,
+  "observed_seconds_from_kill_to_mapping_check": 23.421
+}

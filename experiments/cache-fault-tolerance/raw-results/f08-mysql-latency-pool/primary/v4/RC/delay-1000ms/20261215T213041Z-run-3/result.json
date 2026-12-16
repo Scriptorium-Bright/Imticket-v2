@@ -1,0 +1,5274 @@
+{
+  "schema_version": 1,
+  "protocol_version": 1,
+  "fault": "F08_MySQL_egress_latency_and_Hikari_pool_pressure",
+  "project": "imticket-seat-cache",
+  "mode": "COALESCING",
+  "isolation": "TRANSACTION_READ_COMMITTED",
+  "repeat": 3,
+  "concurrency": 200,
+  "injected_egress_delay_ms": 1000,
+  "app_container": "5309dd809429c6ee530b094f215521b4b3a8ab3b7fd0adcea14053f782096787",
+  "mysql_container": "8eda4c9517ecaee6182ac2f214af25c2bec098cbfe35ee680478a71a2788b169",
+  "mysql_network_endpoint": {
+    "network": "imticket-seat-cache_default",
+    "network_id": "fa443e12cfb05f37b734b5185dfb05e355227f48035d6126e63d78c996e5321a",
+    "bridge": "br-fa443e12cfb0",
+    "container_iflink": 2954,
+    "host_veth": "vethff2fe64",
+    "host_link": "<BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-fa443e12cfb0 state UP mode DEFAULT group default qlen 1000\\    link/ether 1a:bf:ac:a6:eb:04 brd ff:ff:ff:ff:ff:ff link-netnsid 8"
+  },
+  "qdisc_before": "qdisc noqueue 0: root refcnt 2",
+  "stages": {
+    "mysql_process_ping_before": "mysqld is alive",
+    "hikari_before": {
+      "hikaricp_connections_active": 1.0,
+      "hikaricp_connections_idle": 9.0,
+      "hikaricp_connections_max": 30.0,
+      "hikaricp_connections_min": 5.0,
+      "hikaricp_connections_pending": 0.0,
+      "hikaricp_connections_timeout_total": 0.0
+    },
+    "mysql_status_before": {
+      "Com_select": 20716,
+      "Innodb_buffer_pool_read_requests": 736092,
+      "Innodb_buffer_pool_reads": 1204,
+      "Innodb_rows_read": 113905
+    },
+    "baseline_cold": {
+      "burst": {
+        "request_count": 200,
+        "success_count": 200,
+        "error_count": 0,
+        "status_counts": {
+          "200": 200
+        },
+        "elapsed_seconds": 0.410135081037879,
+        "throughput_rps": 487.64421588585964,
+        "latency_ms": {
+          "min": 57.19607416540384,
+          "mean": 263.8503850065172,
+          "p50": 283.1456996500492,
+          "p95": 376.63230020552874,
+          "p99": 382.5615532696247,
+          "max": 394.05669551342726
+        },
+        "body_bytes": {
+          "min": 5498,
+          "max": 5498
+        },
+        "errors": []
+      },
+      "hikari_samples": [
+        {
+          "at": "2026-12-16T06:30:43.591108+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 0.0,
+            "hikaricp_connections_idle": 10.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:43.780281+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 0.0,
+            "hikaricp_connections_idle": 10.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        }
+      ],
+      "hikari_before": {
+        "hikaricp_connections_active": 0.0,
+        "hikaricp_connections_idle": 10.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_timeout_total": 0.0
+      },
+      "hikari_after": {
+        "hikaricp_connections_active": 0.0,
+        "hikaricp_connections_idle": 10.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_timeout_total": 0.0
+      },
+      "hikari_max_during_burst": {
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_active": 0.0,
+        "hikaricp_connections_timeout_total": 0.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_idle": 10.0,
+        "hikaricp_connections_min": 5.0
+      },
+      "pool_wait_observed": false,
+      "connection_timeout_delta": 0.0
+    },
+    "mysql_status_after_baseline": {
+      "Com_select": 20741,
+      "Innodb_buffer_pool_read_requests": 736437,
+      "Innodb_buffer_pool_reads": 1204,
+      "Innodb_rows_read": 113955
+    },
+    "seat_redis_after_baseline": {
+      "total_commands_processed": 812,
+      "instantaneous_ops_per_sec": 501,
+      "evicted_keys": 0,
+      "keyspace_hits": 200,
+      "keyspace_misses": 207,
+      "dbsize": 2
+    },
+    "mysql_baseline_delta": {
+      "Com_select": 25,
+      "Innodb_buffer_pool_read_requests": 345,
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_rows_read": 50
+    },
+    "latency_qdisc_apply_started_at": "2026-12-16T06:30:44.254056+09:00",
+    "latency_qdisc": {
+      "before": "qdisc noqueue 0: root refcnt 2",
+      "during": "qdisc netem 8021: root refcnt 5 limit 1000 delay 1s",
+      "requested_delay_ms": 1000,
+      "observed_delay_ms": 1000.0
+    },
+    "delayed_started_at": "2026-12-16T06:30:44.446772+09:00",
+    "delayed_cold": {
+      "burst": {
+        "request_count": 200,
+        "success_count": 28,
+        "error_count": 172,
+        "status_counts": {
+          "200": 28,
+          "None": 172
+        },
+        "elapsed_seconds": 60.241242500953376,
+        "throughput_rps": 3.31998464335849,
+        "latency_ms": {
+          "min": 3042.6011411473155,
+          "mean": 56047.28339250665,
+          "p50": 60172.802086919546,
+          "p95": 60213.37025053799,
+          "p99": 60219.629388302565,
+          "max": 60226.75765212625
+        },
+        "body_bytes": {
+          "min": 0,
+          "max": 5498
+        },
+        "errors": [
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60226.75765212625,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60165.169378742576,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60223.22505898774,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60218.513497151434,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60213.37025053799,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60137.985655106604,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60161.3490646705,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60216.772720217705,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60195.6180119887,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60166.04030597955,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60179.98803220689,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60146.72385342419,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60218.98546162993,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60125.710625201464,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60219.629388302565,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60207.86064118147,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60214.063056744635,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60207.372676581144,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60112.05246206373,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60219.26698368043,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60184.11102890968,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60198.259795084596,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60211.56083513051,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60205.34305926412,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60188.3714273572,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60165.88778514415,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60121.59426789731,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60194.20539867133,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60214.4794203341,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60151.91022027284,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60213.88205513358,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60157.36346878111,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60198.43303691596,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60183.368941769004,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60160.204893909395,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60206.60355128348,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60149.073394946754,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60159.93569139391,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60116.63098447025,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60130.00238221139,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60195.26840839535,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60169.56857871264,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60210.97922883928,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60187.44577933103,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60168.234965763986,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60203.68468388915,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60181.487205438316,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60120.69361936301,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60192.580425180495,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60179.67682797462,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60208.207404240966,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60105.05099967122,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60181.210602633655,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60206.23826701194,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60182.608094997704,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60193.656073883176,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60157.06346556544,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60127.92888469994,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60166.462590917945,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60091.651279479265,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60185.16719806939,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60142.84997899085,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60204.64253332466,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60190.6213266775,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60204.57441173494,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60131.30319584161,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60197.18786608428,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60186.899493448436,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60191.6037350893,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60182.4446124956,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60205.66494204104,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60197.14538566768,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60203.359400853515,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60112.10838332772,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60195.8434144035,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60191.55401457101,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60174.621384590864,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60140.85096120834,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60159.955931827426,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60176.64260044694,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60158.38263742626,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60185.30703894794,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60188.15090507269,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60185.13935711235,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60187.099614180624,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60201.63130573928,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60202.75459624827,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60198.76311998814,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60179.40854746848,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60131.16211351007,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60138.20845633745,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60186.853292398155,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60191.01785030216,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60201.123701408505,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60189.24919515848,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60201.61946583539,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60173.84545598179,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60188.75595089048,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60189.75335918367,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60196.36153802276,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60196.48409914225,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60188.75639047474,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60160.54461710155,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60122.40319605917,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60191.93197786808,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60199.426845647395,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60135.312071070075,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60195.27616817504,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60192.0801801607,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60175.6770722568,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60188.00258357078,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60171.559715643525,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60153.540113940835,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60163.1426801905,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60199.80876892805,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60194.80380509049,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60194.57668252289,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60190.4407646507,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60153.37011311203,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60194.4862017408,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60180.95508031547,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60197.34426680952,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60145.6413641572,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60195.83961367607,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60175.219628959894,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60163.16888015717,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60174.82558451593,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60161.37086506933,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60117.485551163554,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60145.03555838019,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60160.88966000825,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60159.789610654116,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60170.84603011608,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60172.57068492472,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60184.96703635901,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60105.774926021695,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60128.70553229004,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60187.08033487201,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60115.31441193074,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60186.007445678115,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60126.72231439501,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60114.50672335923,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60149.227196350694,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60172.802086919546,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60131.582437083125,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60193.02114844322,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60177.32944805175,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60125.201740302145,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60121.80918920785,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60130.74322976172,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60114.6035650745,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60146.43277041614,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60168.30544639379,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60093.0877327919,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60191.43865443766,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60075.80893673003,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60185.72924379259,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60159.5962094143,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60115.38577172905,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60176.94184370339,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60187.9357425496,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60148.24674744159,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60132.06908199936,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60170.03066185862,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60125.8585061878,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60158.60900003463,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60185.726643539965,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60185.71400362998,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60116.232299245894,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60180.388514883816,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60183.760984800756,
+            "error": "TimeoutError: timed out"
+          },
+          {
+            "ok": false,
+            "status": null,
+            "ms": 60073.29543493688,
+            "error": "TimeoutError: timed out"
+          }
+        ]
+      },
+      "hikari_samples": [
+        {
+          "at": "2026-12-16T06:30:44.446985+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 0.0,
+            "hikaricp_connections_idle": 10.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:44.611760+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:44.812448+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:47.681239+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:47.846408+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:48.009316+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:48.171789+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:48.334264+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:48.496688+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:48.661150+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:48.824493+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:48.987629+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:49.151019+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:49.314327+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:49.477032+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:49.639798+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:49.802643+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:49.966127+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:50.128594+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:50.291728+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:50.457073+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:50.621675+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:50.785126+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:50.949056+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:51.113032+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:51.275988+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:51.439003+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:51.601972+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:51.764744+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:51.927448+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:52.090248+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:52.253419+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:52.416441+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:52.579774+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:52.749951+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:52.912792+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:53.075333+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:53.238386+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:53.400536+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:53.562832+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:53.724859+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:53.886833+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:54.051062+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:54.213709+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:54.375970+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:54.539318+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:54.701913+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:54.865104+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:55.027246+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:55.189871+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:55.352475+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:55.514697+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:55.677044+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:55.840053+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:56.002843+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:56.165578+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:56.328108+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:56.490819+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:56.654106+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:56.817396+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:56.979759+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:57.142110+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:57.304546+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:57.468011+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:57.631065+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:57.793615+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:57.957905+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:58.120997+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:58.292683+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:58.455073+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:58.618178+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:58.780331+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:58.942644+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:59.105207+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:59.268443+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:59.430963+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:59.593209+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:59.755653+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:30:59.917962+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:00.081036+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:00.243698+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:00.406195+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:00.569714+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:00.733387+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:00.895847+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:01.058639+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:01.221575+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:01.384535+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:01.547234+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:01.709962+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:01.872506+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:02.035104+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:02.197828+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:02.361134+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:02.523805+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:02.686829+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:02.849531+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:03.011937+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:03.174524+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:03.338969+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:03.502146+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:03.680398+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:03.847357+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:04.009914+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:04.172262+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:04.334988+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:04.497369+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:04.661692+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:04.824123+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:04.986681+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:05.150147+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:05.312721+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:05.475636+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:05.637809+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:05.800677+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:05.963927+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:06.126518+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:06.289061+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:06.452318+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:06.617668+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:06.780246+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:06.942720+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:07.105024+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:07.267824+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:07.431014+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:07.593618+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:07.756468+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:07.919305+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:08.082590+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:08.245351+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:08.407642+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:08.572976+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:08.735633+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:08.898925+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:09.070253+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:09.233312+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:09.397459+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:09.560070+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:09.723123+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:09.885645+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:10.048156+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:10.213008+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:10.375452+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:10.538105+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:10.701379+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:10.863636+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:11.027287+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:11.190313+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:11.353013+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:11.515435+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:11.678001+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:11.840988+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:12.003368+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:12.165888+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:12.327705+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:12.489920+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:12.652667+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:12.815088+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:12.977486+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:13.139939+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:13.302539+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:13.465122+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:13.627719+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:13.790300+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:13.953685+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:14.116145+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:14.279704+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:14.456437+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:14.619850+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:14.782532+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:14.946223+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:15.110844+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:15.274004+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:15.436651+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:15.598752+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:15.761161+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:15.923680+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:16.085903+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:16.248577+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:16.411167+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:16.574566+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:16.737606+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:16.899634+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:17.061517+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:17.223492+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:17.386328+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:17.550340+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:17.712602+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:17.875176+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:18.037400+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:18.199731+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:18.361947+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:18.525522+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:18.689013+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:18.851391+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:19.013808+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:19.176919+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:19.339914+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:19.502755+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:19.666716+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:19.839695+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:20.003395+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:20.166585+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:20.329249+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:20.491849+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:20.658416+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:20.820535+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:20.982911+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:21.145493+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:21.308292+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:21.471012+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:21.633592+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:21.795710+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:21.958571+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:22.120717+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:22.282741+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:22.445427+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:22.611842+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:22.774827+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:22.937019+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:23.099073+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:23.261159+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:23.423638+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:23.586120+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:23.748297+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:23.910731+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:24.072714+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:24.235234+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:24.397542+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:24.560655+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:24.723599+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:24.886323+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:25.048070+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:25.216909+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:25.379063+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:25.542031+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:25.704190+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:25.867227+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:26.030158+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:26.195500+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:26.358477+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:26.521199+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:26.684386+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:26.847219+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:27.009424+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:27.171614+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:27.334176+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:27.496619+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:27.659033+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:27.821048+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:27.983860+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:28.146151+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:28.308313+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:28.470257+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:28.634226+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:28.796539+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:28.959354+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:29.121893+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:29.284684+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:29.447298+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:29.609562+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:29.771940+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:29.934372+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:30.097081+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:30.259374+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:30.421717+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:30.599459+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:30.762166+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:30.924487+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:31.086627+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:31.249206+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:31.412342+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:31.577624+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:31.741704+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:31.905152+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:32.067593+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:32.230191+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:32.392721+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:32.554716+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:32.717929+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:32.880586+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:33.043355+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:33.206398+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:33.368945+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:33.531132+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:33.693366+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:33.855976+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:34.018495+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:34.180814+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:34.343077+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:34.505736+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:34.669022+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:34.831326+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:34.993591+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:35.156229+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:35.318365+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:35.480510+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:35.642705+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:35.804970+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:35.975501+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:36.139894+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:36.302463+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:36.465691+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:36.628714+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:36.791713+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:36.953820+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:37.116168+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:37.279098+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:37.442077+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:37.608167+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 4.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:37.770999+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:37.933250+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:38.095304+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:38.257473+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:38.419432+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:38.583464+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:38.745745+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:38.908447+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:39.070527+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:39.232855+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:39.395836+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:39.557915+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:39.721207+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:39.883326+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:40.045824+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:40.208280+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:40.370852+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:40.533008+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:40.699231+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:40.862061+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:41.024485+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:41.187101+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:41.355979+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:41.519128+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:41.683029+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:41.845145+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:42.007706+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:42.169843+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:42.332217+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:42.495831+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:42.659830+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:42.822909+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:42.986654+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:43.149513+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:43.311716+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:43.473554+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:43.635471+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:43.797446+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:43.959498+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:44.121638+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:44.283830+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:44.446014+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:44.609366+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        }
+      ],
+      "hikari_before": {
+        "hikaricp_connections_active": 0.0,
+        "hikaricp_connections_idle": 10.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_timeout_total": 0.0
+      },
+      "hikari_after": {
+        "hikaricp_connections_active": 5.0,
+        "hikaricp_connections_idle": 5.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_timeout_total": 0.0
+      },
+      "hikari_max_during_burst": {
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_active": 5.0,
+        "hikaricp_connections_timeout_total": 0.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_idle": 10.0,
+        "hikaricp_connections_min": 5.0
+      },
+      "pool_wait_observed": false,
+      "connection_timeout_delta": 0.0
+    },
+    "delayed_finished_at": "2026-12-16T06:31:44.690609+09:00",
+    "mysql_status_after_delay": {
+      "Com_select": 20904,
+      "Innodb_buffer_pool_read_requests": 745170,
+      "Innodb_buffer_pool_reads": 1204,
+      "Innodb_rows_read": 115355
+    },
+    "mysql_delayed_delta": {
+      "Com_select": 163,
+      "Innodb_buffer_pool_read_requests": 8733,
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_rows_read": 1400
+    },
+    "seat_redis_after_delay": {
+      "total_commands_processed": 386,
+      "instantaneous_ops_per_sec": 4,
+      "evicted_keys": 0,
+      "keyspace_hits": 27,
+      "keyspace_misses": 259,
+      "dbsize": 1
+    },
+    "latency_qdisc_remove_requested_at": "2026-12-16T06:31:44.948010+09:00",
+    "latency_qdisc_cleanup": {
+      "qdisc_after_cleanup": "qdisc noqueue 0: root refcnt 2",
+      "restored_to_noqueue": true
+    },
+    "recovered_cold": {
+      "burst": {
+        "request_count": 200,
+        "success_count": 200,
+        "error_count": 0,
+        "status_counts": {
+          "200": 200
+        },
+        "elapsed_seconds": 1.0952315796166658,
+        "throughput_rps": 182.60978200610373,
+        "latency_ms": {
+          "min": 711.2466171383858,
+          "mean": 862.1962304366753,
+          "p50": 856.4761588349938,
+          "p95": 1067.7574537694454,
+          "p99": 1076.6895730048418,
+          "max": 1085.9237778931856
+        },
+        "body_bytes": {
+          "min": 5498,
+          "max": 5498
+        },
+        "errors": []
+      },
+      "hikari_samples": [
+        {
+          "at": "2026-12-16T06:31:45.137760+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 5.0,
+            "hikaricp_connections_idle": 5.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:45.300694+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 1.0,
+            "hikaricp_connections_idle": 9.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:31:46.158543+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 1.0,
+            "hikaricp_connections_idle": 9.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        }
+      ],
+      "hikari_before": {
+        "hikaricp_connections_active": 5.0,
+        "hikaricp_connections_idle": 5.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_timeout_total": 0.0
+      },
+      "hikari_after": {
+        "hikaricp_connections_active": 1.0,
+        "hikaricp_connections_idle": 9.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_timeout_total": 0.0
+      },
+      "hikari_max_during_burst": {
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_active": 5.0,
+        "hikaricp_connections_timeout_total": 0.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_idle": 9.0,
+        "hikaricp_connections_min": 5.0
+      },
+      "pool_wait_observed": false,
+      "connection_timeout_delta": 0.0
+    },
+    "hikari_after_recovery": {
+      "hikaricp_connections_active": 1.0,
+      "hikaricp_connections_idle": 9.0,
+      "hikaricp_connections_max": 30.0,
+      "hikaricp_connections_min": 5.0,
+      "hikaricp_connections_pending": 0.0,
+      "hikaricp_connections_timeout_total": 0.0
+    },
+    "mysql_status_after_recovery": {
+      "Com_select": 20936,
+      "Innodb_buffer_pool_read_requests": 745765,
+      "Innodb_buffer_pool_reads": 1204,
+      "Innodb_rows_read": 115455
+    },
+    "database_seat_state": {
+      "total": 50,
+      "locked": 0,
+      "reserved": 0,
+      "available": 50
+    },
+    "projection_queue_after": 0,
+    "mysql_process_ping_after": "mysqld is alive"
+  },
+  "identity": {
+    "fixture_manifest": "/home/ubuntu/imticket-seat-cache-lab/k6/fixtures/20261215T213042.985840Z_seat-cache-fault_614d79f1/fixture-manifest.json",
+    "performance_time_id": 429,
+    "seat_count": 50
+  },
+  "pool_configuration": {
+    "maximum_pool_size": 30.0,
+    "minimum_idle": 5.0,
+    "connection_timeout_ms": 3000
+  },
+  "verdict": {
+    "qdisc_removed_and_default_restored": true,
+    "mysql_process_survived": true,
+    "baseline_burst_completed": true,
+    "delayed_burst_fully_recorded": true,
+    "recovery_burst_all_reads_valid": true,
+    "database_seats_unchanged": true,
+    "projection_queue_empty": true
+  },
+  "pool_observation": {
+    "baseline_pending_peak": 0.0,
+    "delayed_pending_peak": 0.0,
+    "baseline_timeout_delta": 0.0,
+    "delayed_timeout_delta": 0.0,
+    "pool_exhaustion_observed": false
+  },
+  "finished_at": "2026-12-16T06:31:46.750580+09:00",
+  "fixture_cleanup": "deleted-after-reconciliation"
+}

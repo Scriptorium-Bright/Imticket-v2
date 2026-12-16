@@ -1,5 +1,7 @@
 package org.example.ticket.notification.gateway;
 
+import org.example.ticket.notification.gateway.dto.EmailMessage;
+
 // 역할: Email 전송 adapter와 재시도 시 외부 멱등성 지원 여부를 추상화한다.
 public interface EmailGateway {
     // 논리 Email 요청을 provider에 제출하고 provider가 수락한 경우 식별자를 반환한다.

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "scenario": "F08-seat-redis-network-disconnect",
+  "project": "imticket-seat-cache",
+  "repeat": 3,
+  "mode": "WRITE_BACK",
+  "app_container": "f226c242b7c858e0fdb2c26ff413a7adb57ef9f1ec0fa81b1fec044a4742acdd",
+  "seat_redis_container": "7024419e7c5a4d0f2c76a214ff2f66d2b1729273180032d3b6a06ed359bee034",
+  "queue_redis_container": "cc21a47d9c3e460e771593c0d31f393a0bf4d7c89fea9936269b45023c8efa11",
+  "network": "imticket-seat-cache_default",
+  "network_aliases": [
+    "seat-redis",
+    "seat-redis"
+  ],
+  "results": {},
+  "identity": {
+    "performance_time_id": 304,
+    "seat_id": 522301,
+    "reservation_id": 25590
+  },
+  "database_before_fault": {
+    "seat_status": "LOCKED",
+    "reservation_status": "PENDING_PAYMENT",
+    "pending_projection_jobs": 0
+  },
+  "redis_process_ping_before": "PONG",
+  "queue_redis_ping_before": "PONG",
+  "map_before_fault": {
+    "success": true,
+    "seat_status": "LOCKED",
+    "observed_at": "2026-12-16T00:21:03.906760+09:00"
+  },
+  "prometheus_before_fault": [
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"filled\"} 6.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"invalidated\"} 3.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"miss\"} 6.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"read_fallback\"} 4.0"
+  ],
+  "fault_injected_at": "2026-12-16T00:21:03.929383+09:00",
+  "network_disconnected": true,
+  "redis_process_ping_during_partition": "PONG",
+  "queue_redis_ping_during_partition": "PONG",
+  "map_during_partition": {
+    "success": true,
+    "seat_status": "LOCKED",
+    "observed_at": "2026-12-16T00:21:04.565953+09:00"
+  },
+  "partition_probe_seconds": 0.6365703986957669,
+  "database_during_partition": {
+    "seat_status": "LOCKED",
+    "reservation_status": "PENDING_PAYMENT",
+    "pending_projection_jobs": 0
+  },
+  "prometheus_during_partition": [
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"filled\"} 6.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"invalidated\"} 3.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"miss\"} 6.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"read_fallback\"} 5.0"
+  ],
+  "network_reconnected_at": "2026-12-16T00:21:04.676505+09:00",
+  "map_after_reconnect": {
+    "success": true,
+    "seat_status": "LOCKED",
+    "observed_at": "2026-12-16T00:21:05.027405+09:00"
+  },
+  "queue_redis_ping_after": "PONG",
+  "database_after_recovery": {
+    "seat_status": "LOCKED",
+    "reservation_status": "PENDING_PAYMENT",
+    "pending_projection_jobs": 0
+  },
+  "projection_drain": {
+    "pending": 0,
+    "elapsed_seconds": 0.10338929574936628,
+    "observed_at": "2026-12-16T00:21:05.315140+09:00"
+  },
+  "prometheus_after_recovery": [
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"filled\"} 6.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"invalidated\"} 3.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"miss\"} 6.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"read_fallback\"} 6.0"
+  ],
+  "verdict": {
+    "redis_process_stayed_up": true,
+    "queue_redis_unaffected": true,
+    "partition_map_succeeded": true,
+    "partition_map_matches_ledger": true,
+    "reconnected_map_matches_ledger": true,
+    "reservation_survived": true,
+    "projection_queue_drained": true
+  },
+  "finished_at": "2026-12-16T00:21:05.435804+09:00",
+  "fixture_cleanup": "deleted-after-verified-recovery"
+}

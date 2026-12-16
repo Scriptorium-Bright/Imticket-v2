@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "fault": "F12_delayed_duplicate_writeback_transition_order",
+  "project": "imticket-seat-cache",
+  "mode": "WRITE_BACK",
+  "version": "v3",
+  "isolation": "TRANSACTION_READ_COMMITTED",
+  "repeat": 3,
+  "app_container_before_worker_restart": "587644dce5e48edc8fc04ec428d6af6712a695042ba1ccfd591a08c5c0154d84",
+  "mysql_container": "eff69e0ca7c6be9fd925ef456b576da60da6a38d60be0c9a35eb546efb39b949",
+  "started_at": "2026-12-16T08:55:03.144051+09:00",
+  "stages": {
+    "after_first_hold": {
+      "physical_seat": "AVAILABLE",
+      "payment_attempt_rows": 0,
+      "payment_order_status": null,
+      "pending_jobs_for_seat": 1,
+      "verified_attempt_rows": 0,
+      "confirmation_outbox_rows": 0,
+      "active_seat_links_for_seat": 1,
+      "expired_reservation_status": "PENDING_PAYMENT",
+      "active_reservations_for_seat": 1,
+      "confirmed_reservation_status": null,
+      "expired_reservations_for_seat": 0
+    },
+    "expiry_fixture_adjustment_at": "2026-12-16T08:55:04.728090+09:00",
+    "after_scheduler_expiration": {
+      "physical_seat": "AVAILABLE",
+      "payment_attempt_rows": 0,
+      "payment_order_status": null,
+      "pending_jobs_for_seat": 2,
+      "verified_attempt_rows": 0,
+      "confirmation_outbox_rows": 0,
+      "active_seat_links_for_seat": 0,
+      "expired_reservation_status": "EXPIRED",
+      "active_reservations_for_seat": 0,
+      "confirmed_reservation_status": null,
+      "expired_reservations_for_seat": 1
+    },
+    "after_second_hold": {
+      "physical_seat": "AVAILABLE",
+      "payment_attempt_rows": 0,
+      "payment_order_status": null,
+      "pending_jobs_for_seat": 3,
+      "verified_attempt_rows": 0,
+      "confirmation_outbox_rows": 0,
+      "active_seat_links_for_seat": 1,
+      "expired_reservation_status": "EXPIRED",
+      "active_reservations_for_seat": 1,
+      "confirmed_reservation_status": "PENDING_PAYMENT",
+      "expired_reservations_for_seat": 1
+    },
+    "payment_prepared": {
+      "provider": "FAKE",
+      "payment_order_id": 25445,
+      "provider_payment_id": "fake-imt-8c64978c-affb-49c7-b15a-01088d253eb9-e413a57b-e8e8-46c7-a74b-50b48b53a5dc"
+    },
+    "payment_verified": {
+      "paymentOrderId": 25445,
+      "paymentStatus": "APPLIED",
+      "reservationId": 25765,
+      "reservationStatus": "CONFIRMED",
+      "providerTransactionId": "fake-imt-8c64978c-affb-49c7-b15a-01088d253eb9-e413a57b-e8e8-46c7-a74b-50b48b53a5dc"
+    },
+    "before_reordered_replay": {
+      "physical_seat": "AVAILABLE",
+      "payment_attempt_rows": 1,
+      "payment_order_status": "APPLIED",
+      "pending_jobs_for_seat": 4,
+      "verified_attempt_rows": 1,
+      "confirmation_outbox_rows": 1,
+      "active_seat_links_for_seat": 1,
+      "expired_reservation_status": "EXPIRED",
+      "active_reservations_for_seat": 1,
+      "confirmed_reservation_status": "CONFIRMED",
+      "expired_reservations_for_seat": 1
+    },
+    "map_before_worker_replay": "RESERVED",
+    "after_duplicate_reorder_injection": {
+      "physical_seat": "AVAILABLE",
+      "payment_attempt_rows": 1,
+      "payment_order_status": "APPLIED",
+      "pending_jobs_for_seat": 8,
+      "verified_attempt_rows": 1,
+      "confirmation_outbox_rows": 1,
+      "active_seat_links_for_seat": 1,
+      "expired_reservation_status": "EXPIRED",
+      "active_reservations_for_seat": 1,
+      "confirmed_reservation_status": "CONFIRMED",
+      "expired_reservations_for_seat": 1
+    },
+    "map_before_worker_replay_after_injection": "RESERVED",
+    "map_after_worker_replay": "RESERVED"
+  },
+  "identity": {
+    "fixture_manifest": "/home/ubuntu/imticket-seat-cache-lab/k6/fixtures/20261215T235503.511507Z_seat-cache-fault_ac668c30/fixture-manifest.json",
+    "performance_time_id": 462,
+    "seat_id": 530201,
+    "expired_reservation_id": 25764,
+    "confirmed_reservation_id": 25765,
+    "payment_order_id": 25445
+  },
+  "job_order_injection": {
+    "original_jobs": [
+      {
+        "id": 23380,
+        "seat_ids": "530201",
+        "created_at": "2026-12-15 23:55:04.584687"
+      },
+      {
+        "id": 23381,
+        "seat_ids": "530201",
+        "created_at": "2026-12-15 23:55:04.933240"
+      },
+      {
+        "id": 23382,
+        "seat_ids": "530201",
+        "created_at": "2026-12-15 23:55:05.274037"
+      },
+      {
+        "id": 23383,
+        "seat_ids": "530201",
+        "created_at": "2026-12-15 23:55:05.566214"
+      }
+    ],
+    "jobs_before_worker_restart": [
+      {
+        "id": 23380,
+        "seat_ids": "530201",
+        "created_at": "2026-12-15 23:55:19.942850"
+      },
+      {
+        "id": 23381,
+        "seat_ids": "530201",
+        "created_at": "2026-12-15 23:55:18.946135"
+      },
+      {
+        "id": 23382,
+        "seat_ids": "530201",
+        "created_at": "2026-12-15 23:55:17.948791"
+      },
+      {
+        "id": 23383,
+        "seat_ids": "530201",
+        "created_at": "2026-12-15 23:55:16.951429"
+      },
+      {
+        "id": 23384,
+        "seat_ids": "530201",
+        "created_at": "2026-12-15 23:55:05.955498"
+      },
+      {
+        "id": 23385,
+        "seat_ids": "530201",
+        "created_at": "2026-12-15 23:55:05.955498"
+      },
+      {
+        "id": 23386,
+        "seat_ids": "530201",
+        "created_at": "2026-12-15 23:55:05.955498"
+      },
+      {
+        "id": 23387,
+        "seat_ids": "530201",
+        "created_at": "2026-12-15 23:55:05.955498"
+      }
+    ],
+    "job_ids_ascending": [
+      23380,
+      23381,
+      23382,
+      23383,
+      23384,
+      23385,
+      23386,
+      23387
+    ],
+    "created_at_descending_in_id_order": true,
+    "duplicate_rows_injected": 4
+  },
+  "worker_restart_requested_at": "2026-12-16T08:55:06.218474+09:00",
+  "worker_restart_elapsed_seconds": 23.11053586937487,
+  "worker_application_health": {
+    "ready": true,
+    "observed_at": "2026-12-16T08:55:29.758256+09:00",
+    "health": "UP"
+  },
+  "worker_enabled_at": "2026-12-16T08:55:29.758256+09:00",
+  "worker_drain_timeline": [
+    {
+      "observed_at": "2026-12-16T08:55:06.310038+09:00",
+      "elapsed_seconds": 0.0,
+      "pending_jobs": 8,
+      "physical_seat": "AVAILABLE",
+      "next_job_id": 23380,
+      "remaining_job_ids": [
+        23380,
+        23381,
+        23382,
+        23383,
+        23384,
+        23385,
+        23386,
+        23387
+      ],
+      "phase": "before-worker-restart"
+    },
+    {
+      "observed_at": "2026-12-16T08:55:26.070559+09:00",
+      "elapsed_seconds": 19.852081066928804,
+      "pending_jobs": 7,
+      "physical_seat": "RESERVED",
+      "next_job_id": 23381,
+      "remaining_job_ids": [
+        23381,
+        23382,
+        23383,
+        23384,
+        23385,
+        23386,
+        23387
+      ],
+      "phase": "worker-replay"
+    },
+    {
+      "observed_at": "2026-12-16T08:55:26.552294+09:00",
+      "elapsed_seconds": 20.333818085491657,
+      "pending_jobs": 6,
+      "physical_seat": "RESERVED",
+      "next_job_id": 23382,
+      "remaining_job_ids": [
+        23382,
+        23383,
+        23384,
+        23385,
+        23386,
+        23387
+      ],
+      "phase": "worker-replay"
+    },
+    {
+      "observed_at": "2026-12-16T08:55:27.028272+09:00",
+      "elapsed_seconds": 20.80979613494128,
+      "pending_jobs": 5,
+      "physical_seat": "RESERVED",
+      "next_job_id": 23383,
+      "remaining_job_ids": [
+        23383,
+        23384,
+        23385,
+        23386,
+        23387
+      ],
+      "phase": "worker-replay"
+    },
+    {
+      "observed_at": "2026-12-16T08:55:27.692804+09:00",
+      "elapsed_seconds": 21.474327225238085,
+      "pending_jobs": 4,
+      "physical_seat": "RESERVED",
+      "next_job_id": 23384,
+      "remaining_job_ids": [
+        23384,
+        23385,
+        23386,
+        23387
+      ],
+      "phase": "worker-replay"
+    },
+    {
+      "observed_at": "2026-12-16T08:55:28.198266+09:00",
+      "elapsed_seconds": 21.979790817014873,
+      "pending_jobs": 3,
+      "physical_seat": "RESERVED",
+      "next_job_id": 23385,
+      "remaining_job_ids": [
+        23385,
+        23386,
+        23387
+      ],
+      "phase": "worker-replay"
+    },
+    {
+      "observed_at": "2026-12-16T08:55:28.668052+09:00",
+      "elapsed_seconds": 22.44957504980266,
+      "pending_jobs": 2,
+      "physical_seat": "RESERVED",
+      "next_job_id": 23386,
+      "remaining_job_ids": [
+        23386,
+        23387
+      ],
+      "phase": "worker-replay"
+    },
+    {
+      "observed_at": "2026-12-16T08:55:29.140774+09:00",
+      "elapsed_seconds": 22.92231090925634,
+      "pending_jobs": 1,
+      "physical_seat": "RESERVED",
+      "next_job_id": 23387,
+      "remaining_job_ids": [
+        23387
+      ],
+      "phase": "worker-replay"
+    },
+    {
+      "observed_at": "2026-12-16T08:55:29.616246+09:00",
+      "elapsed_seconds": 23.39776843227446,
+      "pending_jobs": 0,
+      "physical_seat": "RESERVED",
+      "next_job_id": null,
+      "remaining_job_ids": [],
+      "phase": "worker-replay"
+    }
+  ],
+  "worker_drain_elapsed_seconds": 23.539787580259144,
+  "database_after_drain": {
+    "physical_seat": "RESERVED",
+    "payment_attempt_rows": 1,
+    "payment_order_status": "APPLIED",
+    "pending_jobs_for_seat": 0,
+    "verified_attempt_rows": 1,
+    "confirmation_outbox_rows": 1,
+    "active_seat_links_for_seat": 1,
+    "expired_reservation_status": "EXPIRED",
+    "active_reservations_for_seat": 1,
+    "confirmed_reservation_status": "CONFIRMED",
+    "expired_reservations_for_seat": 1
+  },
+  "verdict": {
+    "real_expiration_transition_created_release_job": true,
+    "same_seat_reheld_and_paid_once": true,
+    "transition_jobs_delayed_duplicated_and_timestamps_reversed": true,
+    "worker_drain_observed_each_single_job_batch": true,
+    "projection_and_map_converged_to_latest_ledger": true
+  },
+  "interpretation_limit": "The current projection job stores seat IDs only, without a requested status, generation, or sequence. All four original transition jobs were delayed until the latest CONFIRMED/APPLIED ledger existed, then four duplicate rows were added and created_at was made descending against ascending primary key. The worker selected one row at a time by ID and derived RESERVED from the current ledger. This verifies deduplicated current-ledger projection under delayed duplicate jobs; it does not prove safety for a future payload-bearing event queue or concurrent multi-worker execution. The expiry timestamp of only the disposable first reservation was moved into the past by SQL to invoke the real scheduled expiry path.",
+  "finished_at": "2026-12-16T08:55:30.795551+09:00",
+  "fixture_cleanup": "deleted-after-reconciliation"
+}

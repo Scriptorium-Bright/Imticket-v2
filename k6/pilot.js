@@ -27,6 +27,10 @@ export const options = {
 };
 
 export default function () {
+  const multiPerformance = config.performanceTimeIds.length > 1;
+  const performanceTimeId = config.performanceTimeIds[(exec.vu.idInTest - 1) % config.performanceTimeIds.length];
+  const fixtureConfig = multiPerformance ? {...config, performanceTimeId} : config;
+  if (multiPerformance) exec.vu.metrics.tags.performance_time_id = String(performanceTimeId);
   if (harnessTrace) harnessTrace('iteration.start');
   pilotMetrics.iterationStarted.add(1);
   if (exec.scenario.iterationInTest === 0) pilotMetrics.scenarioStart.add(exec.scenario.startTime);
@@ -37,7 +41,7 @@ export default function () {
   if (config.queue.enabled) {
     const transportPort = peakLoopbackPorts.length
       ? peakLoopbackPorts[(exec.vu.idInTest - 1) % peakLoopbackPorts.length] : null;
-    const route = transportPort ? {...config, baseUrl: `http://127.0.0.1:${transportPort}`} : config;
+    const route = transportPort ? {...fixtureConfig, baseUrl: `http://127.0.0.1:${transportPort}`} : fixtureConfig;
     const admission = waitForAdmission(route, token, random);
     if (admission.admitted) {
       try {
@@ -50,8 +54,8 @@ export default function () {
       const requestId = admission.requestId ? ` requestId=${admission.requestId}` : '';
       console.error(`Queue admission failed: ${admission.reason}${requestId}`);
     }
-  } else if (config.workloadModel === 'reselection') reselectionJourney(config, token, random);
-  else bookingJourney(config, token, (map) => selectWorkloadSeats(map, config.profile, random));
+  } else if (config.workloadModel === 'reselection') reselectionJourney(fixtureConfig, token, random);
+  else bookingJourney(fixtureConfig, token, (map) => selectWorkloadSeats(map, config.profile, random));
   if (harnessTrace) harnessTrace('iteration.return');
 }
 

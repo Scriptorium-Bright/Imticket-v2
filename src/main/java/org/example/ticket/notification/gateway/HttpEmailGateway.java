@@ -1,7 +1,8 @@
 package org.example.ticket.notification.gateway;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.micrometer.core.instrument.MeterRegistry;
+import org.example.ticket.notification.metrics.NotificationGatewayMetrics;
+import org.example.ticket.notification.gateway.dto.EmailMessage;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
@@ -16,7 +17,7 @@ public class HttpEmailGateway implements EmailGateway {
     private final boolean idempotencySupported;
 
     // URL·timeout·idempotency 계약으로 공통 HTTP client를 구성한다.
-    public HttpEmailGateway(ObjectMapper mapper, MeterRegistry metrics,
+    public HttpEmailGateway(ObjectMapper mapper, NotificationGatewayMetrics metrics,
                             @Value("${notification.email.http.url}") String endpoint,
                             @Value("${notification.email.http.connect-timeout-ms:2000}") long connectTimeoutMs,
                             @Value("${notification.email.http.timeout-ms:10000}") long requestTimeoutMs,

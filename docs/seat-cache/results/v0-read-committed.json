@@ -1,0 +1,179 @@
+[
+  {
+    "run_id": "20261215T170400.963526KST_seat-cache-normal_target-vu-80_reselection_run-01",
+    "performances": 1,
+    "starts_by_performance": {},
+    "valid": "passed",
+    "failed_checks": [],
+    "prometheus": "collected",
+    "starts": 80,
+    "dropped": 0,
+    "system_failures": 0,
+    "confirmed_bookings": 80,
+    "confirmed_seats": 121,
+    "duplicate_sales": 0,
+    "locked_after_workload": 0,
+    "write_back_drain": null,
+    "http_rps": 59.825225251496235,
+    "seat_map_ms": {
+      "count": 80,
+      "med": 119.6991775,
+      "p(95)": 354.189439,
+      "p(99)": 430.9750516599999
+    },
+    "observation_source": "20261215T080349922660878Z-baseline",
+    "window_start": "2026-12-15T17:04:01.541337+09:00",
+    "window_end": "2026-12-15T17:04:13.616612+09:00",
+    "mysql_inside_window": {
+      "sample_span_s": 9.8073890209198,
+      "delta": {
+        "Innodb_rows_read": 239493,
+        "Innodb_row_lock_time": 0,
+        "Innodb_os_log_written": 1618432,
+        "Com_update": 641,
+        "Innodb_data_written": 8859136,
+        "Innodb_buffer_pool_reads": 0,
+        "Innodb_rows_updated": 641,
+        "Innodb_buffer_pool_read_requests": 29434,
+        "Com_insert": 538,
+        "Innodb_row_lock_waits": 0,
+        "Com_select": 1812
+      },
+      "gauge_peaks": {
+        "Innodb_row_lock_current_waits": 0,
+        "Innodb_buffer_pool_pages_dirty": 610
+      }
+    },
+    "shared_disk_inside_window": {
+      "r/s": 0.9990909090909091,
+      "w/s": 418.6763636363637,
+      "rkB/s": 3.9963636363636366,
+      "wkB/s": 4615.226363636363,
+      "aqu-sz": 0.49090909090909096,
+      "%util": 23.904545454545453,
+      "r_await": 0.8180163785259327,
+      "w_await": 1.1684949972206782,
+      "device": "sda",
+      "samples": 11
+    },
+    "write_back_pending": {}
+  },
+  {
+    "run_id": "20261215T170427.673275KST_seat-cache-normal_target-vu-80_reselection_run-02",
+    "performances": 1,
+    "starts_by_performance": {},
+    "valid": "passed",
+    "failed_checks": [],
+    "prometheus": "collected",
+    "starts": 80,
+    "dropped": 0,
+    "system_failures": 0,
+    "confirmed_bookings": 80,
+    "confirmed_seats": 121,
+    "duplicate_sales": 0,
+    "locked_after_workload": 0,
+    "write_back_drain": null,
+    "http_rps": 61.97118428128308,
+    "seat_map_ms": {
+      "count": 80,
+      "med": 62.2988415,
+      "p(95)": 350.66490954999995,
+      "p(99)": 392.65704510999996
+    },
+    "observation_source": "20261215T080349922660878Z-baseline",
+    "window_start": "2026-12-15T17:04:27.977087+09:00",
+    "window_end": "2026-12-15T17:04:39.615372+09:00",
+    "mysql_inside_window": {
+      "sample_span_s": 9.727170944213867,
+      "delta": {
+        "Innodb_rows_read": 230805,
+        "Innodb_row_lock_time": 0,
+        "Innodb_os_log_written": 1482240,
+        "Com_update": 638,
+        "Innodb_data_written": 8705536,
+        "Innodb_buffer_pool_reads": 0,
+        "Innodb_rows_updated": 638,
+        "Innodb_buffer_pool_read_requests": 28280,
+        "Com_insert": 535,
+        "Innodb_row_lock_waits": 0,
+        "Com_select": 1813
+      },
+      "gauge_peaks": {
+        "Innodb_row_lock_current_waits": 0,
+        "Innodb_buffer_pool_pages_dirty": 609
+      }
+    },
+    "shared_disk_inside_window": {
+      "r/s": 1.0,
+      "w/s": 447.35636363636365,
+      "rkB/s": 4.0,
+      "wkB/s": 4907.063636363636,
+      "aqu-sz": 0.5636363636363636,
+      "%util": 23.3,
+      "r_await": 0.9090909090909091,
+      "w_await": 1.2547544768051502,
+      "device": "sda",
+      "samples": 11
+    },
+    "write_back_pending": {}
+  },
+  {
+    "run_id": "20261215T170456.788229KST_seat-cache-normal_target-vu-80_reselection_run-03",
+    "performances": 1,
+    "starts_by_performance": {},
+    "valid": "passed",
+    "failed_checks": [],
+    "prometheus": "collected",
+    "starts": 80,
+    "dropped": 0,
+    "system_failures": 0,
+    "confirmed_bookings": 80,
+    "confirmed_seats": 121,
+    "duplicate_sales": 0,
+    "locked_after_workload": 0,
+    "write_back_drain": null,
+    "http_rps": 63.06820465791412,
+    "seat_map_ms": {
+      "count": 80,
+      "med": 39.0557515,
+      "p(95)": 123.28992294999999,
+      "p(99)": 246.04651698
+    },
+    "observation_source": "20261215T080349922660878Z-baseline",
+    "window_start": "2026-12-15T17:04:57.159489+09:00",
+    "window_end": "2026-12-15T17:05:08.615189+09:00",
+    "mysql_inside_window": {
+      "sample_span_s": 9.537055015563965,
+      "delta": {
+        "Innodb_rows_read": 209598,
+        "Innodb_row_lock_time": 0,
+        "Innodb_os_log_written": 1574912,
+        "Com_update": 667,
+        "Innodb_data_written": 5911552,
+        "Innodb_buffer_pool_reads": 0,
+        "Innodb_rows_updated": 667,
+        "Innodb_buffer_pool_read_requests": 29882,
+        "Com_insert": 554,
+        "Innodb_row_lock_waits": 0,
+        "Com_select": 1885
+      },
+      "gauge_peaks": {
+        "Innodb_row_lock_current_waits": 0,
+        "Innodb_buffer_pool_pages_dirty": 692
+      }
+    },
+    "shared_disk_inside_window": {
+      "r/s": 1.1,
+      "w/s": 468.5,
+      "rkB/s": 4.4,
+      "wkB/s": 5621.6,
+      "aqu-sz": 0.549,
+      "%util": 25.09,
+      "r_await": 0.7272727272727273,
+      "w_await": 1.1676947705442904,
+      "device": "sda",
+      "samples": 10
+    },
+    "write_back_pending": {}
+  }
+]

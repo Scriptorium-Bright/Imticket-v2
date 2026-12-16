@@ -1,0 +1,29 @@
+{
+  "seat-cache-normal": {
+    "seatCount": 3000,
+    "targetUsers": 80,
+    "referenceAttemptors": 80,
+    "peakJourneyArrivalRate": 8,
+    "hotSeatRatio": 0.20,
+    "hotTrafficRatio": 0.35,
+    "seatSelectionRatio": [0.60, 0.30, 0.10]
+  },
+  "seat-cache-burst": {
+    "seatCount": 3000,
+    "targetUsers": 300,
+    "referenceAttemptors": 300,
+    "peakJourneyArrivalRate": 80,
+    "hotSeatRatio": 0.20,
+    "hotTrafficRatio": 0.65,
+    "seatSelectionRatio": [0.50, 0.35, 0.15]
+  },
+  "seat-cache-rerun-1000-1500": {
+    "seatCount": 1000,
+    "targetUsers": 1500,
+    "referenceAttemptors": 1500,
+    "peakJourneyArrivalRate": 100,
+    "hotSeatRatio": 0.20,
+    "hotTrafficRatio": 0.65,
+    "seatSelectionRatio": [0.50, 0.35, 0.15]
+  }
+}

@@ -526,6 +526,78 @@
 - **증거(로그·run_id·커밋·메트릭):** docs/notification/results/p6/follow-up/run37-20261206/k6-points.json.gz, SHA256SUMS, README.md
 - **남은 위험·다음 단계:** 재실행이 필요하면 새 전용 scratch를 만들고 3000 계정 준비와 P6 preflight부터 다시 수행; 기존 로컬 토큰 파일을 재사용한다고 가정하지 않음
 
+### [START] 2026-12-16 17:03:58 KST
+
+- 계획 읽기: [P6.md](P6.md)
+- 시작 상태: 진행 중
+- 원칙: 구현 내용과 수치는 실제 실행 후 `record`로 누적
+
+### [2026-12-16 17:15:04 KST] DTO·enum 구조 정리와 메트릭 책임 분리
+
+- **문제·요구사항 및 판단 이유:** 도메인 타입과 API 계약을 별도 패키지에서 찾을 수 있게 하고 서비스의 계측 책임을 줄인다.
+- **실제 변경 파일·코드·설정:** src/main/java의 constant, dto, repository/projection, metrics 및 분리된 서비스·컨트롤러·스케줄러; src/test/java의 testsupport fixture와 테스트 설정 파일
+- **어떻게 동작하는가(실행 흐름·트랜잭션):** 내부 enum·record·헬퍼를 전용 파일로 이동하고, 예약·알림·좌석 캐시 메트릭 호출을 기능별 metrics 컴포넌트로 이동했다. 기존 지표 이름과 태그를 유지했다.
+- **코드 읽기/이해 순서:** constant 패키지 → DTO·projection → 기능별 metrics → 해당 service/controller/worker 순으로 확인한다.
+- **검증 명령·조건:** 중첩 타입과 MeterRegistry 호출 정적 검색, 프로젝트 import 경로 확인, git diff --check. Gradle 테스트는 미실행.
+- **실행 결과·관측·해석:** 중첩 타입 선언이 운영·테스트 소스에서 검색되지 않았고, 운영 코드의 MeterRegistry 호출은 metrics 패키지에만 남았다. 프로젝트 import 정적 경로 확인과 diff 공백 검사는 문제 없이 끝났다. 테스트는 미실행.
+- **증거(로그·run_id·커밋·메트릭):** 정적 검색 결과: nested class/enum/record 0건, metrics 패키지 바깥의 MeterRegistry API 0건. git diff --check 출력 없음.
+- **남은 위험·다음 단계:** 기능 회귀 테스트는 사용자 요청에 따라 실행하지 않았다. P6 종료 판정과 기존 성능 기록은 변경하지 않았다.
+
+### [2026-12-16 17:15:16 KST] P6 실행 기록 검사 결과
+
+- **문제·요구사항 및 판단 이유:** 이번 구조 변경의 실제 확인 범위와 기존 P6 종료 기록을 기록 문서 규칙에 따라 확인한다.
+- **실제 변경 파일·코드·설정:** docs/imticket_notification_Phases_P0-P6_v2/docs/notification/P6_Exec.md
+- **어떻게 동작하는가(실행 흐름·트랜잭션):** phase_docs.py check P6가 시작 항목과 변경 기록 및 Gate 검토 여부를 확인했다.
+- **코드 읽기/이해 순서:** P6_Exec.md의 신규 DTO·enum 및 metrics 항목과 기존 Phase 판정을 함께 읽는다.
+- **검증 명령·조건:** python3 docs/imticket_notification_Phases_P0-P6_v2/docs/notification/scripts/phase_docs.py check P6
+- **실행 결과·관측·해석:** CHECK PASSED: record exists and gate was reviewed. 도구 출력은 Gate 검토 여부이며 테스트 통과를 의미하지 않는다. 기능 테스트는 미실행이다.
+- **증거(로그·run_id·커밋·메트릭):** P6: plan=yes started=True records=44 gate_review_needed=False
+- **남은 위험·다음 단계:** P6의 기존 개발 종료 및 미달 SLO 판정은 유지한다.
+
+### [2026-12-16 17:25:42 KST] 예약 phase metric 호출 컴파일 오류 수정
+
+- **문제·요구사항 및 판단 이유:** PR CI가 ReservationCreationService에 남은 예전 계측 메서드 호출로 compileJava에서 실패했다.
+- **실제 변경 파일·코드·설정:** src/main/java/org/example/ticket/reservation/service/ReservationCreationService.java; P6_Exec.md
+- **어떻게 동작하는가(실행 흐름·트랜잭션):** member_reference 구간 호출을 ReservationMetrics.measurePhase로 연결해 서비스에서 이동된 메트릭 API를 사용하도록 했다.
+- **코드 읽기/이해 순서:** ReservationCreationService.create의 phase 계측 호출과 reservation/metrics/ReservationMetrics.measurePhase를 확인한다.
+- **검증 명령·조건:** GitHub Actions PR #3 run 49752838293 로그에서 compileJava 실패를 확인했다. 수정 후 정적 검색을 수행하며 로컬 테스트는 미실행.
+- **실행 결과·관측·해석:** 실패 원인은 ReservationCreationService.java:79의 measurePhase 심볼 누락이다. metrics.measurePhase로 수정했고, CI 재실행은 수정 브랜치 push 후 확인한다.
+- **증거(로그·run_id·커밋·메트릭):** PR #3 commit d28c115a0ad155702bd95c607ce4edf946903a07, workflow run 49752838293
+- **남은 위험·다음 단계:** 수정 커밋을 push한 뒤 CI를 확인하고 병합 여부를 결정한다.
+
+### [2026-12-16 17:26:00 KST] P6 기록 검사 결과: CI 컴파일 수정
+
+- **문제·요구사항 및 판단 이유:** CI 실패 원인 및 수정 항목을 기록한 뒤 P6 실행 문서의 Gate 검토 상태를 확인했다.
+- **실제 변경 파일·코드·설정:** docs/imticket_notification_Phases_P0-P6_v2/docs/notification/P6_Exec.md
+- **어떻게 동작하는가(실행 흐름·트랜잭션):** phase_docs.py check P6가 시작 기록, 실행 기록, Gate 검토 여부를 확인했다.
+- **코드 읽기/이해 순서:** P6_Exec.md의 신규 수정 기록과 기존 종료 판정을 함께 확인한다.
+- **검증 명령·조건:** python3 docs/imticket_notification_Phases_P0-P6_v2/docs/notification/scripts/phase_docs.py check P6
+- **실행 결과·관측·해석:** CHECK PASSED: 기록이 있고 Gate 검토가 완료됐다. 이 검사는 CI 통과를 뜻하지 않으며 수정 브랜치 CI는 재실행 대기 중이다.
+- **증거(로그·run_id·커밋·메트릭):** P6: plan=yes started=True records=46 gate_review_needed=False
+- **남은 위험·다음 단계:** 수정 커밋 push 후 PR #3 CI 완료를 확인한다.
+
+### [2026-12-16 17:27:41 KST] Outbox 테스트의 외부 enum 참조 수정
+
+- **문제·요구사항 및 판단 이유:** PR CI의 compileTestJava에서 제거된 OutboxTransactions.Outcome 참조가 세 곳 발견됐다.
+- **실제 변경 파일·코드·설정:** src/test/java/org/example/ticket/notification/outbox/OutboxTransactionsTest.java; P6_Exec.md
+- **어떻게 동작하는가(실행 흐름·트랜잭션):** 테스트의 ACK와 TIMEOUT 값을 분리된 NotificationPublishOutcome enum으로 변경했다.
+- **코드 읽기/이해 순서:** OutboxTransactionsTest.finish 호출과 notification/constant/NotificationPublishOutcome을 확인한다.
+- **검증 명령·조건:** GitHub Actions PR #3 run 49753241757 로그에서 세 심볼 오류를 확인했다. 수정 후 정적 검색을 수행하고 로컬 테스트는 미실행.
+- **실행 결과·관측·해석:** 세 호출을 NotificationPublishOutcome.ACK/TIMEOUT으로 수정했다. CI 재실행은 커밋 push 후 확인한다.
+- **증거(로그·run_id·커밋·메트릭):** PR #3 commit 7023a3b328005f8ed8b698d89a4ec7401d8ad638, workflow run 49753241757
+- **남은 위험·다음 단계:** 수정 커밋을 push해 compileTestJava와 전체 CI를 다시 확인한다.
+
+### [2026-12-16 17:27:59 KST] P6 기록 검사 결과: 외부 enum 참조 수정
+
+- **문제·요구사항 및 판단 이유:** 컴파일 실패 수정 내역을 남긴 뒤 P6 실행 문서의 Gate 검토 상태를 확인했다.
+- **실제 변경 파일·코드·설정:** docs/imticket_notification_Phases_P0-P6_v2/docs/notification/P6_Exec.md
+- **어떻게 동작하는가(실행 흐름·트랜잭션):** phase_docs.py check P6가 시작 기록, 누적 기록, Gate 검토 여부를 확인했다.
+- **코드 읽기/이해 순서:** P6_Exec.md의 신규 실패·수정 기록과 기존 종료 판정을 확인한다.
+- **검증 명령·조건:** python3 docs/imticket_notification_Phases_P0-P6_v2/docs/notification/scripts/phase_docs.py check P6
+- **실행 결과·관측·해석:** CHECK PASSED: 기록과 Gate 검토가 확인됐다. 이 검사는 테스트 통과를 뜻하지 않으며 CI는 수정 push 후 재실행한다.
+- **증거(로그·run_id·커밋·메트릭):** P6: plan=yes started=True records=48 gate_review_needed=False
+- **남은 위험·다음 단계:** PR #3 CI를 다시 확인한다.
+
 
 ## Phase 판정
 

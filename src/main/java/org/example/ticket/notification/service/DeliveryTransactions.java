@@ -2,12 +2,13 @@ package org.example.ticket.notification.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.micrometer.core.instrument.MeterRegistry;
 import lombok.RequiredArgsConstructor;
 import org.example.ticket.notification.domain.NotificationDelivery;
-import org.example.ticket.notification.domain.NotificationDeliveryStatus;
+import org.example.ticket.notification.constant.NotificationDeliveryStatus;
 import org.example.ticket.notification.event.ReservationConfirmedEvent;
 import org.example.ticket.notification.repository.NotificationDeliveryRepository;
+import org.example.ticket.notification.service.dto.DeliveryClaim;
+import org.example.ticket.notification.metrics.NotificationDeliveryMetrics;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
@@ -19,7 +20,7 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.UUID;
 
-import static org.example.ticket.notification.domain.NotificationDeliveryStatus.*;
+import static org.example.ticket.notification.constant.NotificationDeliveryStatus.*;
 
 @Service
 @RequiredArgsConstructor
@@ -28,7 +29,7 @@ import static org.example.ticket.notification.domain.NotificationDeliveryStatus.
 public class DeliveryTransactions {
     private final NotificationDeliveryRepository repository;
     private final ObjectMapper mapper;
-    private final MeterRegistry metrics;
+    private final NotificationDeliveryMetrics metrics;
 
     @Value("${notification.email.delivery.lease}")
     private Duration lease;
@@ -36,21 +37,16 @@ public class DeliveryTransactions {
     @Value("${notification.email.delivery.max-attempts}")
     private int maxAttempts;
 
-    // 외부 호출을 DB transaction 밖에서 수행할 수 있게 영속 상태와 Lease 정보를 전달한다.
-    record Claim(Long id, String token, String recipient, Long contactRevision, ReservationConfirmedEvent event,
-                 int attempts, boolean deadLetter, boolean idempotentProvider) {}
-
     @Transactional(isolation = Isolation.READ_COMMITTED)
     // 중복 키 행을 잠그고 새 이벤트 저장 또는 기존 상태의 재전달 처리 후 발송 Lease를 만든다.
-    public Claim receive(ReservationConfirmedEvent event, String channel, String recipient,
+    public DeliveryClaim receive(ReservationConfirmedEvent event, String channel, String recipient,
                          Long contactRevision, boolean supportsIdempotency) {
-        var row = metrics.timer("notification.consumer.delivery.lookup", "channel", channel)
-                .record(() -> repository.lockByKey(event.eventId(), channel, recipient).orElse(null));
+        var row = metrics.deliveryLookup(channel,
+                () -> repository.lockByKey(event.eventId(), channel, recipient).orElse(null));
         if (row == null) {
             var pending = NotificationDelivery.pending(event.eventId(), channel, recipient);
             pending.attachPayload(serialize(event), supportsIdempotency, contactRevision);
-            metrics.timer("notification.consumer.delivery.insert", "channel", channel)
-                    .record(() -> repository.saveAndFlush(pending));
+            metrics.deliveryInsert(channel, () -> repository.saveAndFlush(pending));
             return claim(pending, event, Instant.now());
         }
         if (row.getEventPayload() != null || row.getStatus() == ACCEPTED || row.getStatus() == FAILED) {
@@ -68,7 +64,7 @@ public class DeliveryTransactions {
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     // 기한이 도래한 작업을 SKIP LOCKED로 선점하고 만료 PROCESSING을 idempotency 정책에 따라 복구한다.
-    public Claim claimDue(String channel, boolean supportsIdempotency) {
+    public DeliveryClaim claimDue(String channel, boolean supportsIdempotency) {
         Instant now = Instant.now();
         var row = repository.lockNextDue(channel, now).orElse(null);
         if (row == null) {
@@ -89,7 +85,7 @@ public class DeliveryTransactions {
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     // Lease 소유권과 event ID를 다시 확인한 뒤 Provider 수락 결과를 커밋한다.
-    public boolean markProviderAccepted(ReservationConfirmedEvent event, Claim claim, String providerMessageId) {
+    public boolean markProviderAccepted(ReservationConfirmedEvent event, DeliveryClaim claim, String providerMessageId) {
         var row = owned(claim);
         if (row == null || !row.getEventId().equals(event.eventId())) {
             return false;
@@ -100,7 +96,7 @@ public class DeliveryTransactions {
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     // 외부 결과가 모호한지와 최대 시도 횟수를 적용해 다음 상태를 저장한다.
-    public NotificationDeliveryStatus markFailure(Claim claim, boolean ambiguous, boolean retry,
+    public NotificationDeliveryStatus markFailure(DeliveryClaim claim, boolean ambiguous, boolean retry,
                                                   Instant retryAt, String failure) {
         var row = owned(claim);
         if (row == null) {
@@ -120,7 +116,7 @@ public class DeliveryTransactions {
 
     @Transactional(isolation = Isolation.READ_COMMITTED)
     // DLX publisher 결과가 ACK면 terminal row를 정리하고 실패면 재발행 시각을 예약한다.
-    public void finishDeadLetter(Claim claim, boolean accepted) {
+    public void finishDeadLetter(DeliveryClaim claim, boolean accepted) {
         var row = owned(claim);
         if (row != null && accepted) {
             row.finishDeadLetter();
@@ -130,14 +126,14 @@ public class DeliveryTransactions {
     }
 
     // 행을 잠그고 이전 작업자의 stale token 결과를 거부한다.
-    private NotificationDelivery owned(Claim claim) {
+    private NotificationDelivery owned(DeliveryClaim claim) {
         return repository.lockById(claim.id())
                 .filter(row -> Objects.equals(row.getLeaseToken(), claim.token()))
                 .orElse(null);
     }
 
     // 새 token과 lease를 발급하고 현재 시도 수·DLQ 상태를 consumer 작업 객체에 복사한다.
-    private Claim claim(NotificationDelivery row, ReservationConfirmedEvent event, Instant now) {
+    private DeliveryClaim claim(NotificationDelivery row, ReservationConfirmedEvent event, Instant now) {
         String token = UUID.randomUUID().toString();
         boolean deadLetter = Boolean.TRUE.equals(row.getDeadLetterPending());
         if (deadLetter) {
@@ -146,7 +142,7 @@ public class DeliveryTransactions {
             row.claimSend(token, now.plus(lease));
         }
         int attempts = row.getAttempts() == null ? 0 : row.getAttempts();
-        return new Claim(row.getId(), token, row.getRecipientId(), row.getContactRevision(), event, attempts, deadLetter,
+        return new DeliveryClaim(row.getId(), token, row.getRecipientId(), row.getContactRevision(), event, attempts, deadLetter,
                 Boolean.TRUE.equals(row.getIdempotentProvider()));
     }
 

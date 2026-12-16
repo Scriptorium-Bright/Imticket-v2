@@ -2,7 +2,7 @@ package org.example.ticket.notification.repository;
 
 import jakarta.persistence.LockModeType;
 import org.example.ticket.notification.domain.NotificationDelivery;
-import org.example.ticket.notification.domain.NotificationDeliveryStatus;
+import org.example.ticket.notification.constant.NotificationDeliveryStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;

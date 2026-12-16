@@ -1,0 +1,55 @@
+{
+  "scenario": "F05-duplicate-current-ledger-projection-jobs",
+  "staged_at": "2026-12-16T00:40:27.424473+09:00",
+  "identity": {
+    "fixture": "/home/ubuntu/imticket-seat-cache-lab/k6/fixtures/20261215T154025.625281Z_seat-cache-normal_9d8f9b1d/fixture-manifest.json",
+    "time_id": 313,
+    "seat_id": 522751,
+    "reservation_id": 25599,
+    "order_id": 25418
+  },
+  "initial_jobs": [
+    {
+      "id": 23277,
+      "seat_ids": "522751",
+      "created_at": "2026-12-15 15:40:26.790697"
+    },
+    {
+      "id": 23278,
+      "seat_ids": "522751",
+      "created_at": "2026-12-15 15:40:26.959721"
+    }
+  ],
+  "injected_jobs_before_worker_restart": [
+    {
+      "id": 23277,
+      "seat_ids": "522751",
+      "created_at": "2026-12-16 15:40:27.312096"
+    },
+    {
+      "id": 23278,
+      "seat_ids": "522751",
+      "created_at": "2026-12-14 15:40:27.315099"
+    },
+    {
+      "id": 23279,
+      "seat_ids": "522751",
+      "created_at": "2026-12-17 15:40:27.321545"
+    },
+    {
+      "id": 23280,
+      "seat_ids": "522751",
+      "created_at": "2026-12-13 15:40:27.321545"
+    }
+  ],
+  "jobs_before": 2,
+  "jobs_after_duplicate_injection": 4,
+  "job_id_order": [
+    23277,
+    23278,
+    23279,
+    23280
+  ],
+  "created_at_order_is_not_id_order": true,
+  "note": "Jobs contain seat IDs only; they do not carry a desired seat status or a generation/version."
+}

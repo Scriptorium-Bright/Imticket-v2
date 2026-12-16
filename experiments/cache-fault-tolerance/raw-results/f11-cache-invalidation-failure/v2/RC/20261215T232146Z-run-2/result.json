@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "fault": "F11_post_commit_seat_cache_script_failure",
+  "version": "v2",
+  "mode": "WRITE_THROUGH",
+  "isolation": "TRANSACTION_READ_COMMITTED",
+  "repeat": 2,
+  "cache_ttl_seconds": 20,
+  "app_container": "19684342dcb3dd9bdb471eb94dd59e49d766ccab7d6b75316977799305929634",
+  "seat_redis_container": "1580dd93857f4127c5c7952d87e5b7741564fcdc0930cc6386c28b3bee300ddc",
+  "started_at": "2026-12-16T08:21:46.978252+09:00",
+  "acl_before": "user default on nopass sanitize-payload ~* &* +@all",
+  "identity": {
+    "fixture_manifest": "/home/ubuntu/imticket-seat-cache-lab/k6/fixtures/20261215T232147.410891Z_seat-cache-fault_6f3c81b8/fixture-manifest.json",
+    "performance_time_id": 452,
+    "seat_id": 529701
+  },
+  "map_before_booking": {
+    "success": true,
+    "seat_status": "AVAILABLE",
+    "observed_at": "2026-12-16T08:21:47.714435+09:00"
+  },
+  "cache_before_booking": {
+    "exists": true,
+    "pttl_ms": 19729
+  },
+  "script_permissions_during_fault": {
+    "eval": "User default has no permissions to run the 'eval' command",
+    "evalsha": "User default has no permissions to run the 'evalsha' command"
+  },
+  "fault_injected_at": "2026-12-16T08:21:48.152141+09:00",
+  "first_booking": {
+    "reservation_id": 25752,
+    "http_success": true
+  },
+  "database_after_commit": {
+    "pending_jobs": 0,
+    "physical_seat": "LOCKED",
+    "active_seat_links": 1,
+    "active_reservations": 1
+  },
+  "cache_failure_counter_before_restore": {
+    "expected_outcome": "write_through_failure",
+    "before": 1.0,
+    "after": 2.0
+  },
+  "stale_map_during_fault": {
+    "success": true,
+    "seat_status": "AVAILABLE",
+    "observed_at": "2026-12-16T08:21:48.404425+09:00"
+  },
+  "cache_after_stale_read": {
+    "exists": true,
+    "pttl_ms": 19046
+  },
+  "stale_elapsed_seconds": 0.6615634597837925,
+  "competing_booking": {
+    "http_status": 409,
+    "body": {
+      "success": false,
+      "data": null,
+      "errorCode": "SEAT_UNAVAILABLE",
+      "message": "이미 선점되거나 판매된 좌석이 있습니다."
+    },
+    "idempotency_key": "f11-contended-3420ba69fe37435b968c774322217bfd"
+  },
+  "database_after_competing_booking": {
+    "pending_jobs": 0,
+    "physical_seat": "LOCKED",
+    "active_seat_links": 1,
+    "active_reservations": 1
+  },
+  "acl_after_restore": "user default on nopass sanitize-payload ~* &* +@all",
+  "script_permissions_after_restore": {
+    "eval": "OK",
+    "evalsha": "OK"
+  },
+  "acl_restored_at": "2026-12-16T08:21:49.039345+09:00",
+  "ttl_expired_at": "2026-12-16T08:22:07.790499+09:00",
+  "ttl_expiry_wait_seconds": 18.751154425553977,
+  "map_after_ttl": {
+    "success": true,
+    "seat_status": "LOCKED",
+    "observed_at": "2026-12-16T08:22:07.862424+09:00"
+  },
+  "projection_drain": {
+    "pending": 0,
+    "elapsed_seconds": 0.09475464560091496,
+    "observed_at": "2026-12-16T08:22:07.957214+09:00"
+  },
+  "database_after_recovery": {
+    "pending_jobs": 0,
+    "physical_seat": "LOCKED",
+    "active_seat_links": 1,
+    "active_reservations": 1
+  },
+  "map_after_worker_drain": {
+    "success": true,
+    "seat_status": "LOCKED",
+    "observed_at": "2026-12-16T08:22:08.102424+09:00"
+  },
+  "verdict": {
+    "first_booking_committed": true,
+    "cache_callback_failure_observed": true,
+    "stale_available_map_observed": true,
+    "cache_key_survived_until_ttl": true,
+    "competing_booking_rejected": true,
+    "no_duplicate_active_booking": true,
+    "map_converged_after_ttl": true,
+    "physical_projection_converged": true,
+    "jobs_drained": true,
+    "map_still_matches_after_drain": true,
+    "acl_restored": true
+  },
+  "finished_at": "2026-12-16T08:22:08.287660+09:00",
+  "fixture_cleanup": "deleted-after-ledger-cache-reconciliation",
+  "seat_redis_cleanup": "FLUSHDB; original maxmemory/policy unchanged"
+}

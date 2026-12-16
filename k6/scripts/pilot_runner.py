@@ -44,6 +44,11 @@ def plan(config, kind='pilot'):
 def execute_pilot(args):
     kind = getattr(args, 'kind', 'pilot')
     config_path, config = load_config(args.config, args.profile, args.users, allow_pending=args.plan, kind=kind)
+    performance_count = getattr(args, 'performances', 1)
+    if performance_count != 1 and (config.get('workloadAxis') != 'target-vus'
+                                   or config['warmup']['enabled'] or config['inventory']['mode'] != 'db'
+                                   or config['measurement']['vus'] % performance_count):
+        raise ValueError('Multi-performance Baseline needs DB audits, no warmup, and VUs divisible by performance count')
     if getattr(args, 'validate_seat_conflict', False):
         if kind != 'journey-smoke' or config['workloadModel'] != 'reselection':
             raise ValueError('Controlled conflict validation requires Reselection journey-smoke')
@@ -68,6 +73,7 @@ def execute_pilot(args):
     if repeat != 1 and kind != 'baseline':
         raise ValueError('--repeat is Baseline-only; no automatic repeat of Smoke/Pilot')
     preview = plan(config, kind)
+    preview['performance_count'] = performance_count
     if 'validationScenario' in config:
         preview['experiment_kind'] = 'reselection-validation'
         preview['validation_scenario'] = config['validationScenario']
@@ -138,19 +144,24 @@ def execute_one(args, config_path, config):
                 elif not os.environ.get('TEST_TOKENS_FILE'):
                     raise ValueError('Preissued mode requires TEST_TOKENS_FILE')
                 token_window(token_pool_from_env(), config, phase)
-                try:
-                    record(phase, 'fixture-preparation-start')
-                    fixture = builder.prepare(config['profile'], config['fixtureTemplate'], 30)
-                    fixtures.append(fixture)
-                    record(phase, 'fixture-preparation-end', manifest=str(fixture))
-                except (ValueError, OSError) as error:
-                    partial = getattr(error, 'fixture_manifest_path', None)
-                    if partial:
-                        fixtures.append(partial)
-                    raise
-                if len(fixtures) > 1 and read_json(fixtures[-1])['performance_time_id'] == read_json(fixtures[-2])['performance_time_id']:
-                    raise ValueError('Warm-up and measured Pilot must have different performanceTimeId values')
+                phase_fixtures = []
+                for _ in range(getattr(args, 'performances', 1)):
+                    try:
+                        record(phase, 'fixture-preparation-start')
+                        fixture = builder.prepare(config['profile'], config['fixtureTemplate'], 30)
+                        fixtures.append(fixture)
+                        phase_fixtures.append(fixture)
+                        record(phase, 'fixture-preparation-end', manifest=str(fixture))
+                    except (ValueError, OSError) as error:
+                        partial = getattr(error, 'fixture_manifest_path', None)
+                        if partial:
+                            fixtures.append(partial)
+                        raise
+                if len({read_json(path)['performance_time_id'] for path in fixtures}) != len(fixtures):
+                    raise ValueError('Prepared fixtures must have distinct performanceTimeId values')
+                fixture = phase_fixtures[0]
                 arguments = SimpleNamespace(kind=kind, phase=phase, profile=config['profile'], fixture=str(fixture),
+                                            extra_fixtures=phase_fixtures[1:],
                                             run_number=run_number, pilot_settings=config, config_path=config_path, warmup_run=warmup_ref,
                                             harness_diagnostic=getattr(args, 'harness_diagnostic', False))
                 claim = fixture.parent / 'measurement-claim.json'

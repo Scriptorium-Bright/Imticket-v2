@@ -1,0 +1,22 @@
+started_at_utc=2026-12-15T23:23:31.854939698Z
+mode=WRITE_BACK
+isolation=RC
+repeat=2
+seat_cache_ttl=20s
+NAME                               IMAGE                                     COMMAND                  SERVICE      CREATED          STATUS                    PORTS
+imticket-seat-cache-app-1          imticket-seat-cache-app:rerun-1000-1500   "java -jar /app/app.…"   app          40 seconds ago   Up 39 seconds             8080/tcp
+imticket-seat-cache-mailpit-1      axllent/mailpit:v1.27                     "/mailpit"               mailpit      50 seconds ago   Up 48 seconds (healthy)   1025/tcp, 1110/tcp, 8025/tcp
+imticket-seat-cache-mysql-1        mysql:8.4                                 "docker-entrypoint.s…"   mysql        50 seconds ago   Up 49 seconds (healthy)   3306/tcp, 33060/tcp
+imticket-seat-cache-nginx-1        nginx:stable-alpine                       "/docker-entrypoint.…"   nginx        40 seconds ago   Up 39 seconds             127.0.0.1:28080->80/tcp
+imticket-seat-cache-prometheus-1   prom/prometheus:v3.13.0                   "/bin/prometheus --c…"   prometheus   50 seconds ago   Up 42 seconds             127.0.0.1:29090->9090/tcp
+imticket-seat-cache-queue-1        imticket-seat-cache-queue                 "python server.py"       queue        50 seconds ago   Up 41 seconds (healthy)   8081/tcp
+imticket-seat-cache-queue2-1       imticket-seat-cache-queue2                "python server.py"       queue2       50 seconds ago   Up 40 seconds (healthy)   8081/tcp
+imticket-seat-cache-rabbitmq-1     rabbitmq:3.13-management                  "docker-entrypoint.s…"   rabbitmq     50 seconds ago   Up 48 seconds (healthy)   4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+imticket-seat-cache-redis-1        redis:7.4-alpine                          "docker-entrypoint.s…"   redis        50 seconds ago   Up 47 seconds (healthy)   6379/tcp
+imticket-seat-cache-seat-redis-1   redis:7.4-alpine                          "docker-entrypoint.s…"   seat-redis   50 seconds ago   Up 48 seconds (healthy)   6379/tcp
+app_image=sha256:d54d22da73f10dbb5115fe37aab4a480c35a02ad2f8bf92951b09a6bc6cf1e0e app_container=bf36354bc30798e5cc05f04a1dd4e2993fb6cfb48c22ca8cd6341f7b958afca9
+mysql_image=sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 mysql_container=6f7f3c803c762e73dce7dff77011a2eaf3f3bfa3ce678056143e76358f3d9863
+seat_redis_image=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe container=a8246183334ebc19a02cfd6da5692de72492fd5edd7b4062b8b6a43ce5b5ca89
+@@version	@@global.transaction_isolation	@@innodb_flush_log_at_trx_commit	@@sync_binlog
+8.4.13	REPEATABLE-READ	1	1
+finished_at_utc=2026-12-15T23:23:53.910232121Z

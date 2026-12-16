@@ -141,6 +141,34 @@
 - **증거(로그·run_id·커밋·메트릭):** results/p3/outbox/f05-http-recheck.json
 - **남은 위험·다음 단계:** P4 Consumer 장애 검증으로 이동
 
+### [START] 2026-12-15 15:48:11 KST
+
+- 계획 읽기: [P3.md](P3.md)
+- 시작 상태: 진행 중
+- 원칙: 구현 내용과 수치는 실제 실행 후 `record`로 누적
+
+### [2026-12-15 15:48:34 KST] Spring event 관측 경로 정리 계획
+
+- **문제·요구사항 및 판단 이유:** P3에서 Spring event 관측을 의도적으로 유지했으나 현재 production Spring listener는 없고 Outbox에 eventId와 도메인 필드가 영속화된다. 테스트 대사 기준을 commit된 Outbox로 옮기는 후속 결정을 기록한다.
+- **실제 변경 파일·코드·설정:** 변경 예정: PaymentCompletionService, NotificationOutboxRepository, ReservationConfirmationEventIntegrationTest, ReservationEmailBrokerE2ETest, NotificationQueueLoadExperimentTest, P3_Exec.md
+- **어떻게 동작하는가(실행 흐름·트랜잭션):** ReservationConfirmedEvent 생성과 OutboxWriter enqueue는 같은 결제 transaction에 유지하고 publishEvent만 제거한다. 통합/E2E 테스트는 예약별 Outbox row로 eventId와 이벤트 필드를 대사하며, 재전송 시 row에서 ReservationConfirmedEvent를 복원한다.
+- **코드 읽기/이해 순서:** PaymentCompletionService → OutboxWriter/NotificationOutbox → NotificationOutboxRepository → 관련 통합/E2E 테스트
+- **검증 명령·조건:** 설계 전 코드·문서·develop 파일 확인만 수행; 수정과 검증은 미실행.
+- **실행 결과·관측·해석:** 기존 P3 관측 결정은 후속 리팩터링으로 대체하기로 정함. 이 기록 시점에는 코드 변경 없음.
+- **증거(로그·run_id·커밋·메트릭):** P3_Exec.md의 2026-12-05 Outbox decision; PaymentCompletionService; NotificationOutboxRepository; 세 테스트의 기존 ApplicationEvents 사용
+- **남은 위험·다음 단계:** 구현 후 실제 변경과 요청된 범위의 미실행 테스트를 별도 기록하고 P3 history를 보존한다.
+
+### [2026-12-15 15:51:26 KST] Spring event 관측 경로 제거 및 Outbox 대사 전환
+
+- **문제·요구사항 및 판단 이유:** 현재 production Spring event listener가 없고, Outbox가 예매 확정 이벤트를 같은 DB transaction에 저장한다. P3의 기존 관측 결정을 후속 리팩터링으로 대체한다.
+- **실제 변경 파일·코드·설정:** PaymentCompletionService의 ApplicationEventPublisher 제거; NotificationOutboxRepository에 예약 ID 집합 조회 추가; 세 통합/E2E 테스트를 Outbox 대사로 변경; 이 기록 갱신
+- **어떻게 동작하는가(실행 흐름·트랜잭션):** 예매 확정에서 ReservationConfirmedEvent를 만들고 OutboxWriter에 enqueue하는 경로는 유지한다. Event replay E2E는 Outbox 필드로 동일 이벤트를 복원하며, 확인·중복·만료 테스트는 committed Outbox row를 기준으로 한다.
+- **코드 읽기/이해 순서:** PaymentCompletionService → OutboxWriter/NotificationOutbox → NotificationOutboxRepository → ReservationConfirmationEventIntegrationTest / ReservationEmailBrokerE2ETest / NotificationQueueLoadExperimentTest
+- **검증 명령·조건:** git diff --check 통과; src/main/java 및 src/test/java에서 ApplicationEventPublisher, publishEvent, Spring listener, ApplicationEvents 사용 검색 결과 없음. phase_docs.py check P3 통과(records=11). Gradle 테스트는 실행하지 않음.
+- **실행 결과·관측·해석:** 코드와 테스트를 Outbox 기준으로 바꿨다. 컴파일 및 테스트 결과는 미확인; 본 변경에서 런타임 회귀를 주장하지 않는다.
+- **증거(로그·run_id·커밋·메트릭):** 현재 작업 트리의 코드 diff와 phase_docs.py check P3 출력
+- **남은 위험·다음 단계:** 사용자가 테스트/검증을 요청할 때 세 변경 테스트를 실행하고 결과를 별도 기록한다.
+
 
 ## Phase 판정
 

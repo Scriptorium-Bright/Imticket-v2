@@ -2,8 +2,7 @@ package org.example.ticket.notification.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import io.micrometer.core.instrument.Counter;
-import io.micrometer.core.instrument.MeterRegistry;
+import org.example.ticket.notification.metrics.NotificationPublisherMetrics;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.core.Binding;
@@ -99,11 +98,9 @@ public class NotificationRabbitConfig {
 
     @Bean
     // unroutable Return을 계측하고 event ID와 broker 응답 정보를 오류 로그에 남긴다.
-    RabbitTemplateCustomizer notificationRabbitTemplateCustomizer(MeterRegistry meterRegistry) {
+    RabbitTemplateCustomizer notificationRabbitTemplateCustomizer(NotificationPublisherMetrics metrics) {
         return (RabbitTemplate rabbitTemplate) -> rabbitTemplate.setReturnsCallback(returned -> {
-            Counter.builder("notification.publisher.returned")
-                    .register(meterRegistry)
-                    .increment();
+            metrics.returned();
             Object eventId = returned.getMessage().getMessageProperties().getHeaders().get("eventId");
             log.error("Notification event returned by RabbitMQ: eventId={}, replyCode={}, replyText={}, routingKey={}",
                     eventId, returned.getReplyCode(), returned.getReplyText(), returned.getRoutingKey());

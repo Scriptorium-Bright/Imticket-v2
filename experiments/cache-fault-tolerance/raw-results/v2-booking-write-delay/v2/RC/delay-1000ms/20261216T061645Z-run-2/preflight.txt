@@ -1,0 +1,136 @@
+started_at_utc=2026-12-16T06:16:45.800396305Z
+mode=WRITE_THROUGH
+isolation=RC
+repeat=2
+delay_ms=1000
+NAME                               IMAGE                                     COMMAND                  SERVICE      CREATED          STATUS                    PORTS
+imticket-seat-cache-app-1          imticket-seat-cache-app:rerun-1000-1500   "java -jar /app/app.…"   app          42 seconds ago   Up 36 seconds             8080/tcp
+imticket-seat-cache-mailpit-1      axllent/mailpit:v1.27                     "/mailpit"               mailpit      50 seconds ago   Up 50 seconds (healthy)   1025/tcp, 1110/tcp, 8025/tcp
+imticket-seat-cache-mysql-1        mysql:8.4                                 "docker-entrypoint.s…"   mysql        50 seconds ago   Up 49 seconds (healthy)   3306/tcp, 33060/tcp
+imticket-seat-cache-nginx-1        nginx:stable-alpine                       "/docker-entrypoint.…"   nginx        42 seconds ago   Up 35 seconds             127.0.0.1:28080->80/tcp
+imticket-seat-cache-prometheus-1   prom/prometheus:v3.13.0                   "/bin/prometheus --c…"   prometheus   42 seconds ago   Up 35 seconds             127.0.0.1:29090->9090/tcp
+imticket-seat-cache-queue-1        imticket-seat-cache-queue                 "python server.py"       queue        50 seconds ago   Up 43 seconds (healthy)   8081/tcp
+imticket-seat-cache-queue2-1       imticket-seat-cache-queue2                "python server.py"       queue2       50 seconds ago   Up 43 seconds (healthy)   8081/tcp
+imticket-seat-cache-rabbitmq-1     rabbitmq:3.13-management                  "docker-entrypoint.s…"   rabbitmq     50 seconds ago   Up 49 seconds (healthy)   4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+imticket-seat-cache-redis-1        redis:7.4-alpine                          "docker-entrypoint.s…"   redis        50 seconds ago   Up 49 seconds (healthy)   6379/tcp
+imticket-seat-cache-seat-redis-1   redis:7.4-alpine                          "docker-entrypoint.s…"   seat-redis   42 seconds ago   Up 42 seconds (healthy)   6379/tcp
+app_image_id=sha256:bf9025edb25632041e68be65f528a5d3cdf18dc9bea047046146b6956c2f3951 app_container=e47aafbe4455d07a8398ccc1ed93d8addcd8e88816d9805f05d01e41bfd95eb6
+mysql_image_id=sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac mysql_container=f809ff700f0ba684be1f3ac06c00a8eb66ad07644e5d48fe32aefc074056cc56
+[
+    {
+        "Name": "imticket-seat-cache_default",
+        "Id": "c0a70429f33fa1d892c5c52b110e57c3ea5a1a40c9bdcb11137f541ec9b43917",
+        "Created": "2026-12-16T06:15:55.124199587Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.23.0.0/16",
+                    "Gateway": "172.23.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "8518bb974d9fa4a1ad70de0d87c3a2f7cfed61beb26eac0e4a432077fa2f9060",
+            "com.docker.compose.network": "default",
+            "com.docker.compose.project": "imticket-seat-cache",
+            "com.docker.compose.version": "5.8.1"
+        },
+        "Containers": {
+            "22df6de07915e0f66bbb926619f53fa889dbec9bbc56a17f82c259e226e65c9f": {
+                "Name": "imticket-seat-cache-queue2-1",
+                "EndpointID": "89d1c09f4e80580845c5ebb9ea84ff1aa29fb32732e09f17d4c82f93d5860585",
+                "MacAddress": "7a:20:b1:28:28:5e",
+                "IPv4Address": "172.23.0.6/16",
+                "IPv6Address": ""
+            },
+            "26683d600134c195010af976069cff4aa9689c915bd5918aa925b36b77094f7a": {
+                "Name": "imticket-seat-cache-queue-1",
+                "EndpointID": "e2aab1f8078aa2a426852833b6cdba0a08d0966016823cde5452874deb3dfb06",
+                "MacAddress": "5e:00:b6:48:e2:0c",
+                "IPv4Address": "172.23.0.7/16",
+                "IPv6Address": ""
+            },
+            "3001149d5bcdf31630042bf8077aa57e7ee7f0162fc0bca6b346b88ed2d72635": {
+                "Name": "imticket-seat-cache-nginx-1",
+                "EndpointID": "82273205b0aa7289cf420eba6b2d45380cdf2ba7ed7d944634f740c5e7169301",
+                "MacAddress": "9e:12:72:52:e6:e6",
+                "IPv4Address": "172.23.0.11/16",
+                "IPv6Address": ""
+            },
+            "413bd46220c78bb26308f52f7d23d966712f93d839cc905381fda4c71493d604": {
+                "Name": "imticket-seat-cache-seat-redis-1",
+                "EndpointID": "4ad407dfd208b64639222ae2c86f7532e2cc4971a848475521bcaf5e0a9fa2c9",
+                "MacAddress": "1a:f0:4c:c2:49:61",
+                "IPv4Address": "172.23.0.8/16",
+                "IPv6Address": ""
+            },
+            "9737081687cef08816f8320ec2b0ecb738210f391d54299a7155b969c44ec89b": {
+                "Name": "imticket-seat-cache-redis-1",
+                "EndpointID": "9397f0d48bde40e9ffde09328424d4daf2cf2552a5428f594d030ce1cd3eaf5c",
+                "MacAddress": "ee:08:2b:a0:ce:ed",
+                "IPv4Address": "172.23.0.5/16",
+                "IPv6Address": ""
+            },
+            "e47aafbe4455d07a8398ccc1ed93d8addcd8e88816d9805f05d01e41bfd95eb6": {
+                "Name": "imticket-seat-cache-app-1",
+                "EndpointID": "faa58cf73842f1fed305af7baf58ed5d26144b12b84acf806a5d4de8c97e73aa",
+                "MacAddress": "8e:37:c2:98:d6:50",
+                "IPv4Address": "172.23.0.9/16",
+                "IPv6Address": ""
+            },
+            "e9bbe2e46abb3b67dbf5ded52b0d571a63e519c951d216ca3fd7e64b862e2f74": {
+                "Name": "imticket-seat-cache-prometheus-1",
+                "EndpointID": "a006f932e61195319400bd133baeef60fc34de32f4c9571c6c0ca8dbe0cc0bea",
+                "MacAddress": "42:f0:22:0c:fa:79",
+                "IPv4Address": "172.23.0.10/16",
+                "IPv6Address": ""
+            },
+            "eed705bcded9fbd90aad6507337abeaa726a1c93fdbac0335b1ccd0e17ea5da9": {
+                "Name": "imticket-seat-cache-mailpit-1",
+                "EndpointID": "14373df7c548ad2c614b3512e7dec174dcbb5452b4472c6a4517fc8f2e54332f",
+                "MacAddress": "96:3b:b8:e1:dd:ec",
+                "IPv4Address": "172.23.0.2/16",
+                "IPv6Address": ""
+            },
+            "f478bb4a291e645ad4e71e989d2b291a3b1e8908e9703a6b0d5063cfd124d7cb": {
+                "Name": "imticket-seat-cache-rabbitmq-1",
+                "EndpointID": "20775be7e116e208b757cd11249c4eb0047b58140f8c9c924d43d190c7d11ca1",
+                "MacAddress": "3e:be:9d:f5:97:60",
+                "IPv4Address": "172.23.0.4/16",
+                "IPv6Address": ""
+            },
+            "f809ff700f0ba684be1f3ac06c00a8eb66ad07644e5d48fe32aefc074056cc56": {
+                "Name": "imticket-seat-cache-mysql-1",
+                "EndpointID": "a048b3fb76a76ea1af4692ed33699c2f0e2546b8ea4da8b0e8bdfbff64136a2d",
+                "MacAddress": "d6:7d:1b:55:76:80",
+                "IPv4Address": "172.23.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.23.0.0/16": {
+                        "IPsInUse": 13,
+                        "DynamicIPsAvailable": 65523
+                    }
+                }
+            }
+        }
+    }
+]
+5	READ-COMMITTED

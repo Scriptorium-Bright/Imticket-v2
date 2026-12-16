@@ -1,10 +1,12 @@
 package org.example.ticket.notification;
 
+import org.example.ticket.testsupport.ReservationFixture;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import org.example.ticket.member.domain.Member;
-import org.example.ticket.member.domain.MemberRole;
+import org.example.ticket.member.constant.MemberRole;
 import org.example.ticket.member.repository.MemberRepository;
-import org.example.ticket.notification.domain.NotificationDeliveryStatus;
+import org.example.ticket.notification.constant.NotificationDeliveryStatus;
 import org.example.ticket.notification.repository.NotificationDeliveryRepository;
 import org.example.ticket.payment.dto.PaymentPrepareRequest;
 import org.example.ticket.payment.dto.PaymentPrepareResponse;
@@ -19,9 +21,9 @@ import org.example.ticket.performance.domain.PerformanceTime;
 import org.example.ticket.performance.repository.PerformanceRepository;
 import org.example.ticket.performance.repository.PerformanceTimeRepository;
 import org.example.ticket.seat.domain.Seat;
-import org.example.ticket.seat.domain.SeatStatus;
+import org.example.ticket.seat.constant.SeatStatus;
 import org.example.ticket.seat.repository.SeatRepository;
-import org.example.ticket.venue.domain.SeatGrade;
+import org.example.ticket.venue.constant.SeatGrade;
 import org.example.ticket.venue.domain.VenueHall;
 import org.example.ticket.venue.repository.VenueHallRepository;
 import org.junit.jupiter.api.Test;
@@ -74,7 +76,7 @@ class ReservationHttpLatencyBrokerE2ETest {
     @Test
     // 3초 Fake Gateway 지연 중 결제 확인 응답이 발송 완료를 기다리지 않는지 측정한다.
     void payment_http_response_does_not_wait_for_three_second_email_gateway() {
-        Fixture fixture = createFixture();
+        ReservationFixture fixture = createFixture();
         ReservationResponse reservation = bookingService.preReserve(
                 fixture.member().getId(),
                 "notification-latency-reservation-" + UUID.randomUUID(),
@@ -117,7 +119,7 @@ class ReservationHttpLatencyBrokerE2ETest {
     }
 
     // HTTP 응답 분리 측정에 사용할 최소 회원·회차·좌석 데이터를 준비한다.
-    private Fixture createFixture() {
+    private ReservationFixture createFixture() {
         Member member = memberRepository.save(Member.builder()
                 .username("notification-latency-" + UUID.randomUUID())
                 .passwordHash("not-used-in-service-test")
@@ -143,9 +145,6 @@ class ReservationHttpLatencyBrokerE2ETest {
                 .price(10000)
                 .status(SeatStatus.AVAILABLE)
                 .build());
-        return new Fixture(member, time, seat);
-    }
-
-    private record Fixture(Member member, PerformanceTime performanceTime, Seat seat) {
+        return new ReservationFixture(member, time, seat);
     }
 }

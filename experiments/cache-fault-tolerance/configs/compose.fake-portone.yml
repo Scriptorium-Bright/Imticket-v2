@@ -1,0 +1,32 @@
+services:
+  fake-portone:
+    image: imticket-seat-cache-queue:latest
+    entrypoint: ["python", "/lab/fake_portone_server.py"]
+    command: ["serve"]
+    environment:
+      FAKE_PORTONE_DATA_DIR: /data
+      FAKE_PORTONE_ADMIN_TOKEN: ${FAKE_PORTONE_ADMIN_TOKEN:-lab-admin-only}
+      FAKE_PORTONE_API_SECRET: ${PORTONE_API_SECRET:-lab-portone-only}
+    ports:
+      - "127.0.0.1:${FAKE_PORTONE_PORT:-28181}:8080"
+    volumes:
+      - ./experiments/cache-fault-tolerance/fake-portone:/lab:ro
+      - fake-portone-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  app:
+    environment:
+      PAYMENT_GATEWAY_PROVIDER: portone
+      PORTONE_API_SECRET: ${PORTONE_API_SECRET:-lab-portone-only}
+      PORTONE_API_BASE_URL: http://fake-portone:8080
+      NOTIFICATION_OUTBOX_RELAY_ENABLED: ${F10_OUTBOX_RELAY_ENABLED:-false}
+    depends_on:
+      fake-portone:
+        condition: service_healthy
+
+volumes:
+  fake-portone-data:

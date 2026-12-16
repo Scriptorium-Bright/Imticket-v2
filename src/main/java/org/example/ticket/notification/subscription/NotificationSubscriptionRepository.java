@@ -1,5 +1,7 @@
 package org.example.ticket.notification.subscription;
 
+import org.example.ticket.notification.constant.NotificationSubscriptionType;
+
 import jakarta.persistence.LockModeType;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -18,7 +20,7 @@ public interface NotificationSubscriptionRepository extends JpaRepository<Notifi
             and s.performanceTimeId = :timeId and s.type = :type and s.leadMinutes = :leadMinutes
             """)
     // 회원·회차·타입·leadMinutes의 기존 구독을 잠가 변경 경쟁을 막는다.
-    Optional<NotificationSubscription> lockKey(Long memberId, Long timeId, NotificationSubscription.Type type,
+    Optional<NotificationSubscription> lockKey(Long memberId, Long timeId, NotificationSubscriptionType type,
                                                int leadMinutes);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
@@ -32,6 +34,6 @@ public interface NotificationSubscriptionRepository extends JpaRepository<Notifi
             and s.active = true and s.id > :afterId and s.activatedAt <= :subscribedBy order by s.id
             """)
     // 이벤트 시점 전에 활성화된 구독만 순서 있는 페이지로 잠근다.
-    List<NotificationSubscription> lockActivePage(Long timeId, NotificationSubscription.Type type, long afterId,
+    List<NotificationSubscription> lockActivePage(Long timeId, NotificationSubscriptionType type, long afterId,
                                                   Instant subscribedBy, Pageable page);
 }

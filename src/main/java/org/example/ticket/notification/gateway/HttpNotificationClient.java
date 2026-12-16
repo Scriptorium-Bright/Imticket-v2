@@ -1,9 +1,7 @@
 package org.example.ticket.notification.gateway;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.micrometer.core.instrument.Counter;
-import io.micrometer.core.instrument.MeterRegistry;
-import io.micrometer.core.instrument.Timer;
+import org.example.ticket.notification.metrics.NotificationGatewayMetrics;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,24 +17,24 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Map;
 
-import static org.example.ticket.notification.gateway.EmailGatewayFailure.Kind.*;
+import static org.example.ticket.notification.constant.EmailFailureKind.*;
 
 // 역할: Email·SMS HTTP adapter가 공유하는 timeout·오류·Retry-After 처리기다.
 final class HttpNotificationClient {
     private static final Logger log = LoggerFactory.getLogger(HttpNotificationClient.class);
 
     private final ObjectMapper objectMapper;
-    private final MeterRegistry meterRegistry;
+    private final NotificationGatewayMetrics metrics;
     private final URI endpoint;
     private final HttpClient httpClient;
     private final Duration requestTimeout;
     private final String metricPrefix;
 
     // HTTP endpoint와 연결·요청 timeout을 준비한다.
-    HttpNotificationClient(ObjectMapper objectMapper, MeterRegistry meterRegistry, String endpoint,
+    HttpNotificationClient(ObjectMapper objectMapper, NotificationGatewayMetrics metrics, String endpoint,
                            long connectTimeoutMs, long requestTimeoutMs, String metricPrefix) {
         this.objectMapper = objectMapper;
-        this.meterRegistry = meterRegistry;
+        this.metrics = metrics;
         this.endpoint = URI.create(endpoint);
         this.httpClient = HttpClient.newBuilder()
                 .connectTimeout(Duration.ofMillis(connectTimeoutMs))
@@ -47,7 +45,7 @@ final class HttpNotificationClient {
 
     // JSON 요청을 전송하고 HTTP code, Retry-After, timeout/응답 유실을 provider outcome으로 매핑한다.
     String send(String eventId, Map<String, String> message) {
-        Timer.Sample sample = Timer.start(meterRegistry);
+        long started = System.nanoTime();
         String outcome = "failed";
         try {
             byte[] payload = objectMapper.writeValueAsBytes(message);
@@ -71,10 +69,7 @@ final class HttpNotificationClient {
         } catch (IOException exception) {
             throw new EmailGatewayFailure(UNKNOWN, exception.getClass().getSimpleName(), null);
         } finally {
-            count(outcome);
-            sample.stop(Timer.builder(metricPrefix + ".duration")
-                    .tag("outcome", outcome)
-                    .register(meterRegistry));
+            metrics.httpRequest(metricPrefix, outcome, System.nanoTime() - started);
         }
     }
 
@@ -106,11 +101,4 @@ final class HttpNotificationClient {
         }
     }
 
-    // 요청 outcome별 저카디널리티 HTTP Gateway counter를 기록한다.
-    private void count(String outcome) {
-        Counter.builder(metricPrefix + ".requests")
-                .tag("outcome", outcome)
-                .register(meterRegistry)
-                .increment();
-    }
 }

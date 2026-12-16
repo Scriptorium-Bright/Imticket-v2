@@ -6,10 +6,14 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from vu_baseline_observations import analyze
+from vu_baseline_observations import analyze, epoch
 
 
 class TargetVUAcceptanceTests(unittest.TestCase):
+    def test_k6_nanosecond_point_timestamp(self):
+        self.assertEqual(epoch('2026-12-15T07:33:39.781436109Z'),
+                         epoch('2026-12-15T07:33:39.781436+00:00'))
+
     def analyze_outcome(self, outcome):
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)

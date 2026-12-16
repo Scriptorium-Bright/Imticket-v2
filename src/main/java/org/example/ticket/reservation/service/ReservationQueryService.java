@@ -7,6 +7,7 @@ import org.example.ticket.reservation.dto.ReservationDetailResponse;
 import org.example.ticket.reservation.repository.ReservationRepository;
 import org.example.ticket.reservation.repository.ReservedSeatRepository;
 import org.example.ticket.seat.dto.SeatResponse;
+import org.example.ticket.seat.cache.SeatWriteBack;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,6 +21,7 @@ public class ReservationQueryService {
 
     private final ReservationRepository reservationRepository;
     private final ReservedSeatRepository reservedSeatRepository;
+    private final SeatWriteBack writeBack;
 
     /** 예약 소유 회원인지 확인한 뒤 예약 좌석을 함께 조회해 상세 응답을 반환한다. */
     @Transactional(readOnly = true)
@@ -34,6 +36,6 @@ public class ReservationQueryService {
         }
 
         List<SeatResponse> seats = reservedSeatRepository.findSeatResponsesByReservationId(reservationId);
-        return ReservationDetailResponse.of(reservation, seats);
+        return ReservationDetailResponse.of(reservation, writeBack.display(seats));
     }
 }

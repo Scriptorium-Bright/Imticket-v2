@@ -1,0 +1,15 @@
+started_at_utc=2026-12-15T12:13:14.492579418Z
+project=imticket-seat-cache
+app_container=fac0e122923d199193e337b68b080142e5e05808c04c1f014eca1c93634ddba4
+app_image=sha256:cb474b8777c0eb4ef3a066a7a315b4c07de8d2ab795a70e96b5fc9a66c7c3efb app_created=2026-12-15T11:32:08.765217219Z
+container=ec76c43a2401 name=imticket-seat-cache-nginx-1 image=nginx:stable-alpine status=Up 40 minutes
+container=dbebe251a978 name=imticket-seat-cache-prometheus-1 image=prom/prometheus:v3.13.0 status=Up 40 minutes
+container=fac0e122923d name=imticket-seat-cache-app-1 image=imticket-seat-cache-app:rerun-1000-1500 status=Up 40 minutes
+container=a12417c3091e name=imticket-seat-cache-seat-redis-1 image=redis:7.4-alpine status=Up 41 minutes (healthy)
+container=901db89e6b98 name=imticket-seat-cache-queue-1 image=imticket-seat-cache-queue status=Up 3 hours (healthy)
+container=3d743e9d1616 name=imticket-seat-cache-queue2-1 image=imticket-seat-cache-queue2 status=Up 3 hours (healthy)
+container=cc21a47d9c3e name=imticket-seat-cache-redis-1 image=redis:7.4-alpine status=Up 3 hours (healthy)
+container=048e998baaaf name=imticket-seat-cache-rabbitmq-1 image=rabbitmq:3.13-management status=Up 3 hours (healthy)
+container=69abde07ee9a name=imticket-seat-cache-mysql-1 image=mysql:8.4 status=Up 3 hours (healthy)
+container=512122e150dc name=imticket-seat-cache-mailpit-1 image=axllent/mailpit:v1.27 status=Up 3 hours (healthy)
+finished_at_utc=2026-12-15T12:20:49.845758382Z

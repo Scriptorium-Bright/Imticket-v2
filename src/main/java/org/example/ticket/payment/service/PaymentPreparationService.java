@@ -1,5 +1,9 @@
 package org.example.ticket.payment.service;
 
+import org.example.ticket.reservation.constant.ReservationStatus;
+import org.example.ticket.payment.constant.PaymentAttemptStatus;
+import org.example.ticket.payment.constant.PaymentOrderStatus;
+
 import lombok.RequiredArgsConstructor;
 import org.example.ticket.common.exception.BusinessException;
 import org.example.ticket.member.domain.Member;

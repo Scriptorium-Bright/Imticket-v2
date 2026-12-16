@@ -1,0 +1,71 @@
+services:
+  mysql:
+    ports: !override []
+
+  app:
+    environment:
+      DB_POOL_MAX_SIZE: "30"
+      SEAT_CACHE_MODE: "OFF"
+      NOTIFICATION_ENABLED: "true"
+      PAYMENT_GATEWAY_PROVIDER: "fake"
+
+  queue:
+    build:
+      context: ./queue-service
+      dockerfile: Dockerfile.async
+    environment:
+      QUEUE_MAX_ACTIVE: "200"
+      QUEUE_ADMISSIONS_PER_SECOND: "300"
+      QUEUE_LEASE_MS: "120000"
+      QUEUE_GATE_ENABLED: "true"
+      QUEUE_REDIS_MAX_CONNECTIONS: "1024"
+
+  queue2:
+    build:
+      context: ./queue-service
+      dockerfile: Dockerfile.async
+    environment:
+      QUEUE_MAX_ACTIVE: "200"
+      QUEUE_ADMISSIONS_PER_SECOND: "300"
+      QUEUE_LEASE_MS: "120000"
+      QUEUE_GATE_ENABLED: "true"
+      QUEUE_REDIS_MAX_CONNECTIONS: "1024"
+
+  nginx:
+    ports: !override
+      - "127.0.0.1:38080:80"
+    environment:
+      SEAT_MAP_RPS: "300"
+      QUEUE_JOIN_RPS: "1000"
+      QUEUE_AUTH_DIRECTIVE: "auth_request /_queue/validate;"
+
+  prometheus:
+    ports: !override
+      - "127.0.0.1:39090:9090"
+
+  grafana:
+    ports: !override
+      - "127.0.0.1:33000:3000"
+
+  experiment-runner:
+    build:
+      context: .
+      dockerfile: experiments/queue-polling-vs-sse/v0/Dockerfile.runner
+    image: queue-polling-sse-runner:v0
+    container_name: queue-polling-sse-runner
+    network_mode: host
+    working_dir: /workspace
+    command: ["-c", "import time; time.sleep(2147483647)"]
+    cpus: 1.5
+    mem_limit: 2g
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+    environment:
+      BASE_URL: "http://127.0.0.1:38080"
+      PROMETHEUS_URL: "http://127.0.0.1:39090"
+      K6_DB_CONTAINER: "imticket-v2-mysql"
+    volumes:
+      - .:/workspace
+      - /var/run/docker.sock:/var/run/docker.sock

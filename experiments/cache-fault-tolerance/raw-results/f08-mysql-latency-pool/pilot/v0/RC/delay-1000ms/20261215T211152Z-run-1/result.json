@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "protocol_version": 1,
+  "fault": "F08_MySQL_egress_latency_and_Hikari_pool_pressure",
+  "project": "imticket-seat-cache",
+  "mode": "OFF",
+  "isolation": "TRANSACTION_READ_COMMITTED",
+  "repeat": 1,
+  "concurrency": 200,
+  "injected_egress_delay_ms": 1000,
+  "app_container": "ee5448c7f99f0b7595d2a98a2367b21205c892490c3e66abc41fadd74b241b0b",
+  "mysql_container": "8eda4c9517ecaee6182ac2f214af25c2bec098cbfe35ee680478a71a2788b169",
+  "mysql_network_endpoint": {
+    "network": "imticket-seat-cache_default",
+    "network_id": "fa443e12cfb05f37b734b5185dfb05e355227f48035d6126e63d78c996e5321a",
+    "bridge": "br-fa443e12cfb0",
+    "container_iflink": 2954,
+    "host_veth": "vethff2fe64",
+    "host_link": "<BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-fa443e12cfb0 state UP mode DEFAULT group default \\    link/ether 1a:bf:ac:a6:eb:04 brd ff:ff:ff:ff:ff:ff link-netnsid 8"
+  },
+  "qdisc_before": "qdisc noqueue 0: root refcnt 2",
+  "stages": {
+    "mysql_process_ping_before": "mysqld is alive",
+    "hikari_before": {
+      "hikaricp_connections_active": 0.0,
+      "hikaricp_connections_idle": 7.0,
+      "hikaricp_connections_max": 30.0,
+      "hikaricp_connections_min": 5.0,
+      "hikaricp_connections_pending": 0.0,
+      "hikaricp_connections_timeout_total": 0.0
+    },
+    "mysql_status_before": {
+      "Com_select": 179,
+      "Innodb_buffer_pool_read_requests": 49971,
+      "Innodb_buffer_pool_reads": 1174,
+      "Innodb_rows_read": 105
+    },
+    "baseline_cold": {
+      "burst": {
+        "request_count": 200,
+        "success_count": 200,
+        "error_count": 0,
+        "status_counts": {
+          "200": 200
+        },
+        "elapsed_seconds": 0.8445891197770834,
+        "throughput_rps": 236.80153499110548,
+        "latency_ms": {
+          "min": 135.99292561411858,
+          "mean": 515.7149912184104,
+          "p50": 507.20925349742174,
+          "p95": 777.493167668581,
+          "p99": 796.2131733074784,
+          "max": 814.0643304213881
+        },
+        "body_bytes": {
+          "min": 5498,
+          "max": 5498
+        },
+        "errors": []
+      },
+      "hikari_samples": [
+        {
+          "at": "2026-12-16T06:11:54.963704+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 0.0,
+            "hikaricp_connections_idle": 7.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:11:55.148262+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 0.0,
+            "hikaricp_connections_idle": 7.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        }
+      ],
+      "hikari_before": {
+        "hikaricp_connections_active": 0.0,
+        "hikaricp_connections_idle": 7.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_timeout_total": 0.0
+      },
+      "hikari_after": {
+        "hikaricp_connections_active": 0.0,
+        "hikaricp_connections_idle": 7.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_timeout_total": 0.0
+      },
+      "hikari_max_during_burst": {
+        "hikaricp_connections_active": 0.0,
+        "hikaricp_connections_timeout_total": 0.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_idle": 7.0,
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_max": 30.0
+      },
+      "pool_wait_observed": false,
+      "connection_timeout_delta": 0.0
+    },
+    "mysql_status_after_baseline": {
+      "Com_select": 415,
+      "Innodb_buffer_pool_read_requests": 81310,
+      "Innodb_buffer_pool_reads": 1174,
+      "Innodb_rows_read": 10105
+    },
+    "seat_redis_after_baseline": null,
+    "mysql_baseline_delta": {
+      "Innodb_buffer_pool_reads": 0,
+      "Innodb_rows_read": 10000,
+      "Innodb_buffer_pool_read_requests": 31339,
+      "Com_select": 236
+    },
+    "latency_qdisc_apply_started_at": "2026-12-16T06:11:55.913543+09:00"
+  },
+  "identity": {
+    "fixture_manifest": "/home/ubuntu/imticket-seat-cache-lab/k6/fixtures/20261215T211154.216225Z_seat-cache-fault_168dfc45/fixture-manifest.json",
+    "performance_time_id": 413,
+    "seat_count": 50
+  },
+  "pool_configuration": {
+    "maximum_pool_size": 30.0,
+    "minimum_idle": 5.0,
+    "connection_timeout_ms": 3000
+  },
+  "fatal_error": {
+    "type": "RuntimeError",
+    "message": "MySQL veth delay qdisc did not verify: qdisc netem 8011: root refcnt 5 limit 1000 delay 1s"
+  },
+  "fixture_cleanup": "retained-for-investigation",
+  "finished_at": "2026-12-16T06:11:55.946284+09:00"
+}

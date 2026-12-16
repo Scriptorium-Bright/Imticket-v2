@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "workloadAxis": "target-vus",
+  "profile": "seat-cache-rerun-1000-1500",
+  "fixtureTemplate": "config/fixture-template.json",
+  "randomSeed": 20261215,
+  "requestTimeout": "15s",
+  "auth": {
+    "mode": "automatic",
+    "tokenPoolSize": null,
+    "accountWorkers": 4,
+    "tokenValidityMarginSeconds": 60
+  },
+  "measurement": {
+    "executor": "per-vu-iterations",
+    "vus": 1500,
+    "iterations": 1,
+    "maxDuration": "15m",
+    "gracefulStop": "30s"
+  },
+  "warmup": {"enabled": false, "execution": null},
+  "prometheus": {
+    "job": "imticket-v2",
+    "application": "imticket-v2",
+    "scrapeIntervalSeconds": 5,
+    "stepSeconds": 5,
+    "rateWindow": "30s",
+    "contextBeforeSeconds": 30,
+    "contextAfterSeconds": 5,
+    "settleTimeoutSeconds": 30,
+    "queryTimeoutSeconds": 20
+  },
+  "validation": {
+    "journeyCountExact": true,
+    "warmupArrivalCountTolerance": {"absoluteIterations": 2, "relative": 0.05},
+    "minimumApiSamples": 1000
+  },
+  "inventory": {"mode": "db"},
+  "workloadModel": "reselection",
+  "smoke": {"executor": "per-vu-iterations", "vus": 1, "iterations": 1, "maxDuration": "90s", "gracefulStop": "30s"},
+  "reselection": {
+    "selectionPolicy": "preferred-region-then-other-then-all",
+    "thinkTime": {"enabled": false, "distribution": null, "duration": null, "min": null, "max": null},
+    "abandonment": {"enabled": false, "maxReselections": null, "maxDuration": null},
+    "safetyGuard": {"maxJourneyDuration": "10m"}
+  },
+  "queue": {
+    "enabled": true,
+    "maxActive": 200,
+    "admissionsPerSecond": 25,
+    "httpWorkers": 128,
+    "httpInstances": 2,
+    "pollIntervalSeconds": 1,
+    "pollJitterSeconds": 0.5,
+    "joinStartJitterSeconds": 10,
+    "maxWaitSeconds": 120
+  }
+}

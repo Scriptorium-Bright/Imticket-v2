@@ -258,7 +258,7 @@ def load_config(path, profile=None, users=None, allow_pending=False, kind='pilot
                   'gzipEnabled', 'concurrencyEnforcedBy'}
         if not isinstance(test, dict) or set(test) != fields:
             raise ValueError('admissionTest requires explicit user, concurrency, rate and enforcement fields')
-        integer(test['totalUsers'], 'admissionTest.totalUsers', 3000, 8000)
+        integer(test['totalUsers'], 'admissionTest.totalUsers', 2000, 8000)
         integer(test['maxConcurrentJourneys'], 'admissionTest.maxConcurrentJourneys', 1, 300)
         if not isinstance(test['gzipEnabled'], bool):
             raise ValueError('admissionTest.gzipEnabled must be an explicit boolean')
@@ -272,8 +272,8 @@ def load_config(path, profile=None, users=None, allow_pending=False, kind='pilot
         if test['admissionsPerSecond'] != test['nginxRateLimitPerSecond']:
             raise ValueError('Admission and Nginx rates must match for a paired X/Y condition')
         if users is not None:
-            if not re.fullmatch(r'[1-9]\d*', str(users)) or not 3000 <= int(users) <= 8000:
-                raise ValueError('--users for admission experiments must be an integer from 3000 through 8000')
+            if not re.fullmatch(r'[1-9]\d*', str(users)) or not 2000 <= int(users) <= 8000:
+                raise ValueError('--users for admission experiments must be an integer from 2000 through 8000')
             test['totalUsers'] = int(users)
             if config['workloadAxis'] == 'target-vus':
                 config['measurement']['vus'] = int(users)
@@ -300,8 +300,8 @@ def load_config(path, profile=None, users=None, allow_pending=False, kind='pilot
     if profile:
         config["profile"] = profile
     profiles = read_json(profiles_path())
-    if not isinstance(config["profile"], str) or config["profile"] not in profiles or profiles[config["profile"]]["seatCount"] not in {1000, 1500}:
-        raise ValueError("Select a configured 1000/1500-seat profile")
+    if not isinstance(config["profile"], str) or config["profile"] not in profiles or profiles[config["profile"]]["seatCount"] not in {1000, 1500, 3000}:
+        raise ValueError("Select a configured 1000/1500/3000-seat profile")
     profile_settings = profiles[config['profile']]
     integer(config["randomSeed"], "randomSeed", 0, 2**32 - 1)
     seconds(config["requestTimeout"], "requestTimeout")

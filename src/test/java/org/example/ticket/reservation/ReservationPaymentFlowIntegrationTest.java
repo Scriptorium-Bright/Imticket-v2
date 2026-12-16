@@ -1,12 +1,14 @@
 package org.example.ticket.reservation;
 
+import org.example.ticket.testsupport.ReservationFixture;
+
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Timer;
 import org.example.ticket.common.exception.BusinessException;
 import org.example.ticket.member.domain.Member;
-import org.example.ticket.member.domain.MemberRole;
+import org.example.ticket.member.constant.MemberRole;
 import org.example.ticket.member.repository.MemberRepository;
-import org.example.ticket.payment.domain.PaymentOrderStatus;
+import org.example.ticket.payment.constant.PaymentOrderStatus;
 import org.example.ticket.payment.dto.*;
 import org.example.ticket.payment.service.PaymentPreparationService;
 import org.example.ticket.payment.service.PaymentVerificationService;
@@ -14,7 +16,7 @@ import org.example.ticket.performance.domain.Performance;
 import org.example.ticket.performance.domain.PerformanceTime;
 import org.example.ticket.performance.repository.PerformanceRepository;
 import org.example.ticket.performance.repository.PerformanceTimeRepository;
-import org.example.ticket.reservation.domain.ReservationStatus;
+import org.example.ticket.reservation.constant.ReservationStatus;
 import org.example.ticket.reservation.dto.ReservationDetailResponse;
 import org.example.ticket.reservation.dto.ReservationRequest;
 import org.example.ticket.reservation.dto.ReservationResponse;
@@ -22,12 +24,12 @@ import org.example.ticket.reservation.repository.ReservationRepository;
 import org.example.ticket.reservation.service.ReservationBookingService;
 import org.example.ticket.reservation.service.ReservationQueryService;
 import org.example.ticket.seat.domain.Seat;
-import org.example.ticket.seat.domain.SeatStatus;
+import org.example.ticket.seat.constant.SeatStatus;
 import org.example.ticket.seat.dto.SeatSelectionRequest;
 import org.example.ticket.seat.dto.SeatSelectionSummaryResponse;
 import org.example.ticket.seat.repository.SeatRepository;
 import org.example.ticket.seat.service.SeatSelectionService;
-import org.example.ticket.venue.domain.SeatGrade;
+import org.example.ticket.venue.constant.SeatGrade;
 import org.example.ticket.venue.domain.VenueHall;
 import org.example.ticket.venue.repository.VenueHallRepository;
 import org.junit.jupiter.api.Test;
@@ -61,7 +63,7 @@ class ReservationPaymentFlowIntegrationTest {
 
     @Test
     void 선택한_좌석의_정보와_총액을_확인할_수_있다() {
-        Fixture fixture = createFixture();
+        ReservationFixture fixture = createFixture();
         Seat secondSeat = createSecondSeat(fixture);
 
         SeatSelectionSummaryResponse summary = seatSelectionService.summarize(
@@ -81,7 +83,7 @@ class ReservationPaymentFlowIntegrationTest {
 
     @Test
     void 동일_멱등키는_같은_예약을_반환하고_다른_사용자는_선점된_좌석을_예약할_수_없다() {
-        Fixture fixture = createFixture();
+        ReservationFixture fixture = createFixture();
         Member other = createMember();
 
         ReservationRequest request = new ReservationRequest(
@@ -126,7 +128,7 @@ class ReservationPaymentFlowIntegrationTest {
 
     @Test
     void 좌석을_선점하면_좌석_상태와_버전이_함께_증가한다() {
-        Fixture fixture = createFixture();
+        ReservationFixture fixture = createFixture();
         Timer transactionTimer = meterRegistry.find("reservation.creation.transaction")
                 .tag("outcome", "committed").timer();
         long committedTransactionsBefore = transactionTimer == null ? 0 : transactionTimer.count();
@@ -161,7 +163,7 @@ class ReservationPaymentFlowIntegrationTest {
 
     @Test
     void 여러_좌석을_선점하면_모든_좌석이_예약에_연결된다() {
-        Fixture fixture = createFixture();
+        ReservationFixture fixture = createFixture();
         Seat secondSeat = createSecondSeat(fixture);
 
         ReservationResponse reservation = bookingService.preReserve(
@@ -182,7 +184,7 @@ class ReservationPaymentFlowIntegrationTest {
 
     @Test
     void 여러_좌석_중_하나라도_이미_선점되었으면_예약_전체를_롤백한다() {
-        Fixture fixture = createFixture();
+        ReservationFixture fixture = createFixture();
         Seat availableSeat = createSecondSeat(fixture);
         bookingService.preReserve(
                 fixture.member().getId(),
@@ -209,7 +211,7 @@ class ReservationPaymentFlowIntegrationTest {
 
     @Test
     void 결제_승인_검증이_완료되면_예약과_좌석이_확정되고_예약_정보를_조회할_수_있다() {
-        Fixture fixture = createFixture();
+        ReservationFixture fixture = createFixture();
         ReservationResponse reservation = bookingService.preReserve(
                 fixture.member().getId(),
                 "reservation-" + UUID.randomUUID(),
@@ -241,7 +243,7 @@ class ReservationPaymentFlowIntegrationTest {
                 .isEqualTo(SeatStatus.RESERVED);
     }
 
-    private Fixture createFixture() {
+    private ReservationFixture createFixture() {
         Member member = createMember();
         VenueHall hall = venueHallRepository.save(VenueHall.builder()
                 .name("hall-" + UUID.randomUUID())
@@ -263,7 +265,7 @@ class ReservationPaymentFlowIntegrationTest {
                 .price(10000)
                 .status(SeatStatus.AVAILABLE)
                 .build());
-        return new Fixture(member, performanceTime, seat);
+        return new ReservationFixture(member, performanceTime, seat);
     }
 
     private Member createMember() {
@@ -274,11 +276,11 @@ class ReservationPaymentFlowIntegrationTest {
                 .build());
     }
 
-    private Seat createSecondSeat(Fixture fixture) {
+    private Seat createSecondSeat(ReservationFixture fixture) {
         return createSeat(fixture, 2);
     }
 
-    private Seat createSeat(Fixture fixture, int number) {
+    private Seat createSeat(ReservationFixture fixture, int number) {
         return seatRepository.save(Seat.builder()
                 .performanceTime(fixture.performanceTime())
                 .section("A")
@@ -288,8 +290,5 @@ class ReservationPaymentFlowIntegrationTest {
                 .price(10000)
                 .status(SeatStatus.AVAILABLE)
                 .build());
-    }
-
-    private record Fixture(Member member, PerformanceTime performanceTime, Seat seat) {
     }
 }

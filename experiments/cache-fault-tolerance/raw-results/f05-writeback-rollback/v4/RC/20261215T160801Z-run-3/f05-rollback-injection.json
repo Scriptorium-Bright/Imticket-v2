@@ -1,0 +1,15 @@
+{
+  "scenario": "F05-controlled-projection-transaction-rollback",
+  "trigger": "f05_force_projection_job_delete_failure",
+  "injected_at": "2026-12-16T01:08:22.044230+09:00",
+  "fault_boundary": "worker seat projection UPDATE completed in transaction; BEFORE DELETE trigger signals SQLSTATE 45000",
+  "pre_fault_database": {
+    "payment": "APPLIED",
+    "attempts": 1,
+    "seat_links": 1,
+    "reservation": "CONFIRMED",
+    "pending_jobs": 2,
+    "physical_seat": "AVAILABLE"
+  },
+  "trigger_exists": true
+}

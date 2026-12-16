@@ -1,0 +1,29 @@
+started_at_utc=2026-12-15T12:45:25.183070666Z
+mode=WRITE_BACK
+version=v3
+repeat=3
+NAME                               IMAGE                                     COMMAND                  SERVICE      CREATED          STATUS                           PORTS
+imticket-seat-cache-app-1          imticket-seat-cache-app:rerun-1000-1500   "java -jar /app/app.…"   app          37 seconds ago   Up 25 seconds                    8080/tcp
+imticket-seat-cache-mailpit-1      axllent/mailpit:v1.27                     "/mailpit"               mailpit      5 hours ago      Up 4 hours (healthy)             1025/tcp, 1110/tcp, 8025/tcp
+imticket-seat-cache-mysql-1        mysql:8.4                                 "docker-entrypoint.s…"   mysql        5 hours ago      Up 4 hours (healthy)             3306/tcp, 33060/tcp
+imticket-seat-cache-nginx-1        nginx:stable-alpine                       "/docker-entrypoint.…"   nginx        32 seconds ago   Up 24 seconds                    127.0.0.1:28080->80/tcp
+imticket-seat-cache-prometheus-1   prom/prometheus:v3.13.0                   "/bin/prometheus --c…"   prometheus   32 seconds ago   Up 25 seconds                    127.0.0.1:29090->9090/tcp
+imticket-seat-cache-queue-1        imticket-seat-cache-queue                 "python server.py"       queue        5 hours ago      Up 4 hours (healthy)             8081/tcp
+imticket-seat-cache-queue2-1       imticket-seat-cache-queue2                "python server.py"       queue2       5 hours ago      Up 4 hours (healthy)             8081/tcp
+imticket-seat-cache-rabbitmq-1     rabbitmq:3.13-management                  "docker-entrypoint.s…"   rabbitmq     5 hours ago      Up 4 hours (healthy)             4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+imticket-seat-cache-redis-1        redis:7.4-alpine                          "docker-entrypoint.s…"   redis        5 hours ago      Up 4 hours (healthy)             6379/tcp
+imticket-seat-cache-seat-redis-1   redis:7.4-alpine                          "docker-entrypoint.s…"   seat-redis   38 seconds ago   Up 1 second (health: starting)   6379/tcp
+app_image_id=sha256:cb474b8777c0eb4ef3a066a7a315b4c07de8d2ab795a70e96b5fc9a66c7c3efb app_container=7627e7a25bf217a5901304b2a7396cffb2b67291b831dbe47387a02c570e4d14
+seat_redis_image_id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe seat_redis_container=85c395e9147b7de97c6c1f45bcf4c856c6c66573367179762a7a0dcbda69b13d
+mysql  Ver 8.4.13 for Linux on aarch64 (MySQL Community Server - GPL)
+appendonly
+no
+appendfsync
+everysec
+maxmemory
+134217728
+save
+
+maxmemory-policy
+allkeys-lru
+finished_at_utc=2026-12-15T12:45:28.725908660Z

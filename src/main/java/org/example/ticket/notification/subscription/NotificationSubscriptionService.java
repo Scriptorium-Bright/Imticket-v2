@@ -1,5 +1,7 @@
 package org.example.ticket.notification.subscription;
 
+import org.example.ticket.notification.constant.NotificationSubscriptionType;
+
 import lombok.RequiredArgsConstructor;
 import org.example.ticket.common.exception.BusinessException;
 import org.example.ticket.performance.domain.PerformanceTime;
@@ -27,7 +29,7 @@ class NotificationSubscriptionService {
 
     @Transactional
     // 지원하는 offset과 회차를 확인한 뒤 구독 generation 및 필요 schedule을 갱신한다.
-    public void update(Long memberId, Long timeId, NotificationSubscription.Type type, int leadMinutes, boolean active) {
+    public void update(Long memberId, Long timeId, NotificationSubscriptionType type, int leadMinutes, boolean active) {
         validateLead(type, leadMinutes);
         var time = loadTime(timeId);
         Instant now = Instant.now();
@@ -42,7 +44,7 @@ class NotificationSubscriptionService {
         }
         subscription.setActive(active, now);
         subscriptions.save(subscription);
-        if (type == NotificationSubscription.Type.SALE_OPENING) {
+        if (type == NotificationSubscriptionType.SALE_OPENING) {
             replaceSchedule(subscription, time, now);
         }
     }
@@ -62,7 +64,7 @@ class NotificationSubscriptionService {
         time.rescheduleSale(opensAt);
         long afterId = 0;
         while (true) {
-            var page = subscriptions.lockActivePage(timeId, NotificationSubscription.Type.SALE_OPENING, afterId, now, PAGE);
+            var page = subscriptions.lockActivePage(timeId, NotificationSubscriptionType.SALE_OPENING, afterId, now, PAGE);
             for (var subscription : page) {
                 replaceSchedule(subscription, time, now);
                 afterId = subscription.getId();
@@ -88,9 +90,9 @@ class NotificationSubscriptionService {
     }
 
     // 알림 타입이 허용된 시간 offset만 사용하는지 검증한다.
-    private void validateLead(NotificationSubscription.Type type, int leadMinutes) {
-        if (type == NotificationSubscription.Type.SEATS_RELEASED && leadMinutes != 0
-                || type == NotificationSubscription.Type.SALE_OPENING && !SALE_LEAD_MINUTES.contains(leadMinutes)) {
+    private void validateLead(NotificationSubscriptionType type, int leadMinutes) {
+        if (type == NotificationSubscriptionType.SEATS_RELEASED && leadMinutes != 0
+                || type == NotificationSubscriptionType.SALE_OPENING && !SALE_LEAD_MINUTES.contains(leadMinutes)) {
             throw new BusinessException(HttpStatus.BAD_REQUEST, "INVALID_NOTIFICATION_LEAD_TIME", "지원하는 알림 시점을 입력해 주세요.");
         }
     }

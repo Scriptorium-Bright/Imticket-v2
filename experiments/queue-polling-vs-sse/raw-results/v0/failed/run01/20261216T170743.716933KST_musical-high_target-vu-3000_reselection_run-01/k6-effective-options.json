@@ -1,0 +1,201 @@
+{
+  "paused": null,
+  "vus": null,
+  "duration": null,
+  "iterations": null,
+  "stages": null,
+  "scenarios": {
+    "baseline": {
+      "executor": "per-vu-iterations",
+      "startTime": null,
+      "gracefulStop": "30s",
+      "env": null,
+      "exec": null,
+      "tags": null,
+      "vus": 3000,
+      "iterations": 1,
+      "maxDuration": "15m0s"
+    }
+  },
+  "executionSegment": null,
+  "executionSegmentSequence": null,
+  "noSetup": null,
+  "setupTimeout": null,
+  "noTeardown": null,
+  "teardownTimeout": null,
+  "rps": null,
+  "dns": {
+    "ttl": null,
+    "select": null,
+    "policy": null
+  },
+  "maxRedirects": null,
+  "userAgent": null,
+  "batch": null,
+  "batchPerHost": null,
+  "httpDebug": null,
+  "insecureSkipTLSVerify": null,
+  "tlsCipherSuites": null,
+  "tlsVersion": null,
+  "tlsAuth": null,
+  "throw": null,
+  "thresholds": {
+    "api_business_failures{api:payment-prepare}": [
+      "count>=0"
+    ],
+    "api_business_failures{api:payment-verify}": [
+      "count>=0"
+    ],
+    "api_business_failures{api:pre-reserve}": [
+      "count>=0"
+    ],
+    "api_business_failures{api:reservation-detail}": [
+      "count>=0"
+    ],
+    "api_business_failures{api:seat-map}": [
+      "count>=0"
+    ],
+    "api_business_failures{api:selection-summary}": [
+      "count>=0"
+    ],
+    "api_system_failures{api:payment-prepare}": [
+      "count>=0"
+    ],
+    "api_system_failures{api:payment-verify}": [
+      "count>=0"
+    ],
+    "api_system_failures{api:pre-reserve}": [
+      "count>=0"
+    ],
+    "api_system_failures{api:reservation-detail}": [
+      "count>=0"
+    ],
+    "api_system_failures{api:seat-map}": [
+      "count>=0"
+    ],
+    "api_system_failures{api:selection-summary}": [
+      "count>=0"
+    ],
+    "booking_journey_guard_stopped": [
+      "count==0"
+    ],
+    "checks{api:payment-prepare}": [
+      "rate>=0"
+    ],
+    "checks{api:payment-verify}": [
+      "rate>=0"
+    ],
+    "checks{api:pre-reserve}": [
+      "rate>=0"
+    ],
+    "checks{api:reservation-detail}": [
+      "rate>=0"
+    ],
+    "checks{api:seat-map}": [
+      "rate>=0"
+    ],
+    "checks{api:selection-summary}": [
+      "rate>=0"
+    ],
+    "dropped_iterations": [
+      "count==0"
+    ],
+    "http_attempted{api:payment-prepare}": [
+      "count>=0"
+    ],
+    "http_attempted{api:payment-verify}": [
+      "count>=0"
+    ],
+    "http_attempted{api:pre-reserve}": [
+      "count>=0"
+    ],
+    "http_attempted{api:reservation-detail}": [
+      "count>=0"
+    ],
+    "http_attempted{api:seat-map}": [
+      "count>=0"
+    ],
+    "http_attempted{api:selection-summary}": [
+      "count>=0"
+    ],
+    "http_completed{api:payment-prepare}": [
+      "count>=0"
+    ],
+    "http_completed{api:payment-verify}": [
+      "count>=0"
+    ],
+    "http_completed{api:pre-reserve}": [
+      "count>=0"
+    ],
+    "http_completed{api:reservation-detail}": [
+      "count>=0"
+    ],
+    "http_completed{api:seat-map}": [
+      "count>=0"
+    ],
+    "http_completed{api:selection-summary}": [
+      "count>=0"
+    ],
+    "http_req_duration{api:payment-prepare}": [
+      "p(99)>=0"
+    ],
+    "http_req_duration{api:payment-verify}": [
+      "p(99)>=0"
+    ],
+    "http_req_duration{api:pre-reserve}": [
+      "p(99)>=0"
+    ],
+    "http_req_duration{api:reservation-detail}": [
+      "p(99)>=0"
+    ],
+    "http_req_duration{api:seat-map}": [
+      "p(99)>=0"
+    ],
+    "http_req_duration{api:selection-summary}": [
+      "p(99)>=0"
+    ],
+    "iteration_duration{scenario:baseline}": [
+      "p(99)>=0"
+    ],
+    "system_failures": [
+      "count>=0"
+    ]
+  },
+  "blacklistIPs": null,
+  "blockHostnames": null,
+  "hosts": null,
+  "noConnectionReuse": null,
+  "noVUConnectionReuse": null,
+  "minIterationDuration": null,
+  "ext": null,
+  "summaryTrendStats": [
+    "count",
+    "avg",
+    "min",
+    "med",
+    "p(95)",
+    "p(99)",
+    "max"
+  ],
+  "summaryTimeUnit": "ms",
+  "systemTags": [
+    "check",
+    "error",
+    "error_code",
+    "expected_response",
+    "group",
+    "method",
+    "name",
+    "scenario",
+    "status"
+  ],
+  "tags": {
+    "phase": "baseline",
+    "profile": "musical-high",
+    "run_id": "20261216T170743.716933KST_musical-high_target-vu-3000_reselection_run-01",
+    "workload_model": "reselection"
+  },
+  "metricSamplesBufferSize": null,
+  "noCookiesReset": null,
+  "discardResponseBodies": null
+}

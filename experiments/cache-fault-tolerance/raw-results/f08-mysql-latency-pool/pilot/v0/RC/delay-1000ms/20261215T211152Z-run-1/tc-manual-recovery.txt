@@ -1,0 +1,4 @@
+cause=runner expected 1000ms but tc rendered 1s
+interface=vethff2fe64
+qdisc_before_manual_cleanup=qdisc netem 8011: root refcnt 5 limit 1000 delay 1s
+qdisc_after_manual_cleanup=qdisc noqueue 0: root refcnt 2

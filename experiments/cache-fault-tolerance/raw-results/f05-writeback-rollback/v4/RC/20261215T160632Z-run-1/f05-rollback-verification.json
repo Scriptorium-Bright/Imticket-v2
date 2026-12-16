@@ -1,0 +1,15 @@
+{
+  "scenario": "F05-controlled-projection-transaction-rollback",
+  "atomic_rollback_observed": true,
+  "trigger_removed": true,
+  "final_database": {
+    "payment": "APPLIED",
+    "pending": 0,
+    "attempts": 1,
+    "reservation": "CONFIRMED",
+    "physical_seat": "RESERVED"
+  },
+  "final_map": "RESERVED",
+  "recovered_after_fault_removed": true,
+  "interpretation_limit": "A SQL failure before transaction commit was injected; SIGKILL, connection loss after COMMIT, and ambiguous commit acknowledgement remain untested."
+}

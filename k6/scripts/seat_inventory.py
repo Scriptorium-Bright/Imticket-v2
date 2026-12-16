@@ -2,6 +2,7 @@
 import json
 import re
 import subprocess
+import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -119,3 +120,58 @@ def collect_inventory(run_dir, manifest, base_url, token, mode):
     observation['note'] = 'After k6 exit, before fixture cleanup. API and DB observations have separate instants; API status counts alone cannot verify oversell.'
     write_json(run_dir / 'seat-inventory.json', observation)
     return observation
+
+
+def collect_performance_inventories(run_dir, fixtures, base_url, token, mode):
+    if len(fixtures) == 1:
+        return collect_inventory(run_dir, fixtures[0][1], base_url, token, mode)
+
+    observations = {}
+    for manifest_path, manifest in fixtures:
+        time_id = str(manifest['performance_time_id'])
+        directory = run_dir / 'performances' / time_id
+        directory.mkdir(parents=True)
+        write_json(directory / 'fixture-manifest.json', manifest)
+        write_json(directory / 'fixture-initial-seats.json', read_json(manifest_path.parent / 'initial-seats.json'))
+        observations[time_id] = collect_inventory(directory, manifest, base_url, token, mode)
+
+    statuses = {item['status'] for item in observations.values()}
+    status = 'failed' if 'failed' in statuses else 'verified' if statuses == {'verified'} else 'not-verified'
+    verdicts = {item['oversell_invariant'] for item in observations.values()}
+    oversell = 'failed' if 'failed' in verdicts else 'passed' if verdicts == {'passed'} else 'not-verified'
+    result = {
+        'status': status, 'mode': mode, 'oversell_invariant': oversell,
+        'initial_seat_count': sum(item['initial_seat_count'] for item in observations.values()),
+        'performances': observations, 'api': None, 'db': None,
+        'note': 'Each performance was audited once in a separate post-workload snapshot before fixture cleanup.',
+    }
+    if all(item['db'] for item in observations.values()):
+        fields = ('initial_seat_count', 'available_seat_count', 'locked_seat_count', 'reserved_seat_count',
+                  'confirmed_seat_assignments', 'unique_sold_seat_count', 'confirmed_booking_count',
+                  'duplicate_oversold_seat_count')
+        result['db'] = {key: sum(item['db'][key] for item in observations.values()) for key in fields}
+        result['db'].update(status=status, oversell_invariant=oversell)
+        result['db']['seat_sell_through_rate'] = (
+            result['db']['unique_sold_seat_count'] / result['db']['initial_seat_count']
+        )
+    write_json(run_dir / 'seat-inventory.json', result)
+    return result
+
+
+def wait_for_seat_projection(run_dir, timeout_seconds=120):
+    started_at = result_now()
+    started = time.monotonic()
+    first_pending = None
+    while True:
+        rows = execute_sql(
+            "SELECT COUNT(*) FROM seat_projection_job;\nSELECT 'K6_PROJECTION_QUEUE';\n",
+            'K6_PROJECTION_QUEUE', timeout=10)
+        pending = int(rows.splitlines()[0])
+        if first_pending is None:
+            first_pending = pending
+        if pending == 0 or time.monotonic() - started >= timeout_seconds:
+            result = {'started_at': started_at, 'ended_at': result_now(), 'initial_pending': first_pending,
+                      'pending': pending, 'elapsed_seconds': time.monotonic() - started}
+            write_json(run_dir / 'seat-projection-drain.json', result)
+            return result
+        time.sleep(1)

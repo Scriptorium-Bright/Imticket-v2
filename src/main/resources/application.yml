@@ -1,6 +1,14 @@
 spring:
   application:
     name: imticket-v2
+  data:
+    redis:
+      host: ${SEAT_CACHE_REDIS_HOST:localhost}
+      port: ${SEAT_CACHE_REDIS_PORT:6379}
+      connect-timeout: ${SEAT_CACHE_CONNECT_TIMEOUT:150ms}
+      timeout: ${SEAT_CACHE_COMMAND_TIMEOUT:150ms}
+      repositories:
+        enabled: false
   datasource:
     url: ${DB_URL:jdbc:mysql://localhost:3306/imticket?serverTimezone=UTC&characterEncoding=UTF-8}
     username: ${DB_USERNAME:imticket}
@@ -54,6 +62,9 @@ server:
       min-spare: ${TOMCAT_MIN_SPARE_THREADS:10}
 
 management:
+  health:
+    redis:
+      enabled: false
   endpoints:
     web:
       exposure:
@@ -90,6 +101,12 @@ reservation:
   expiration:
     scheduler-enabled: ${RESERVATION_EXPIRATION_SCHEDULER_ENABLED:true}
     fixed-delay: ${RESERVATION_EXPIRATION_FIXED_DELAY:30s}
+
+seat-cache:
+  mode: ${SEAT_CACHE_MODE:OFF}
+  ttl: ${SEAT_CACHE_TTL:2s}
+  write-back-poll-delay: ${SEAT_CACHE_WRITE_BACK_POLL_DELAY:250ms}
+  write-back-batch-size: ${SEAT_CACHE_WRITE_BACK_BATCH_SIZE:32}
 
 payment:
   gateway:

@@ -1,7 +1,7 @@
 package org.example.ticket.reservation.dto;
 
 import org.example.ticket.reservation.domain.Reservation;
-import org.example.ticket.reservation.domain.ReservationStatus;
+import org.example.ticket.reservation.constant.ReservationStatus;
 
 import java.time.LocalDateTime;
 

@@ -1,0 +1,42 @@
+{
+  "status": "verified",
+  "mode": "db",
+  "inspection_started_at": "2026-12-16T17:07:52.969248+09:00",
+  "initial_seat_count": 1500,
+  "api": null,
+  "db": {
+    "status": "verified",
+    "source": "MySQL consistent read-only snapshot",
+    "initial_seat_count": 1500,
+    "seat_count": 1500,
+    "available_seat_count": 1500,
+    "locked_seat_count": 0,
+    "reserved_seat_count": 0,
+    "confirmed_seat_assignments": 0,
+    "unique_sold_seat_count": 0,
+    "confirmed_booking_count": 0,
+    "duplicate_oversold_seat_count": 0,
+    "duplicate_seat_reservations": {},
+    "duplicate_reservation_mapping_count": 0,
+    "duplicate_reservation_mappings": [],
+    "excess_confirmed_assignments": 0,
+    "missing_initial_seat_ids": [],
+    "unexpected_seat_ids": [],
+    "confirmed_seats_outside_initial_fixture": [],
+    "confirmed_seats_not_reserved": [],
+    "oversell_invariant": "passed",
+    "inventory_identity_invariant": "passed",
+    "seat_sell_through_rate": 0.0,
+    "sell_through_definition": "unique confirmed Seat IDs / initial Seat IDs",
+    "server_average_seats_per_confirmed_booking": null
+  },
+  "errors": [
+    {
+      "source": "api",
+      "error": "GET /api/seats/1: HTTP 403; url=http://127.0.0.1:38080/api/seats/1; no automatic retry"
+    }
+  ],
+  "oversell_invariant": "passed",
+  "inspection_ended_at": "2026-12-16T17:07:53.106536+09:00",
+  "note": "After k6 exit, before fixture cleanup. API and DB observations have separate instants; API status counts alone cannot verify oversell."
+}

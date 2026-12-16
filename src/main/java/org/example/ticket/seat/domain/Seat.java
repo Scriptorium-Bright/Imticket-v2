@@ -1,9 +1,11 @@
 package org.example.ticket.seat.domain;
 
+import org.example.ticket.seat.constant.SeatStatus;
+
 import jakarta.persistence.*;
 import lombok.*;
 import org.example.ticket.performance.domain.PerformanceTime;
-import org.example.ticket.venue.domain.SeatGrade;
+import org.example.ticket.venue.constant.SeatGrade;
 
 /** 회차별 좌석과 가격·재고 상태를 저장하며 상태 변경은 예약 생애주기에서만 수행한다. */
 @Entity

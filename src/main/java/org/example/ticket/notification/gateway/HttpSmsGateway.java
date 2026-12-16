@@ -1,7 +1,7 @@
 package org.example.ticket.notification.gateway;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import io.micrometer.core.instrument.MeterRegistry;
+import org.example.ticket.notification.metrics.NotificationGatewayMetrics;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
@@ -16,7 +16,7 @@ public class HttpSmsGateway implements SmsGateway {
     private final boolean idempotencySupported;
 
     // SMS endpoint와 timeout을 구성하고 provider idempotency 선언을 저장한다.
-    public HttpSmsGateway(ObjectMapper mapper, MeterRegistry metrics,
+    public HttpSmsGateway(ObjectMapper mapper, NotificationGatewayMetrics metrics,
                           @Value("${notification.sms.http.url}") String endpoint,
                           @Value("${notification.sms.http.timeout-ms}") long requestTimeoutMs,
                           @Value("${notification.sms.http.idempotency-supported}") boolean idempotencySupported) {

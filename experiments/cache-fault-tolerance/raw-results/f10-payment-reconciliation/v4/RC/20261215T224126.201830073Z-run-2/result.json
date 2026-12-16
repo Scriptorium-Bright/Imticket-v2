@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "fault": "F10_durable_provider_paid_app_sigkill_during_lookup",
+  "project": "imticket-seat-cache",
+  "mode": "COALESCING",
+  "isolation": "TRANSACTION_READ_COMMITTED",
+  "repeat": 2,
+  "app_container": "45439371b22de17599f08dcc7043126c45545cd5c8e2e1f49a7b366da6c8fd1e",
+  "started_at": "2026-12-16T07:41:26.918155+09:00",
+  "stages": {
+    "first_verify_started_at": "2026-12-16T07:41:27.858288+09:00",
+    "provider_lookup_blocked": {
+      "observed_at": "2026-12-16T07:41:28.063439+09:00",
+      "lookup_count": 1
+    },
+    "database_while_provider_lookup_blocked": {
+      "provider": "PORTONE",
+      "seat_links": 1,
+      "seat_status": "LOCKED",
+      "payment_order_id": 25441,
+      "reservation_status": "PENDING_PAYMENT",
+      "payment_attempt_rows": 1,
+      "payment_order_status": "READY",
+      "payment_attempt_status": "READY",
+      "pending_projection_jobs": 0,
+      "provider_transaction_id": null,
+      "confirmation_outbox_rows": 0
+    },
+    "sigkill_requested_at": "2026-12-16T07:41:28.155854+09:00",
+    "application_after_sigkill": {
+      "running": false,
+      "status": "exited",
+      "exit_code": 137,
+      "observed_at": "2026-12-16T07:41:28.400836+09:00"
+    },
+    "database_after_sigkill": {
+      "provider": "PORTONE",
+      "seat_links": 1,
+      "seat_status": "LOCKED",
+      "payment_order_id": 25441,
+      "reservation_status": "PENDING_PAYMENT",
+      "payment_attempt_rows": 1,
+      "payment_order_status": "READY",
+      "payment_attempt_status": "READY",
+      "pending_projection_jobs": 0,
+      "provider_transaction_id": null,
+      "confirmation_outbox_rows": 0
+    },
+    "provider_after_sigkill": {
+      "amount": 10000,
+      "block_first_lookup": false,
+      "currency": "KRW",
+      "id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e",
+      "paid_at": "2026-12-15T22:41:27.755Z",
+      "status": "PAID",
+      "transaction_id": "f10-tx-a7763b4d06574e5da2068a6f2be89c0b"
+    },
+    "first_verify_client_outcome": {
+      "outcome": "error",
+      "error_type": "PreparationError",
+      "http_status": 502,
+      "message": "POST /api/payments/25441/verify: HTTP 502; url=http://127.0.0.1:28080/api/payments/25441/verify; no automatic retry",
+      "finished_at": "2026-12-16T07:41:28.240558+09:00"
+    },
+    "stale_lookup_released_at": "2026-12-16T07:41:28.899277+09:00",
+    "provider_audit_after_release": [
+      {
+        "amount": 10000,
+        "at": "2026-12-15T22:41:27.762Z",
+        "currency": "KRW",
+        "event": "approval_seeded",
+        "payment_id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e"
+      },
+      {
+        "at": "2026-12-15T22:41:27.875Z",
+        "event": "lookup_started",
+        "payment_id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e",
+        "status": "PAID"
+      },
+      {
+        "at": "2026-12-15T22:41:27.882Z",
+        "event": "lookup_blocked",
+        "payment_id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e"
+      },
+      {
+        "at": "2026-12-15T22:41:28.493Z",
+        "event": "release_requested",
+        "payment_id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e"
+      },
+      {
+        "at": "2026-12-15T22:41:28.493Z",
+        "event": "lookup_released",
+        "payment_id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e"
+      },
+      {
+        "at": "2026-12-15T22:41:28.497Z",
+        "event": "provider_response_written",
+        "payment_id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e",
+        "status": "PAID"
+      }
+    ],
+    "application_restart_requested_at": "2026-12-16T07:41:29.226192+09:00",
+    "application_health": {
+      "ready": true,
+      "attempts": 17,
+      "ready_at": "2026-12-16T07:41:45.714573+09:00",
+      "elapsed_seconds": 16.488374655134976,
+      "health": "UP"
+    },
+    "application_restart_elapsed_seconds": 16.81310633290559,
+    "database_before_reconciliation_retry": {
+      "provider": "PORTONE",
+      "seat_links": 1,
+      "seat_status": "LOCKED",
+      "payment_order_id": 25441,
+      "reservation_status": "PENDING_PAYMENT",
+      "payment_attempt_rows": 1,
+      "payment_order_status": "READY",
+      "payment_attempt_status": "READY",
+      "pending_projection_jobs": 0,
+      "provider_transaction_id": null,
+      "confirmation_outbox_rows": 0
+    },
+    "reconciliation_retry_response": {
+      "paymentOrderId": 25441,
+      "paymentStatus": "APPLIED",
+      "reservationId": 25744,
+      "reservationStatus": "CONFIRMED",
+      "providerTransactionId": "f10-tx-a7763b4d06574e5da2068a6f2be89c0b"
+    },
+    "projection_drain": {
+      "pending": 0,
+      "elapsed_seconds": 0.10722820274531841,
+      "observed_at": "2026-12-16T07:41:47.138868+09:00"
+    },
+    "database_after_reconciliation": {
+      "provider": "PORTONE",
+      "seat_links": 1,
+      "seat_status": "RESERVED",
+      "payment_order_id": 25441,
+      "reservation_status": "CONFIRMED",
+      "payment_attempt_rows": 1,
+      "payment_order_status": "APPLIED",
+      "payment_attempt_status": "VERIFIED",
+      "pending_projection_jobs": 0,
+      "provider_transaction_id": "f10-tx-a7763b4d06574e5da2068a6f2be89c0b",
+      "confirmation_outbox_rows": 1
+    },
+    "seat_map_after_reconciliation": {
+      "status": "RESERVED",
+      "attempts": 1,
+      "error_types": []
+    }
+  },
+  "identity": {
+    "fixture_manifest": "/home/ubuntu/imticket-seat-cache-lab/k6/fixtures/20261215T224127.083612Z_seat-cache-fault_d109862d/fixture-manifest.json",
+    "member_id": 1757,
+    "performance_time_id": 444,
+    "seat_id": 529301,
+    "reservation_id": 25744,
+    "payment_order_id": 25441,
+    "merchant_order_id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e",
+    "provider_payment_id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e"
+  },
+  "provider_seed": {
+    "stored": true,
+    "status": "PAID",
+    "transaction_id": "f10-tx-a7763b4d06574e5da2068a6f2be89c0b",
+    "amount": 10000,
+    "currency": "KRW"
+  },
+  "database_before_fault": {
+    "provider": "PORTONE",
+    "seat_links": 1,
+    "seat_status": "LOCKED",
+    "payment_order_id": 25441,
+    "reservation_status": "PENDING_PAYMENT",
+    "payment_attempt_rows": 1,
+    "payment_order_status": "READY",
+    "payment_attempt_status": "READY",
+    "pending_projection_jobs": 0,
+    "provider_transaction_id": null,
+    "confirmation_outbox_rows": 0
+  },
+  "provider_audit_final": [
+    {
+      "amount": 10000,
+      "at": "2026-12-15T22:41:27.762Z",
+      "currency": "KRW",
+      "event": "approval_seeded",
+      "payment_id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e"
+    },
+    {
+      "at": "2026-12-15T22:41:27.875Z",
+      "event": "lookup_started",
+      "payment_id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e",
+      "status": "PAID"
+    },
+    {
+      "at": "2026-12-15T22:41:27.882Z",
+      "event": "lookup_blocked",
+      "payment_id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e"
+    },
+    {
+      "at": "2026-12-15T22:41:28.493Z",
+      "event": "release_requested",
+      "payment_id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e"
+    },
+    {
+      "at": "2026-12-15T22:41:28.493Z",
+      "event": "lookup_released",
+      "payment_id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e"
+    },
+    {
+      "at": "2026-12-15T22:41:28.497Z",
+      "event": "provider_response_written",
+      "payment_id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e",
+      "status": "PAID"
+    },
+    {
+      "at": "2026-12-15T22:41:46.247Z",
+      "event": "lookup_started",
+      "payment_id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e",
+      "status": "PAID"
+    },
+    {
+      "at": "2026-12-15T22:41:46.251Z",
+      "event": "provider_response_written",
+      "payment_id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e",
+      "status": "PAID"
+    }
+  ],
+  "provider_state_final": {
+    "amount": 10000,
+    "block_first_lookup": false,
+    "currency": "KRW",
+    "id": "imt-41825b57-49b0-47ef-8ad2-cdf023325b3c-e52b1e3e-1a9c-41c1-b4cf-36eca9793c9e",
+    "paid_at": "2026-12-15T22:41:27.755Z",
+    "status": "PAID",
+    "transaction_id": "f10-tx-a7763b4d06574e5da2068a6f2be89c0b"
+  },
+  "verdict": {
+    "provider_approval_preexisted_and_survived": true,
+    "application_sigkill_happened_before_provider_lookup_response": true,
+    "retry_reconciled_provider_transaction_once": true,
+    "payment_reservation_and_seat_committed": true,
+    "confirmation_outbox_committed_once": true,
+    "projection_queue_drained": true,
+    "seat_map_matches_confirmed_database": true,
+    "retry_api_reports_applied_confirmation": true,
+    "provider_lookup_repeated_after_recovery": true
+  },
+  "interpretation_limit": "The provider's durable PAID record existed before verification. The application was killed while its first provider GET was deliberately blocked, before the approval response reached application code. This verifies reconciliation after an in-flight lookup crash; it does not inject a crash after the app receives PAID and before the local DB commit, and the provider is a deterministic test double, not a real PG.",
+  "finished_at": "2026-12-16T07:41:47.539812+09:00",
+  "fixture_cleanup": "deleted-after-provider-reconciliation"
+}

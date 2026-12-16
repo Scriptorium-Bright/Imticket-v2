@@ -1,5 +1,10 @@
 package org.example.ticket.payment.service;
 
+import org.example.ticket.notification.constant.InAppNotificationType;
+
+import org.example.ticket.reservation.constant.ReservationStatus;
+import org.example.ticket.payment.constant.PaymentOrderStatus;
+
 import lombok.RequiredArgsConstructor;
 import org.example.ticket.common.exception.BusinessException;
 import org.example.ticket.payment.domain.*;
@@ -11,10 +16,12 @@ import org.example.ticket.notification.outbox.OutboxWriter;
 import org.example.ticket.reservation.domain.*;
 import org.example.ticket.reservation.repository.*;
 import org.example.ticket.reservation.service.ReservationExpiryTransition;
+import org.example.ticket.seat.cache.SeatMapCache;
+import org.example.ticket.seat.cache.SeatWriteBack;
 import org.example.ticket.seat.domain.Seat;
+import org.example.ticket.seat.constant.SeatStatus;
 import org.example.ticket.seat.repository.SeatRepository;
 import org.springframework.http.HttpStatus;
-import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,7 +38,8 @@ public class PaymentCompletionService {
     private final ReservationRepository reservationRepository;
     private final ReservedSeatRepository reservedSeatRepository;
     private final SeatRepository seatRepository;
-    private final ApplicationEventPublisher applicationEventPublisher;
+    private final SeatMapCache seatMapCache;
+    private final SeatWriteBack writeBack;
     private final OutboxWriter outboxWriter;
     private final ReservationExpiryTransition expiryTransition;
 
@@ -72,15 +80,25 @@ public class PaymentCompletionService {
                 expiryTransition.expire(reservation, seats);
             }
             order.requestRefund();
-            outboxWriter.enqueue(InAppEvent.reservation(InAppEvent.Type.REFUND_PENDING, memberId,
+            outboxWriter.enqueue(InAppEvent.reservation(InAppNotificationType.REFUND_PENDING, memberId,
                     reservation.getId(), Instant.now()), order.getId());
         } else {
+            if (writeBack.enabled() && (reservation.getStatus() != ReservationStatus.PENDING_PAYMENT
+                    || seats.isEmpty() || seats.size() != seatIds.size() || writeBack.heldSeats(seats).size() != seats.size())) {
+                throw new BusinessException(HttpStatus.CONFLICT, "SEAT_HOLD_UNVERIFIED", "결제에 연결된 좌석 권한을 확인할 수 없습니다.");
+            }
             reservation.confirm();
-            seats.forEach(Seat::reserve);
+            if (!writeBack.enabled()) {
+                seats.forEach(Seat::reserve);
+            }
+            if (!seats.isEmpty()) {
+                Long timeId = seats.getFirst().getPerformanceTime().getId();
+                writeBack.enqueue(timeId, seats, SeatStatus.RESERVED);
+                seatMapCache.seatsChangedAfterCommit(timeId, seats, false);
+            }
             order.apply();
             var event = ReservationConfirmedEvent.create(reservation.getId(), reservation.getMember().getId());
             outboxWriter.enqueue(event, order.getId());
-            applicationEventPublisher.publishEvent(event);
         }
         return PaymentVerificationResponse.of(order, reservation, verified.providerTransactionId());
     }

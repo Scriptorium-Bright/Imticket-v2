@@ -1,0 +1,20 @@
+services:
+  seat-redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    environment:
+      SEAT_CACHE_MODE: ${SEAT_CACHE_MODE:-CACHE_ASIDE}
+      SEAT_CACHE_REDIS_HOST: seat-redis
+      SEAT_CACHE_TTL: ${SEAT_CACHE_TTL:-2s}
+      SEAT_CACHE_WRITE_BACK_POLL_DELAY: ${SEAT_CACHE_WRITE_BACK_POLL_DELAY:-100ms}
+      SEAT_CACHE_WRITE_BACK_BATCH_SIZE: ${SEAT_CACHE_WRITE_BACK_BATCH_SIZE:-32}
+    depends_on:
+      seat-redis:
+        condition: service_healthy

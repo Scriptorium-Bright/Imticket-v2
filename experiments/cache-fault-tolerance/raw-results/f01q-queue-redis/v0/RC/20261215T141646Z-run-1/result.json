@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "fault": "F01Q_queue_redis_stop_restart",
+  "project": "imticket-seat-cache",
+  "mode": "OFF",
+  "isolation": "TRANSACTION_READ_COMMITTED",
+  "repeat": 1,
+  "queue_redis_container": "cc21a47d9c3e460e771593c0d31f393a0bf4d7c89fea9936269b45023c8efa11",
+  "started_at": "2026-12-15T23:16:47.124478+09:00",
+  "stages": {},
+  "fatal_error": {
+    "type": "PreparationError",
+    "message": "GET /api/seats/253: HTTP 403; url=http://127.0.0.1:28080/api/seats/253; no automatic retry"
+  },
+  "fixture_cleanup": "retained-for-investigation",
+  "finished_at": "2026-12-15T23:16:48.015136+09:00"
+}

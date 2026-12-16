@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "protocol_version": 3,
+  "fault": "F08_MySQL_network_partition",
+  "project": "imticket-seat-cache",
+  "mode": "OFF",
+  "isolation": "TRANSACTION_READ_COMMITTED",
+  "repeat": 1,
+  "app_container": "bcf4399a84a273d629a3fb48d2db747ec7ad6473924cc72ab72dd3e8aa31d0b1",
+  "mysql_container": "8eda4c9517ecaee6182ac2f214af25c2bec098cbfe35ee680478a71a2788b169",
+  "automatic_recovery_timeout_seconds": 90,
+  "mysql_network": "imticket-seat-cache_default",
+  "mysql_aliases_before": [
+    "mysql",
+    "imticket-seat-cache-mysql-1"
+  ],
+  "started_at": "2026-12-16T04:07:25.567633+09:00",
+  "identity": {
+    "fixture_manifest": "/home/ubuntu/imticket-seat-cache-lab/k6/fixtures/20261215T190726.006726Z_seat-cache-fault_a3d22ddb/fixture-manifest.json",
+    "member_id": 1648,
+    "performance_time_id": 351,
+    "seats": [
+      524651,
+      524652
+    ],
+    "existing_reservation_id": 25638,
+    "outage_idempotency_key": "f08-db-during-d5576672763148d9a81dd2b35aa0f24b"
+  },
+  "before_partition": {
+    "existing_booking": {
+      "seat_links": 1,
+      "seat_status": "LOCKED",
+      "reservation_id": 25638,
+      "idempotency_rows": 1,
+      "idempotency_status": "SUCCEEDED",
+      "reservation_status": "PENDING_PAYMENT"
+    },
+    "seat_map": {
+      "524651": "LOCKED",
+      "524652": "AVAILABLE"
+    },
+    "mysql_process_ping": "mysqld is alive"
+  },
+  "partition_requested_at": "2026-12-16T04:07:26.982625+09:00",
+  "network_detached": true,
+  "mysql_process_ping_during_partition": "mysqld is alive",
+  "map_during_partition": {
+    "success": false,
+    "error": {
+      "type": "PreparationError",
+      "http_status": null,
+      "exception_class": "TimeoutError",
+      "reason_class": "TimeoutError"
+    }
+  },
+  "reservation_during_partition": {
+    "success": false,
+    "reached_endpoint": true,
+    "error": {
+      "type": "PreparationError",
+      "http_status": 503,
+      "exception_class": "HTTPError",
+      "reason_class": "str"
+    }
+  },
+  "partition_probe_seconds": 30.31174532417208,
+  "network_reconnect_requested_at": "2026-12-16T04:07:57.294400+09:00",
+  "mysql_query_ready_at": "2026-12-16T04:07:57.477213+09:00",
+  "mysql_process_ping_after_reconnect": "mysqld is alive",
+  "app_database_recovery": {
+    "recovered": true,
+    "ready_at": "2026-12-16T04:08:02.005218+09:00",
+    "elapsed_seconds": 4.42672591842711,
+    "attempts": 2,
+    "last_error": {
+      "type": "PreparationError",
+      "http_status": 503,
+      "exception_class": "HTTPError",
+      "reason_class": "str"
+    }
+  },
+  "existing_booking_after_reconnect": {
+    "seat_links": 1,
+    "seat_status": "LOCKED",
+    "reservation_id": 25638,
+    "idempotency_rows": 1,
+    "idempotency_status": "SUCCEEDED",
+    "reservation_status": "PENDING_PAYMENT"
+  },
+  "outage_claim_after_reconnect": {
+    "count": 0,
+    "status": "MISSING",
+    "lease_seconds": 0,
+    "reservation_id": null
+  },
+  "manual_restart_recovery": {
+    "required": false
+  },
+  "claim_before_retry": {
+    "count": 0,
+    "status": "MISSING",
+    "lease_seconds": 0,
+    "reservation_id": null
+  },
+  "recovered_booking": {
+    "first_id": 25639,
+    "second_id": 25639,
+    "database": {
+      "seat_links": 1,
+      "seat_status": "LOCKED",
+      "reservation_id": 25639,
+      "idempotency_rows": 1,
+      "idempotency_status": "SUCCEEDED",
+      "reservation_status": "PENDING_PAYMENT"
+    }
+  },
+  "projection_drain": {
+    "pending": 0,
+    "elapsed_seconds": 0.10240794811397791,
+    "observed_at": "2026-12-16T04:08:02.712028+09:00"
+  },
+  "final_map": {
+    "524651": "LOCKED",
+    "524652": "LOCKED"
+  },
+  "final_metrics": [],
+  "verdict": {
+    "mysql_process_stayed_up": true,
+    "app_database_read_recovered": true,
+    "request_rejected_during_partition": true,
+    "preexisting_booking_survived": true,
+    "same_key_retry_is_single_booking": true,
+    "final_map_matches_db": true,
+    "projection_jobs_drained": true
+  },
+  "finished_at": "2026-12-16T04:08:02.918820+09:00",
+  "fixture_cleanup": "deleted-after-verified-recovery"
+}

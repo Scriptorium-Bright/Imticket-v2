@@ -1,5 +1,7 @@
 package org.example.ticket.notification.inbox;
 
+import org.example.ticket.notification.constant.NotificationSubscriptionType;
+
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
 import lombok.RequiredArgsConstructor;
@@ -9,10 +11,9 @@ import org.example.ticket.notification.event.ReservationConfirmedEvent;
 import org.example.ticket.notification.subscription.NotificationSubscription;
 import org.example.ticket.notification.subscription.NotificationSubscriptionRepository;
 import org.example.ticket.performance.repository.PerformanceTimeRepository;
-import org.example.ticket.reservation.domain.ReservationStatus;
+import org.example.ticket.reservation.constant.ReservationStatus;
 import org.example.ticket.reservation.repository.ReservationRepository;
-import org.example.ticket.seat.domain.SeatStatus;
-import org.example.ticket.seat.repository.SeatRepository;
+import org.example.ticket.seat.cache.SeatWriteBack;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
@@ -35,7 +36,7 @@ public class InAppNotifications {
     private final ReservationRepository reservations;
     private final NotificationSubscriptionRepository subscriptions;
     private final PerformanceTimeRepository times;
-    private final SeatRepository seats;
+    private final SeatWriteBack seats;
     private final EntityManager entityManager;
 
     @Transactional
@@ -68,11 +69,10 @@ public class InAppNotifications {
     // 이벤트 TTL과 현재 좌석 상태를 확인하고 구독 대상 최대 200명을 중복 방지해 저장한다.
     public long releasedPage(InAppEvent event, long afterId) {
         if (Instant.now().isAfter(event.occurredAt().plus(SEAT_EVENT_TTL)) || event.seatIds().isEmpty()
-                || !seats.existsByPerformanceTimeIdAndIdInAndStatus(
-                        event.performanceTimeId(), event.seatIds(), SeatStatus.AVAILABLE)) {
+                || !seats.anyAvailable(event.performanceTimeId(), event.seatIds())) {
             return 0;
         }
-        var page = subscriptions.lockActivePage(event.performanceTimeId(), NotificationSubscription.Type.SEATS_RELEASED,
+        var page = subscriptions.lockActivePage(event.performanceTimeId(), NotificationSubscriptionType.SEATS_RELEASED,
                 afterId, event.occurredAt(), FANOUT_PAGE);
         if (page.isEmpty()) {
             return 0;
@@ -95,7 +95,7 @@ public class InAppNotifications {
         }
         var subscription = subscriptions.lockById(event.subscriptionId()).orElse(null);
         if (subscription == null || !subscription.isActive()
-                || subscription.getType() != NotificationSubscription.Type.SALE_OPENING
+                || subscription.getType() != NotificationSubscriptionType.SALE_OPENING
                 || subscription.getGeneration() != event.subscriptionVersion()
                 || !subscription.getMemberId().equals(event.memberId())
                 || !subscription.getPerformanceTimeId().equals(event.performanceTimeId())
