@@ -1,0 +1,83 @@
+{
+  "status": "platform-limited",
+  "sampling_interval_seconds": 5,
+  "source": "macOS vm_stat, sysctl, netstat, resource limits, and ps; local load-generator observation only",
+  "total_memory_bytes": null,
+  "k6_process_cpu_percent_max": 143.0,
+  "k6_process_rss_bytes_max": 1733570560,
+  "target_tcp_connections_max": 0,
+  "host_memory_summary": {
+    "vm_stat_page_size_bytes": null,
+    "minimum_free_pages": null,
+    "minimum_free_bytes": null,
+    "maximum_swap_used_bytes": null,
+    "minimum_system_wide_memory_free_percent": null,
+    "raw_snapshots_retained": true
+  },
+  "samples": [
+    {
+      "at": "2026-12-16T17:22:04.077438+09:00",
+      "phase": "before-workload",
+      "platform": "Linux",
+      "total_memory_bytes": null,
+      "open_file_limits": {
+        "soft": 65536,
+        "hard": 65536
+      }
+    },
+    {
+      "at": "2026-12-16T17:22:04.078221+09:00",
+      "phase": "workload-start",
+      "platform": "Linux",
+      "total_memory_bytes": null,
+      "open_file_limits": {
+        "soft": 65536,
+        "hard": 65536
+      },
+      "k6_process_raw": "0.0  6736 S",
+      "k6_process_cpu_percent": 0.0,
+      "k6_process_rss_bytes": 6897664,
+      "k6_process_state": "S"
+    },
+    {
+      "at": "2026-12-16T17:22:09.083284+09:00",
+      "phase": "during-workload",
+      "platform": "Linux",
+      "total_memory_bytes": null,
+      "open_file_limits": {
+        "soft": 65536,
+        "hard": 65536
+      },
+      "k6_process_raw": "143 1097948 S",
+      "k6_process_cpu_percent": 143.0,
+      "k6_process_rss_bytes": 1124298752,
+      "k6_process_state": "S"
+    },
+    {
+      "at": "2026-12-16T17:22:14.147724+09:00",
+      "phase": "during-workload",
+      "platform": "Linux",
+      "total_memory_bytes": null,
+      "open_file_limits": {
+        "soft": 65536,
+        "hard": 65536
+      },
+      "k6_process_raw": "112 1692940 S",
+      "k6_process_cpu_percent": 112.0,
+      "k6_process_rss_bytes": 1733570560,
+      "k6_process_state": "S"
+    },
+    {
+      "at": "2026-12-16T17:22:18.131278+09:00",
+      "phase": "workload-end",
+      "platform": "Linux",
+      "total_memory_bytes": null,
+      "open_file_limits": {
+        "soft": 65536,
+        "hard": 65536
+      },
+      "k6_process_raw": null
+    }
+  ],
+  "docker_off_during_observation": null
+}

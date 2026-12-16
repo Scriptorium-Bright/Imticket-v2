@@ -134,7 +134,7 @@ Stream은 최초 상태 Snapshot 후 `position`과 `admitted` event를 제공하
 
 요청서의 V0 정의에 따라 baseline은 `async_server.py`를 사용한다. 기본 Compose의 `server.py`와 역사적 Run37 실행 구성은 비교 참고 자료로만 취급한다. X/Y 및 Nginx 값은 첫 매트릭스의 고정 후보이며, 사용자가 검토한 뒤 V0 전에 한 번 확정한다. 실험군별 변경은 허용하지 않는다.
 
-2026-12-16 조건 변경: 3,000 VU 초기화는 OCI의 2 GiB experiment-runner 메모리 한도에서 OOM으로 끝났으며 HTTP 업무 요청은 0건이었다. 사용자가 비교 부하를 2,000 VU로 낮추도록 지시했다. 따라서 V0/V1/V2는 모두 2,000 Client와 1,500석으로 맞춘다. X=200/Y=300, Lease, Poll 주기, Queue/Nginx/App 설정 및 3회 반복은 유지한다. 3,000 VU 기록은 실패한 환경 확인 자료로만 보존하고 성능 결과로 사용하지 않는다. 실행기 메모리 한도는 올리지 않는다.
+2026-12-16 조건 변경: 3,000 VU 초기화는 OCI의 2 GiB experiment-runner 메모리 한도에서 OOM으로 끝났으며 HTTP 업무 요청은 0건이었다. 사용자가 비교 부하를 2,000 VU로 낮추도록 지시했다. 따라서 V0/V1/V2는 모두 2,000 Client와 1,500석으로 맞춘다. X=200/Y=300, Lease, Poll 주기, Queue/Nginx/App 설정 및 3회 반복은 유지한다. 3,000 VU 기록은 실패한 환경 확인 자료로만 보존하고 성능 결과로 사용하지 않는다. 이어 2,000 VU에서도 실행기 OOM이 발생해 사용자가 experiment-runner 컨테이너의 메모리 상한을 6 GiB로 지정했다. OCI VM 자체의 메모리나 인스턴스 타입은 변경하지 않았으며 CPU 한도와 앱·Queue·DB 자원은 유지한다. 이 load-generator 상한을 V0/V1/V2에서 동일하게 사용한다.
 
 ### 실행 순서
 
@@ -187,7 +187,7 @@ Stream은 최초 상태 Snapshot 후 `position`과 `admitted` event를 제공하
 2. 정확한 순번을 2초마다 보여주기 위해 Worker가 대기자별 Redis 조회 없이 snapshot과 event fan-out을 수행하는 후보를 검토한다. 이 선택은 사용자별 Pub/Sub/RANK 비용과 데이터 구조를 결정하므로 구현 전에 검토한다.
 3. V0는 명시적으로 `Dockerfile.async`/`async_server.py`로 실행하고 OCI image digest와 실제 command를 기록한다. 기본 Compose는 `server.py`를 띄우므로 기본 Compose 실행을 V0로 간주하지 않는다.
 
-이 조건과 순번 전달 설계를 검토한 다음 V0 baseline 계획을 고정했다. Phase 0 분석 단계에서는 서버나 Nginx 설정, k6 시나리오, Redis schema를 수정하지 않았다. 이후 2,000 VU 적용 과정에서 하네스의 사용자 수 하한만 2,000으로 조정했다.
+이 조건과 순번 전달 설계를 검토한 다음 V0 baseline 계획을 고정했다. Phase 0 분석 단계에서는 서버나 Nginx 설정, k6 시나리오, Redis schema를 수정하지 않았다. 이후 2,000 VU 적용 과정에서 하네스의 사용자 수 하한을 2,000으로 조정하고, 실행기의 Docker 메모리 상한을 6 GiB로 설정했다.
 
 ## 참조 자료
 

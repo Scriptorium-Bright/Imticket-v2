@@ -2,7 +2,7 @@
 
 작성일: 2026-12-16
 
-상태: 3,000 VU OOM 이후, 사용자 지시에 따라 2,000 VU 조건으로 변경하고 재시도 준비 중
+상태: 2,000 VU Run01도 실행기 OOM으로 중단 — 다음 자원/부하 조정 검토 대기
 
 ## 결정한 V0 조건
 
@@ -23,7 +23,7 @@ V0는 요청서에 따라 `async_server.py` 기반 Async Queue와 전체 예매 
 
 Y=300은 과거 Run37의 설정을 재현하기 위한 값이다. 당시 관측한 초당 입장 표본 최대는 215여서 Y=300의 필요성은 입증되지 않았다.
 
-처음 시도한 3,000 VU 설정과 실패 자료는 보존한다. 현재 실행 설정은 `experiments/queue-polling-vs-sse/v0/baseline-async-2000.json`, 실행 스크립트는 `experiments/queue-polling-vs-sse/v0/run-v0-2000.sh`다. Compose 설정은 `experiments/queue-polling-vs-sse/v0/compose.override.yml`에 있다. 좌석 수 1,500, X=200/Y=300과 나머지 부하 조건은 유지한다. 실행기 메모리는 2 GiB 그대로 둔다.
+처음 시도한 3,000 VU 설정과 실패 자료는 보존한다. 현재 실행 설정은 `experiments/queue-polling-vs-sse/v0/baseline-async-2000.json`, 실행 스크립트는 `experiments/queue-polling-vs-sse/v0/run-v0-2000.sh`다. Compose 설정은 `experiments/queue-polling-vs-sse/v0/compose.override.yml`에 있다. 좌석 수 1,500, X=200/Y=300과 나머지 부하 조건은 유지한다. OCI VM은 증설하지 않고 experiment-runner 컨테이너의 메모리 상한을 6 GiB, CPU 상한을 1.5개로 지정했다.
 
 ## OCI 환경 준비
 
@@ -106,15 +106,27 @@ OCI 원자료를 로컬에 복사했다.
 
 ### 실행기 OOM 대응 결정
 
-실행기 메모리 한도를 높이는 후보는 채택하지 않았다. 사용자가 VU를 2,000으로 줄이도록 요청했으므로 2 GiB/1.5 CPU 제한을 유지한다. 3,000 VU 실패는 현재 2,000 VU 성능 반복과 분리해 보존한다.
+3,000 VU와 2,000 VU에서 실행기 OOM이 발생했다. 사용자는 VM 성능 증설과 구분해 experiment-runner 컨테이너 상한을 6 GiB로 지정했다. OCI VM 메모리/인스턴스는 변경하지 않았고 실행기 CPU 상한 1.5개와 서비스 자원은 유지했다. Compose가 `experiment-runner`만 재생성했으며 새 컨테이너는 6 GiB/1.5 CPU 상한으로 `running` 상태다.
 
-## 2,000 VU 조건으로 재시도
+## 2,000 VU 조건 적용 및 Run01 결과
 
-사용자는 k6 실행기 메모리를 올리는 대신 VU를 2,000으로 낮추도록 지시했다. 실행기 한도는 2 GiB, CPU 한도는 1.5개로 유지한다. 기존 설정 검사기가 admission 실험의 최소 사용자 수를 3,000으로 고정했으므로 `k6/scripts/pilot_config.py`의 허용 하한과 오류 문구를 2,000으로 맞췄다. 이는 사용자가 지정한 부하 조건을 통과시키기 위한 하네스 설정 변경이다.
+먼저 사용자가 VU를 2,000으로 낮추도록 지시했고, 2 GiB 한도에서 OOM이 재현된 뒤 experiment-runner 컨테이너를 6 GiB로 설정하도록 추가 승인했다. 기존 설정 검사기가 admission 실험의 최소 사용자 수를 3,000으로 고정했으므로 `k6/scripts/pilot_config.py`의 허용 하한과 오류 문구를 2,000으로 맞췄다. 이는 지정한 부하 조건을 통과시키기 위한 하네스 설정 변경이다.
 
 새 설정은 `baseline-async-2000.json`에서 VU 수, token pool, total users를 각각 2,000으로 지정하고 1,500석 및 X=200/Y=300을 유지한다. 기존 3,000개 합성 계정 중 첫 2,000개를 재사용해 새 계정을 추가 등록하지 않는다. 이전 3,000 VU config와 실패 자료는 보존한다.
 
-2000 VU Plan-only 검증이 통과하면 Run01부터 새 Fixture로 재시도한다. 각 실행의 정상 종료, 정확한 2,000 여정 수, DB 좌석 대사를 확인하고 통과한 Run만 세 반복에 포함한다. Run02와 Run03도 같은 조건으로 진행한다. 이 조건은 향후 V1/V2에서도 동일하게 적용한다.
+2,000 VU 설정은 로컬과 OCI의 Plan-only 검증을 모두 통과했다. Plan은 target VU 2,000, 좌석 1,500, token pool 2,000, X=200/Y=300 및 Prometheus query plan을 확인했다. 이후 실행에서는 기존 3,000 계정 중 앞 2,000개를 로그인해 사용했으며 새 계정 생성은 0건이었다.
+
+새 Fixture 생성과 k6 사전 검사는 성공했지만, k6가 14.1초 후 SIGKILL(-9)로 종료됐다. Docker 실행기의 `OOMKilled=true`가 다시 확인됐고 메모리 상한은 2 GiB 그대로였다. k6 RSS 관측 최대는 1,733,570,560 byte, CPU 최대 143%였다. VU 초기화 시계열은 `vus_max=2000`, `vus=2000`까지 도달했다. 종료 후 `k6-summary.json`이 없어 후처리에서 `FileNotFoundError`가 발생했다. 이 요약 파일 오류는 OOM 이후의 2차 증상이다.
+
+부분 부하 산출물에는 iteration 시작 2,000회, HTTP 요청 780회, Queue Join 435회, Status poll 240회, Admission 200회, booking journey 시작 200회와 종료 8회가 기록됐다. 따라서 2,000 VU 부하가 실제 시작되기는 했으나 실행이 비정상 종료돼 이 결과를 성능 반복으로 집계하지 않는다.
+
+실행 후 DB 일관 읽기 snapshot은 좌석 1,500개 중 AVAILABLE 1,448, LOCKED 26, RESERVED 26, 확정 예매 18건과 좌석 배정 26건을 확인했다. 중복 판매는 0건이었다. 이는 부분 실행 시점의 관측치이지 정상 완료 결과가 아니다. Fixture 삭제가 끝났고 `pilot-cleanup.json`의 오류는 0건이다.
+
+원자료는 `experiments/queue-polling-vs-sse/raw-results/v0/failed/run01-2000/20261216T172203.765347KST_musical-high_target-vu-2000_reselection_run-01/`에 저장했다. 이 OOM 발생은 `State.OOMKilled=true`, 2 GiB cgroup 상한, k6의 -9 종료가 일치해 확인됐다. 현재 실행기 메모리 한도를 올리지는 않았다.
+
+### 다음 실행 조건
+
+사용자 지시에 따라 experiment-runner 메모리 상한을 6 GiB로 설정하고 실행기만 재생성했다. 이 값은 k6 옵션이 아니라 OCI VM 안의 Docker cgroup 상한이며 OCI VM 자체 증설은 하지 않았다. 2,000 VU Plan 설정과 CPU 1.5개 및 앱·Queue·DB 설정은 유지한다. Run01을 재시작한 뒤 정상 종료와 정합성 검증을 통과하면 Run02·Run03으로 진행한다. OOM 또는 부하 생성기 병목이 다시 나타나면 다음 반복 전에 멈추고 원자료를 검토한다. 향후 V1/V2도 같은 2,000 VU 및 실행기 자원 조건으로 맞춘다.
 
 ## 산출물 및 다음 단계
 
@@ -125,4 +137,4 @@ OCI 원자료를 로컬에 복사했다.
 - 실행 스크립트: `experiments/queue-polling-vs-sse/v0/run-v0-2000.sh`
 - 런타임 지표 수집기: `experiments/queue-polling-vs-sse/v0/collect-runtime.py`
 
-2000 VU Plan-only 검증을 통과한 뒤 Run01~03을 수행한다. 각 Run의 정상 완료와 2,000 VU 여정 수, 입장·좌석·결제 데이터 대사를 확인한 다음 다음 반복으로 진행한다. 실행 결과와 원자료는 OCI의 `k6/results/` 및 로컬의 `experiments/queue-polling-vs-sse/raw-results/v0/`에 보존한다. 추가 오류나 정합성 위반이 발견되면 다음 반복으로 넘어가지 않고 해당 증거를 기록한다.
+6 GiB 실행기가 기동된 상태에서 V0 Run01을 다시 시작하고 완료 검증 후 Run02·Run03으로 진행한다. 실행 결과와 원자료는 OCI의 `k6/results/` 및 로컬의 `experiments/queue-polling-vs-sse/raw-results/v0/`에 보존한다. 추가 오류나 정합성 위반이 발견되면 다음 반복으로 넘어가지 않고 해당 증거를 기록한다.
