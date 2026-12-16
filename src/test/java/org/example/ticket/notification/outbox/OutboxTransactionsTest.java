@@ -47,8 +47,8 @@ class OutboxTransactionsTest {
         assertThat(recovered.event()).isEqualTo(first.event());
         assertThat(recovered.reclaimed()).isTrue();
         assertThat(recovered.attempts()).isEqualTo(2);
-        assertThat(transactions.finish(first, Outcome.ACK, now.plus(LEASE))).isFalse();
-        assertThat(transactions.finish(recovered, Outcome.ACK, now.plus(LEASE).plusSeconds(2))).isTrue();
+        assertThat(transactions.finish(first, NotificationPublishOutcome.ACK, now.plus(LEASE))).isFalse();
+        assertThat(transactions.finish(recovered, NotificationPublishOutcome.ACK, now.plus(LEASE).plusSeconds(2))).isTrue();
         assertThat(repository.findById(event.eventId()).orElseThrow().getStatus()).isEqualTo(OutboxStatus.PUBLISHED);
     }
 
@@ -78,7 +78,7 @@ class OutboxTransactionsTest {
         var event = createEvent();
         var now = event.occurredAt().plusSeconds(1);
         var first = transactions.claim(now, 1, LEASE).getFirst();
-        assertThat(transactions.finish(first, Outcome.TIMEOUT, now)).isTrue();
+        assertThat(transactions.finish(first, NotificationPublishOutcome.TIMEOUT, now)).isTrue();
         var row = repository.findById(event.eventId()).orElseThrow();
         assertThat(row.getStatus()).isEqualTo(OutboxStatus.PENDING);
         assertThat(row.getLeaseToken()).isNull();
