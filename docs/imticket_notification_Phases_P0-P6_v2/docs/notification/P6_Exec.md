@@ -554,6 +554,28 @@
 - **증거(로그·run_id·커밋·메트릭):** P6: plan=yes started=True records=44 gate_review_needed=False
 - **남은 위험·다음 단계:** P6의 기존 개발 종료 및 미달 SLO 판정은 유지한다.
 
+### [2026-12-16 17:25:42 KST] 예약 phase metric 호출 컴파일 오류 수정
+
+- **문제·요구사항 및 판단 이유:** PR CI가 ReservationCreationService에 남은 예전 계측 메서드 호출로 compileJava에서 실패했다.
+- **실제 변경 파일·코드·설정:** src/main/java/org/example/ticket/reservation/service/ReservationCreationService.java; P6_Exec.md
+- **어떻게 동작하는가(실행 흐름·트랜잭션):** member_reference 구간 호출을 ReservationMetrics.measurePhase로 연결해 서비스에서 이동된 메트릭 API를 사용하도록 했다.
+- **코드 읽기/이해 순서:** ReservationCreationService.create의 phase 계측 호출과 reservation/metrics/ReservationMetrics.measurePhase를 확인한다.
+- **검증 명령·조건:** GitHub Actions PR #3 run 49752838293 로그에서 compileJava 실패를 확인했다. 수정 후 정적 검색을 수행하며 로컬 테스트는 미실행.
+- **실행 결과·관측·해석:** 실패 원인은 ReservationCreationService.java:79의 measurePhase 심볼 누락이다. metrics.measurePhase로 수정했고, CI 재실행은 수정 브랜치 push 후 확인한다.
+- **증거(로그·run_id·커밋·메트릭):** PR #3 commit d28c115a0ad155702bd95c607ce4edf946903a07, workflow run 49752838293
+- **남은 위험·다음 단계:** 수정 커밋을 push한 뒤 CI를 확인하고 병합 여부를 결정한다.
+
+### [2026-12-16 17:26:00 KST] P6 기록 검사 결과: CI 컴파일 수정
+
+- **문제·요구사항 및 판단 이유:** CI 실패 원인 및 수정 항목을 기록한 뒤 P6 실행 문서의 Gate 검토 상태를 확인했다.
+- **실제 변경 파일·코드·설정:** docs/imticket_notification_Phases_P0-P6_v2/docs/notification/P6_Exec.md
+- **어떻게 동작하는가(실행 흐름·트랜잭션):** phase_docs.py check P6가 시작 기록, 실행 기록, Gate 검토 여부를 확인했다.
+- **코드 읽기/이해 순서:** P6_Exec.md의 신규 수정 기록과 기존 종료 판정을 함께 확인한다.
+- **검증 명령·조건:** python3 docs/imticket_notification_Phases_P0-P6_v2/docs/notification/scripts/phase_docs.py check P6
+- **실행 결과·관측·해석:** CHECK PASSED: 기록이 있고 Gate 검토가 완료됐다. 이 검사는 CI 통과를 뜻하지 않으며 수정 브랜치 CI는 재실행 대기 중이다.
+- **증거(로그·run_id·커밋·메트릭):** P6: plan=yes started=True records=46 gate_review_needed=False
+- **남은 위험·다음 단계:** 수정 커밋 push 후 PR #3 CI 완료를 확인한다.
+
 
 ## Phase 판정
 

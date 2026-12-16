@@ -76,7 +76,7 @@ public class ReservationCreationService {
         }
 
         // The locked claim has a non-null FK to Member, so reuse its lazy reference instead of selecting Member again.
-        Member member = measurePhase("member_reference", claim::getMember);
+        Member member = metrics.measurePhase("member_reference", claim::getMember);
 
         if (writeBack.enabled()) {
             metrics.measurePhase("seat_status_update", () -> {
