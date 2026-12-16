@@ -1,0 +1,10 @@
+seat_write_back_batch_seconds_count{application="imticket-v2"} 13
+seat_write_back_batch_seconds_sum{application="imticket-v2"} 0.256107708
+seat_write_back_batch_seconds_max{application="imticket-v2"} 0.136977012
+seat_write_back_jobs_completed_total{application="imticket-v2"} 2.0
+seat_write_back_lag_seconds_count{application="imticket-v2"} 2
+seat_write_back_lag_seconds_sum{application="imticket-v2"} 35.714339438
+seat_write_back_lag_seconds_max{application="imticket-v2"} 17.939988719
+seat_write_back_seats_candidates_total{application="imticket-v2"} 2.0
+seat_write_back_seats_coalesced_total{application="imticket-v2"} 1.0
+seat_write_back_seats_updated_total{application="imticket-v2"} 1.0

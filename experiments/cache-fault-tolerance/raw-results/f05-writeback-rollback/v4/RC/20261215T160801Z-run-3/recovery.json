@@ -1,0 +1,26 @@
+{
+  "identity": {
+    "fixture": "/home/ubuntu/imticket-seat-cache-lab/k6/fixtures/20261215T160820.265910Z_seat-cache-normal_2352b852/fixture-manifest.json",
+    "time_id": 321,
+    "seat_id": 523151,
+    "reservation_id": 25607,
+    "order_id": 25426
+  },
+  "before": {
+    "payment": "APPLIED",
+    "pending": 2,
+    "attempts": 1,
+    "reservation": "CONFIRMED",
+    "physical_seat": "AVAILABLE"
+  },
+  "confirmed_at": "2026-12-16T01:08:21.696108+09:00",
+  "after": {
+    "payment": "APPLIED",
+    "pending": 0,
+    "attempts": 1,
+    "reservation": "CONFIRMED",
+    "physical_seat": "RESERVED"
+  },
+  "rebuilt_map_status": "RESERVED",
+  "observed_at": "2026-12-16T01:08:46.755207+09:00"
+}

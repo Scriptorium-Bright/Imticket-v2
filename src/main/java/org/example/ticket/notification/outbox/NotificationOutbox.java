@@ -1,5 +1,7 @@
 package org.example.ticket.notification.outbox;
 
+import org.example.ticket.notification.constant.OutboxStatus;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

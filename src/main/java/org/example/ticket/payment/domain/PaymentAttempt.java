@@ -1,5 +1,7 @@
 package org.example.ticket.payment.domain;
 
+import org.example.ticket.payment.constant.PaymentAttemptStatus;
+
 import jakarta.persistence.*;
 import lombok.*;
 

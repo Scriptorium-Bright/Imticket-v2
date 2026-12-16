@@ -1,8 +1,11 @@
 package org.example.ticket.reservation.service;
 
+import org.example.ticket.reservation.constant.ReservationStatus;
+
 import lombok.RequiredArgsConstructor;
 import org.example.ticket.reservation.domain.*;
 import org.example.ticket.reservation.repository.*;
+import org.example.ticket.reservation.repository.projection.SeatLinkProjection;
 import org.example.ticket.seat.domain.Seat;
 import org.example.ticket.seat.repository.SeatRepository;
 import org.springframework.data.domain.PageRequest;
@@ -39,11 +42,11 @@ public class ReservationExpirationService {
 
         List<Long> expiredIds = expired.stream().map(Reservation::getId).toList();
         var links = reservedSeatRepository.findSeatLinks(expiredIds);
-        var seatIds = links.stream().map(ReservedSeatRepository.SeatLink::getSeatId).distinct().toList();
+        var seatIds = links.stream().map(SeatLinkProjection::getSeatId).distinct().toList();
         List<Seat> seats = seatIds.isEmpty() ? List.of() : seatRepository.findByIdsForUpdate(seatIds);
         var seatsById = seats.stream().collect(Collectors.toMap(Seat::getId, Function.identity()));
         var seatsByReservation = links.stream().collect(Collectors.groupingBy(
-                ReservedSeatRepository.SeatLink::getReservationId,
+                SeatLinkProjection::getReservationId,
                 Collectors.mapping(link -> seatsById.get(link.getSeatId()), Collectors.toList())));
         expired.forEach(reservation -> expiryTransition.expire(reservation,
                 seatsByReservation.getOrDefault(reservation.getId(), List.of())));

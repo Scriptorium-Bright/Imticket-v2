@@ -1,0 +1,209 @@
+[
+  {
+    "run_id": "20261215T170604.457945KST_seat-cache-normal_target-vu-80_reselection_run-01",
+    "performances": 1,
+    "starts_by_performance": {},
+    "valid": "passed",
+    "failed_checks": [],
+    "prometheus": "collected",
+    "starts": 80,
+    "dropped": 0,
+    "system_failures": 0,
+    "confirmed_bookings": 80,
+    "confirmed_seats": 121,
+    "duplicate_sales": 0,
+    "locked_after_workload": 0,
+    "write_back_drain": {
+      "started_at": "2026-12-15T17:06:17.378388+09:00",
+      "ended_at": "2026-12-15T17:06:28.542726+09:00",
+      "initial_pending": 96,
+      "pending": 0,
+      "elapsed_seconds": 11.164343599230051
+    },
+    "http_rps": 58.522396815794416,
+    "seat_map_ms": {
+      "count": 80,
+      "med": 616.4549545,
+      "p(95)": 1754.6194767499999,
+      "p(99)": 1908.9663948
+    },
+    "observation_source": "20261215T080555812123461Z-baseline",
+    "window_start": "2026-12-15T17:06:04.862510+09:00",
+    "window_end": "2026-12-15T17:06:28.542726+09:00",
+    "mysql_inside_window": {
+      "sample_span_s": 19.75965905189514,
+      "delta": {
+        "Innodb_data_written": 10426368,
+        "Innodb_buffer_pool_read_requests": 49747,
+        "Com_update": 673,
+        "Innodb_buffer_pool_reads": 0,
+        "Innodb_rows_updated": 639,
+        "Com_select": 3142,
+        "Innodb_rows_read": 181893,
+        "Com_insert": 712,
+        "Innodb_row_lock_time": 0,
+        "Innodb_os_log_written": 1986560,
+        "Innodb_row_lock_waits": 0
+      },
+      "gauge_peaks": {
+        "Innodb_row_lock_current_waits": 0,
+        "Innodb_buffer_pool_pages_dirty": 769
+      }
+    },
+    "shared_disk_inside_window": {
+      "r/s": 0.47782608695652173,
+      "w/s": 279.2926086956522,
+      "rkB/s": 1.911304347826087,
+      "wkB/s": 2887.5160869565216,
+      "aqu-sz": 0.3143478260869566,
+      "%util": 17.003913043478256,
+      "r_await": 0.908098271155596,
+      "w_await": 1.1183275604672052,
+      "device": "sda",
+      "samples": 23
+    },
+    "write_back_pending": {
+      "peak_pending": 96,
+      "peak_oldest_age_seconds": 10,
+      "samples": 8
+    }
+  },
+  {
+    "run_id": "20261215T170637.103152KST_seat-cache-normal_target-vu-80_reselection_run-02",
+    "performances": 1,
+    "starts_by_performance": {},
+    "valid": "passed",
+    "failed_checks": [],
+    "prometheus": "collected",
+    "starts": 80,
+    "dropped": 0,
+    "system_failures": 0,
+    "confirmed_bookings": 80,
+    "confirmed_seats": 121,
+    "duplicate_sales": 0,
+    "locked_after_workload": 0,
+    "write_back_drain": {
+      "started_at": "2026-12-15T17:06:49.881950+09:00",
+      "ended_at": "2026-12-15T17:07:00.034108+09:00",
+      "initial_pending": 83,
+      "pending": 0,
+      "elapsed_seconds": 10.1521858535707
+    },
+    "http_rps": 59.570828391904264,
+    "seat_map_ms": {
+      "count": 81,
+      "med": 200.170124,
+      "p(95)": 1026.417449,
+      "p(99)": 1316.0360348
+    },
+    "observation_source": "20261215T080555812123461Z-baseline",
+    "window_start": "2026-12-15T17:06:37.575212+09:00",
+    "window_end": "2026-12-15T17:07:00.034108+09:00",
+    "mysql_inside_window": {
+      "sample_span_s": 19.12258291244507,
+      "delta": {
+        "Innodb_data_written": 15989760,
+        "Innodb_buffer_pool_read_requests": 48909,
+        "Com_update": 669,
+        "Innodb_buffer_pool_reads": 0,
+        "Innodb_rows_updated": 633,
+        "Com_select": 3108,
+        "Innodb_rows_read": 170035,
+        "Com_insert": 691,
+        "Innodb_row_lock_time": 4,
+        "Innodb_os_log_written": 1848832,
+        "Innodb_row_lock_waits": 1
+      },
+      "gauge_peaks": {
+        "Innodb_row_lock_current_waits": 0,
+        "Innodb_buffer_pool_pages_dirty": 566
+      }
+    },
+    "shared_disk_inside_window": {
+      "r/s": 0.49954545454545457,
+      "w/s": 293.89681818181816,
+      "rkB/s": 1.9981818181818183,
+      "wkB/s": 3840.552727272727,
+      "aqu-sz": 0.34272727272727277,
+      "%util": 15.745909090909093,
+      "r_await": 0.9090081892629663,
+      "w_await": 1.1596210791356896,
+      "device": "sda",
+      "samples": 22
+    },
+    "write_back_pending": {
+      "peak_pending": 84,
+      "peak_oldest_age_seconds": 7,
+      "samples": 8
+    }
+  },
+  {
+    "run_id": "20261215T170707.841339KST_seat-cache-normal_target-vu-80_reselection_run-03",
+    "performances": 1,
+    "starts_by_performance": {},
+    "valid": "passed",
+    "failed_checks": [],
+    "prometheus": "collected",
+    "starts": 80,
+    "dropped": 0,
+    "system_failures": 0,
+    "confirmed_bookings": 80,
+    "confirmed_seats": 121,
+    "duplicate_sales": 0,
+    "locked_after_workload": 0,
+    "write_back_drain": {
+      "started_at": "2026-12-15T17:07:19.969367+09:00",
+      "ended_at": "2026-12-15T17:07:30.104728+09:00",
+      "initial_pending": 84,
+      "pending": 0,
+      "elapsed_seconds": 10.135377475060523
+    },
+    "http_rps": 61.98752118805475,
+    "seat_map_ms": {
+      "count": 81,
+      "med": 122.243862,
+      "p(95)": 484.84949,
+      "p(99)": 679.2042819999999
+    },
+    "observation_source": "20261215T080555812123461Z-baseline",
+    "window_start": "2026-12-15T17:07:08.152121+09:00",
+    "window_end": "2026-12-15T17:07:30.104728+09:00",
+    "mysql_inside_window": {
+      "sample_span_s": 18.54899787902832,
+      "delta": {
+        "Innodb_data_written": 15898624,
+        "Innodb_buffer_pool_read_requests": 53081,
+        "Com_update": 708,
+        "Innodb_buffer_pool_reads": 0,
+        "Innodb_rows_updated": 677,
+        "Com_select": 3253,
+        "Innodb_rows_read": 176031,
+        "Com_insert": 762,
+        "Innodb_row_lock_time": 0,
+        "Innodb_os_log_written": 2262016,
+        "Innodb_row_lock_waits": 0
+      },
+      "gauge_peaks": {
+        "Innodb_row_lock_current_waits": 0,
+        "Innodb_buffer_pool_pages_dirty": 681
+      }
+    },
+    "shared_disk_inside_window": {
+      "r/s": 1.665714285714286,
+      "w/s": 304.06142857142856,
+      "rkB/s": 8.94857142857143,
+      "wkB/s": 3892.9938095238094,
+      "aqu-sz": 0.33238095238095233,
+      "%util": 16.79047619047619,
+      "r_await": 0.7141223556317895,
+      "w_await": 1.0835883100062802,
+      "device": "sda",
+      "samples": 21
+    },
+    "write_back_pending": {
+      "peak_pending": 77,
+      "peak_oldest_age_seconds": 8,
+      "samples": 8
+    }
+  }
+]

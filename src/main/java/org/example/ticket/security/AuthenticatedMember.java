@@ -1,6 +1,6 @@
 package org.example.ticket.security;
 
-import org.example.ticket.member.domain.MemberRole;
+import org.example.ticket.member.constant.MemberRole;
 
 public record AuthenticatedMember(
         Long memberId,

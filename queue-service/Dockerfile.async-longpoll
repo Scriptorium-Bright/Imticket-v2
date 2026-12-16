@@ -1,0 +1,10 @@
+ARG QUEUE_BASE_IMAGE=python:3.12-slim
+FROM $QUEUE_BASE_IMAGE
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+COPY requirements-async.txt ./
+RUN pip install --no-cache-dir -r requirements-async.txt
+COPY server.py async_server.py longpoll_support.py blocking_longpoll_server.py async_longpoll_server.py ./
+EXPOSE 8081
+HEALTHCHECK --interval=5s --timeout=3s --retries=20 CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/health', timeout=2)"
+CMD ["python", "async_longpoll_server.py"]

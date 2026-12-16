@@ -1,0 +1,22 @@
+started_at_utc=2026-12-15T23:19:37.923961472Z
+mode=CACHE_ASIDE
+isolation=RC
+repeat=1
+seat_cache_ttl=20s
+NAME                               IMAGE                                     COMMAND                  SERVICE      CREATED          STATUS                             PORTS
+imticket-seat-cache-app-1          imticket-seat-cache-app:rerun-1000-1500   "java -jar /app/app.…"   app          17 seconds ago   Up 15 seconds                      8080/tcp
+imticket-seat-cache-mailpit-1      axllent/mailpit:v1.27                     "/mailpit"               mailpit      26 seconds ago   Up 23 seconds (healthy)            1025/tcp, 1110/tcp, 8025/tcp
+imticket-seat-cache-mysql-1        mysql:8.4                                 "docker-entrypoint.s…"   mysql        26 seconds ago   Up 24 seconds (healthy)            3306/tcp, 33060/tcp
+imticket-seat-cache-nginx-1        nginx:stable-alpine                       "/docker-entrypoint.…"   nginx        16 seconds ago   Up 15 seconds                      127.0.0.1:28080->80/tcp
+imticket-seat-cache-prometheus-1   prom/prometheus:v3.13.0                   "/bin/prometheus --c…"   prometheus   26 seconds ago   Up 17 seconds                      127.0.0.1:29090->9090/tcp
+imticket-seat-cache-queue-1        imticket-seat-cache-queue                 "python server.py"       queue        26 seconds ago   Up 18 seconds (health: starting)   8081/tcp
+imticket-seat-cache-queue2-1       imticket-seat-cache-queue2                "python server.py"       queue2       26 seconds ago   Up 18 seconds (health: starting)   8081/tcp
+imticket-seat-cache-rabbitmq-1     rabbitmq:3.13-management                  "docker-entrypoint.s…"   rabbitmq     26 seconds ago   Up 25 seconds (healthy)            4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+imticket-seat-cache-redis-1        redis:7.4-alpine                          "docker-entrypoint.s…"   redis        26 seconds ago   Up 24 seconds (healthy)            6379/tcp
+imticket-seat-cache-seat-redis-1   redis:7.4-alpine                          "docker-entrypoint.s…"   seat-redis   26 seconds ago   Up 24 seconds (healthy)            6379/tcp
+app_image=sha256:d54d22da73f10dbb5115fe37aab4a480c35a02ad2f8bf92951b09a6bc6cf1e0e app_container=f3567cb9e221e6b7b58a2ae30c3ad98d40179144a27a5f7143020b82ee58113e
+mysql_image=sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 mysql_container=c95873478f5a30bee8b586dbd3b8ce08bc457a7ffda509ba1789ed522faac10e
+seat_redis_image=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe container=234a1202e703f000e6b4f6b993b8c7e86c8350d025f8039d91dafce6cdc46b9e
+@@version	@@global.transaction_isolation	@@innodb_flush_log_at_trx_commit	@@sync_binlog
+8.4.13	REPEATABLE-READ	1	1
+finished_at_utc=2026-12-15T23:20:01.188799172Z

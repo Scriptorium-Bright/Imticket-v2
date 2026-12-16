@@ -66,6 +66,11 @@ export function pilotConfig() {
       || baseUrl.includes('@') || baseUrl.includes('<')) throw new Error('Real BASE_URL required');
   const phase = __ENV.RUN_PHASE;
   const performanceTimeId = positiveInteger(__ENV.PERFORMANCE_TIME_ID, 'PERFORMANCE_TIME_ID');
+  const performanceTimeIds = (__ENV.PERFORMANCE_TIME_IDS || String(performanceTimeId))
+    .split(',').map((id) => positiveInteger(id, 'PERFORMANCE_TIME_IDS'));
+  if (performanceTimeIds[0] !== performanceTimeId || new Set(performanceTimeIds).size !== performanceTimeIds.length) {
+    throw new Error('The performance IDs must be distinct and start with the primary fixture');
+  }
   if (__ENV.TEST_ACCESS_TOKEN || !__ENV.TEST_TOKENS_FILE) throw new Error('Pilot requires an explicit preissued token pool file');
   const tokenPool = new SharedArray('preissued-token-pool', () => validateTokenPool(JSON.parse(open(__ENV.TEST_TOKENS_FILE))));
   const expectedTokenCount = phase === 'warmup' && settings.warmup.tokenPoolSize
@@ -91,7 +96,7 @@ export function pilotConfig() {
   }
   return {kind: __ENV.RUN_KIND || 'pilot', workloadModel, workloadAxis, targetVUs,
     vus: targetVUs, reselection: settings.reselection,
-    baseUrl, performanceTimeId, tokenPool, profileName, profile, phase, scenario, queue,
+    baseUrl, performanceTimeId, performanceTimeIds, tokenPool, profileName, profile, phase, scenario, queue,
     admissionTest: settings.admissionTest || null,
     randomSeed: settings.randomSeed, requestTimeout: duration(settings.requestTimeout, 'requestTimeout'),
     runDir: __ENV.RUN_DIR, runId: __ENV.RUN_ID};

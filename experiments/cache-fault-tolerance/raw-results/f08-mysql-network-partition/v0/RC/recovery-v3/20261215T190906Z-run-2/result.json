@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "protocol_version": 3,
+  "fault": "F08_MySQL_network_partition",
+  "project": "imticket-seat-cache",
+  "mode": "OFF",
+  "isolation": "TRANSACTION_READ_COMMITTED",
+  "repeat": 2,
+  "app_container": "c3c4fc9c776365ba49dc371c4500a939b31172e31e816badf7d91d3e1f5bdca2",
+  "mysql_container": "8eda4c9517ecaee6182ac2f214af25c2bec098cbfe35ee680478a71a2788b169",
+  "automatic_recovery_timeout_seconds": 90,
+  "mysql_network": "imticket-seat-cache_default",
+  "mysql_aliases_before": [
+    "mysql",
+    "imticket-seat-cache-mysql-1"
+  ],
+  "started_at": "2026-12-16T04:09:06.790011+09:00",
+  "identity": {
+    "fixture_manifest": "/home/ubuntu/imticket-seat-cache-lab/k6/fixtures/20261215T190907.184718Z_seat-cache-fault_1bc7ca6f/fixture-manifest.json",
+    "member_id": 1649,
+    "performance_time_id": 352,
+    "seats": [
+      524701,
+      524702
+    ],
+    "existing_reservation_id": 25640,
+    "outage_idempotency_key": "f08-db-during-a9e8d2777c8d4b04b6d7d107706acca5"
+  },
+  "before_partition": {
+    "existing_booking": {
+      "seat_links": 1,
+      "seat_status": "LOCKED",
+      "reservation_id": 25640,
+      "idempotency_rows": 1,
+      "idempotency_status": "SUCCEEDED",
+      "reservation_status": "PENDING_PAYMENT"
+    },
+    "seat_map": {
+      "524701": "LOCKED",
+      "524702": "AVAILABLE"
+    },
+    "mysql_process_ping": "mysqld is alive"
+  },
+  "partition_requested_at": "2026-12-16T04:09:08.076269+09:00",
+  "network_detached": true,
+  "mysql_process_ping_during_partition": "mysqld is alive",
+  "map_during_partition": {
+    "success": false,
+    "error": {
+      "type": "PreparationError",
+      "http_status": 503,
+      "exception_class": "HTTPError",
+      "reason_class": "str"
+    }
+  },
+  "reservation_during_partition": {
+    "success": false,
+    "reached_endpoint": true,
+    "error": {
+      "type": "PreparationError",
+      "http_status": 503,
+      "exception_class": "HTTPError",
+      "reason_class": "str"
+    }
+  },
+  "partition_probe_seconds": 20.357032475061715,
+  "network_reconnect_requested_at": "2026-12-16T04:09:28.433332+09:00",
+  "mysql_query_ready_at": "2026-12-16T04:09:28.622273+09:00",
+  "mysql_process_ping_after_reconnect": "mysqld is alive",
+  "app_database_recovery": {
+    "recovered": true,
+    "ready_at": "2026-12-16T04:09:29.324363+09:00",
+    "elapsed_seconds": 0.6008258862420917,
+    "attempts": 1,
+    "last_error": null
+  },
+  "existing_booking_after_reconnect": {
+    "seat_links": 1,
+    "seat_status": "LOCKED",
+    "reservation_id": 25640,
+    "idempotency_rows": 1,
+    "idempotency_status": "SUCCEEDED",
+    "reservation_status": "PENDING_PAYMENT"
+  },
+  "outage_claim_after_reconnect": {
+    "count": 0,
+    "status": "MISSING",
+    "lease_seconds": 0,
+    "reservation_id": null
+  },
+  "manual_restart_recovery": {
+    "required": false
+  },
+  "claim_before_retry": {
+    "count": 0,
+    "status": "MISSING",
+    "lease_seconds": 0,
+    "reservation_id": null
+  },
+  "recovered_booking": {
+    "first_id": 25641,
+    "second_id": 25641,
+    "database": {
+      "seat_links": 1,
+      "seat_status": "LOCKED",
+      "reservation_id": 25641,
+      "idempotency_rows": 1,
+      "idempotency_status": "SUCCEEDED",
+      "reservation_status": "PENDING_PAYMENT"
+    }
+  },
+  "projection_drain": {
+    "pending": 0,
+    "elapsed_seconds": 0.1030961126089096,
+    "observed_at": "2026-12-16T04:09:30.065487+09:00"
+  },
+  "final_map": {
+    "524701": "LOCKED",
+    "524702": "LOCKED"
+  },
+  "final_metrics": [],
+  "verdict": {
+    "mysql_process_stayed_up": true,
+    "app_database_read_recovered": true,
+    "request_rejected_during_partition": true,
+    "preexisting_booking_survived": true,
+    "same_key_retry_is_single_booking": true,
+    "final_map_matches_db": true,
+    "projection_jobs_drained": true
+  },
+  "finished_at": "2026-12-16T04:09:30.262482+09:00",
+  "fixture_cleanup": "deleted-after-verified-recovery"
+}

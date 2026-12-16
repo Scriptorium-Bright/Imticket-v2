@@ -79,7 +79,7 @@ SELECT 'K6_CLEANUP_OK';
 """
 
 
-def cleanup_sql(manifest, run_id=None, mode="delete"):
+def cleanup_sql(manifest, run_id=None, mode="delete", allowed_payment_providers=("FAKE",)):
     if mode not in {"delete", "reset"}:
         raise ValueError("Cleanup mode must be delete/reset")
     fixture_id = manifest.get("fixture_id", "")
@@ -92,6 +92,10 @@ def cleanup_sql(manifest, run_id=None, mode="delete"):
     if not isinstance(members, list) or not members:
         raise ValueError("Cleanup requires recorded test member IDs; prepare a new fixture")
     member_ids = ",".join(str(positive_integer(value, "test member ID")) for value in members)
+    providers = tuple(dict.fromkeys(str(value).upper() for value in allowed_payment_providers))
+    if not providers or any(not re.fullmatch(r"[A-Z0-9_]{1,40}", value) for value in providers):
+        raise ValueError("Cleanup requires a nonempty list of valid payment providers")
+    allowed_providers_sql = ",".join(f"'{value}'" for value in providers)
     key_match = "FALSE"
     if run_id:
         if not re.fullmatch(r"[a-zA-Z0-9_.-]{1,110}", run_id):
@@ -122,7 +126,7 @@ INSERT INTO k6_guard SELECT 1 WHERE EXISTS (
 );
 INSERT INTO k6_guard SELECT 1 WHERE EXISTS (
   SELECT 1 FROM payment_attempt pa JOIN payment_order po ON po.id = pa.payment_order_id
-  JOIN k6_reservations kr ON kr.id = po.reservation_id WHERE pa.provider <> 'FAKE'
+  JOIN k6_reservations kr ON kr.id = po.reservation_id WHERE pa.provider NOT IN ({allowed_providers_sql})
 );
 SELECT r.id FROM reservation r JOIN k6_reservations kr ON kr.id = r.id FOR UPDATE;
 SELECT id FROM seat WHERE performance_time_id = {time_id} FOR UPDATE;
@@ -169,7 +173,7 @@ def fixture_claim(path):
     return run_id
 
 
-def clean_fixture(path, mode="delete", dry_run=False):
+def clean_fixture(path, mode="delete", dry_run=False, allowed_payment_providers=("FAKE",)):
     path = Path(path).expanduser().resolve(strict=True)
     with (path.parent / "cleanup.lock").open("a") as lock:
         try:
@@ -186,9 +190,9 @@ def clean_fixture(path, mode="delete", dry_run=False):
         run_id = fixture_claim(path)
         if manifest.get("status") == "failed" and mode == "delete":
             manifest = resolve_partial_fixture(manifest)
-            sql = cleanup_sql(manifest, run_id, mode) if manifest.get("performance_time_id") else partial_cleanup_sql(manifest)
+            sql = cleanup_sql(manifest, run_id, mode, allowed_payment_providers) if manifest.get("performance_time_id") else partial_cleanup_sql(manifest)
         else:
-            sql = cleanup_sql(manifest, run_id, mode)
+            sql = cleanup_sql(manifest, run_id, mode, allowed_payment_providers)
         if dry_run:
             print(sql)
             return

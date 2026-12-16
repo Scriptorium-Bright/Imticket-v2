@@ -1,13 +1,16 @@
 package org.example.ticket.notification;
 
+import org.example.ticket.testsupport.ReservationFixture;
+import org.example.ticket.testsupport.BatchReservationFixture;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.example.ticket.member.domain.Member;
-import org.example.ticket.member.domain.MemberRole;
+import org.example.ticket.member.constant.MemberRole;
 import org.example.ticket.member.repository.MemberRepository;
-import org.example.ticket.notification.domain.NotificationDeliveryStatus;
+import org.example.ticket.notification.constant.NotificationDeliveryStatus;
 import org.example.ticket.notification.event.ReservationConfirmedEvent;
 import org.example.ticket.notification.outbox.NotificationOutbox;
 import org.example.ticket.notification.outbox.NotificationOutboxRepository;
@@ -26,9 +29,9 @@ import org.example.ticket.reservation.dto.ReservationResponse;
 import org.example.ticket.reservation.service.ReservationBookingService;
 import org.example.ticket.security.JwtService;
 import org.example.ticket.seat.domain.Seat;
-import org.example.ticket.seat.domain.SeatStatus;
+import org.example.ticket.seat.constant.SeatStatus;
 import org.example.ticket.seat.repository.SeatRepository;
-import org.example.ticket.venue.domain.SeatGrade;
+import org.example.ticket.venue.constant.SeatGrade;
 import org.example.ticket.venue.domain.VenueHall;
 import org.example.ticket.venue.repository.VenueHallRepository;
 import org.junit.jupiter.api.Test;
@@ -112,7 +115,7 @@ class ReservationEmailBrokerE2ETest {
     @Test
     // 새 확정이 broker confirm을 받고 Mailpit SMTP 수락까지 도달하는지 검증한다.
     void fresh_confirmation_is_confirmed_by_rabbitmq_and_captured_by_mailpit() throws Exception {
-        Fixture fixture = createFixture();
+        ReservationFixture fixture = createFixture();
         ReservationResponse reservation = bookingService.preReserve(
                 fixture.member().getId(),
                 "notification-e2e-reservation-" + UUID.randomUUID(),
@@ -201,7 +204,7 @@ class ReservationEmailBrokerE2ETest {
     // 100개 event의 발행/수락 집합을 대사하고 동일 event 재전달의 중복 발송을 막는지 확인한다.
     void one_hundred_confirmations_reconcile_and_replayed_events_do_not_send_again() throws Exception {
         int expected = 100;
-        BatchFixture fixture = createBatchFixture(expected);
+        BatchReservationFixture fixture = createBatchFixture(expected);
         List<ReservationResponse> reservations = new ArrayList<>(expected);
         for (Seat seat : fixture.seats()) {
             ReservationResponse reservation = bookingService.preReserve(
@@ -316,7 +319,7 @@ class ReservationEmailBrokerE2ETest {
     }
 
     // 단건 broker E2E에 사용할 회원·회차·좌석 fixture를 저장한다.
-    private Fixture createFixture() {
+    private ReservationFixture createFixture() {
         Member member = memberRepository.save(Member.builder()
                 .username("notification-e2e-" + UUID.randomUUID())
                 .passwordHash("not-used-in-service-test")
@@ -342,11 +345,11 @@ class ReservationEmailBrokerE2ETest {
                 .price(10000)
                 .status(SeatStatus.AVAILABLE)
                 .build());
-        return new Fixture(member, time, seat);
+        return new ReservationFixture(member, time, seat);
     }
 
     // 여러 확정 이벤트를 만들기 위한 독립 좌석과 예약 대상을 준비한다.
-    private BatchFixture createBatchFixture(int seatCount) {
+    private BatchReservationFixture createBatchFixture(int seatCount) {
         Member member = memberRepository.save(Member.builder()
                 .username("notification-batch-" + UUID.randomUUID())
                 .passwordHash("not-used-in-service-test")
@@ -375,14 +378,7 @@ class ReservationEmailBrokerE2ETest {
                     .status(SeatStatus.AVAILABLE)
                     .build());
         }
-        return new BatchFixture(member, time, seatRepository.saveAll(seats));
+        return new BatchReservationFixture(member, time, seatRepository.saveAll(seats));
     }
 
-    // 단일 확정 메일 E2E에서 예약을 만들 때 사용한다.
-    private record Fixture(Member member, PerformanceTime performanceTime, Seat seat) {
-    }
-
-    // 여러 이벤트를 생성할 때 회원·회차와 독립 좌석 목록을 묶는다.
-    private record BatchFixture(Member member, PerformanceTime performanceTime, List<Seat> seats) {
-    }
 }

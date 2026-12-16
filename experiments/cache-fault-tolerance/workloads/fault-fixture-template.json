@@ -1,0 +1,7 @@
+{
+  "section": "FAULT",
+  "seatsPerRow": 50,
+  "grade": "R",
+  "price": 10000,
+  "startsAfterDays": 1
+}

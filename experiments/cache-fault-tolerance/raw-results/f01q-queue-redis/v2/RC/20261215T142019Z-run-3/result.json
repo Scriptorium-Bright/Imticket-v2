@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "fault": "F01Q_queue_redis_stop_restart",
+  "project": "imticket-seat-cache",
+  "mode": "WRITE_THROUGH",
+  "isolation": "TRANSACTION_READ_COMMITTED",
+  "repeat": 3,
+  "queue_redis_container": "cc21a47d9c3e460e771593c0d31f393a0bf4d7c89fea9936269b45023c8efa11",
+  "started_at": "2026-12-15T23:20:20.224957+09:00",
+  "stages": {
+    "queue_redis_before": {
+      "ping": "PONG",
+      "observed_at": "2026-12-15T23:20:20.794850+09:00"
+    },
+    "admitted_before_fault": {
+      "status": 200,
+      "body": {
+        "state": "admitted",
+        "position": 0,
+        "waiting": 0,
+        "active": 1,
+        "maxActive": 200,
+        "admissionsPerSecond": 25
+      },
+      "observed_at": "2026-12-15T23:20:20.798684+09:00"
+    },
+    "database_before_fault": {
+      "seat_links": 0,
+      "seat_status": "AVAILABLE",
+      "reservation_id": null,
+      "idempotency_rows": 0,
+      "idempotency_status": "MISSING",
+      "reservation_status": "MISSING"
+    },
+    "redis_stop_requested_at": "2026-12-15T23:20:20.890284+09:00",
+    "redis_stopped_at": "2026-12-15T23:20:21.095295+09:00",
+    "booking_during_outage": {
+      "returned_success": false,
+      "http_status": 500,
+      "error_type": "PreparationError",
+      "message": "POST /api/reservations/pre-reserve: HTTP 500; url=http://127.0.0.1:28080/api/reservations/pre-reserve; no automatic retry",
+      "elapsed_seconds": 0.005210445262491703,
+      "observed_at": "2026-12-15T23:20:21.100538+09:00"
+    },
+    "new_join_during_outage": {
+      "http_status": 503,
+      "body": {
+        "error": "queue-unavailable"
+      },
+      "observed_at": "2026-12-15T23:20:21.105203+09:00"
+    },
+    "database_during_outage": {
+      "seat_links": 0,
+      "seat_status": "AVAILABLE",
+      "reservation_id": null,
+      "idempotency_rows": 0,
+      "idempotency_status": "MISSING",
+      "reservation_status": "MISSING"
+    },
+    "redis_restart_requested_at": "2026-12-15T23:20:21.201590+09:00",
+    "redis_ready_after_restart": {
+      "ping": "PONG",
+      "observed_at": "2026-12-15T23:20:22.360953+09:00"
+    },
+    "admission_after_restart": {
+      "http_status": 200,
+      "body": {
+        "state": "admitted",
+        "position": 0,
+        "waiting": 0,
+        "active": 1,
+        "maxActive": 200,
+        "admissionsPerSecond": 25
+      }
+    },
+    "new_entry_after_restart": {
+      "status": 200,
+      "body": {
+        "state": "admitted",
+        "position": 0,
+        "waiting": 0,
+        "active": 2,
+        "maxActive": 200,
+        "admissionsPerSecond": 25
+      },
+      "observed_at": "2026-12-15T23:20:22.411496+09:00"
+    },
+    "recovered_booking": {
+      "reservation_id": 25563,
+      "replay_id": 25563,
+      "database": {
+        "seat_links": 1,
+        "seat_status": "LOCKED",
+        "reservation_id": 25563,
+        "idempotency_rows": 1,
+        "idempotency_status": "SUCCEEDED",
+        "reservation_status": "PENDING_PAYMENT"
+      },
+      "seat_map_status": "LOCKED",
+      "projection_drain": {
+        "pending": 0,
+        "observed_at": "2026-12-15T23:20:22.572704+09:00"
+      }
+    }
+  },
+  "identity": {
+    "fixture_manifest": "/home/ubuntu/imticket-seat-cache-lab/k6/fixtures/20261215T142020.460153Z_seat-cache-fault_183da29f/fixture-manifest.json",
+    "member_id": 1563,
+    "new_entry_member_id": 1564,
+    "performance_time_id": 262,
+    "seat_id": 520201,
+    "idempotency_key": "reserve-f01q-c36d53fe775142a884"
+  },
+  "verdict": {
+    "booking_fails_closed_while_queue_redis_is_down": true,
+    "new_queue_entry_fails_closed": true,
+    "no_booking_or_seat_write_during_outage": true,
+    "queue_redis_recovered": true,
+    "admitted_permit_survived_process_restart": true,
+    "new_entry_recovers_after_redis_restart": true,
+    "same_key_retry_and_replay_converged": true,
+    "seat_map_matches_ledger": true,
+    "projection_job_drained": true
+  },
+  "fixture_cleanup": "deleted-after-reconciliation",
+  "finished_at": "2026-12-15T23:20:22.703155+09:00"
+}

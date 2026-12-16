@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "fault": "V2_booking_write_under_MySQL_one_way_egress_delay",
+  "project": "imticket-seat-cache",
+  "mode": "WRITE_THROUGH",
+  "isolation": "TRANSACTION_READ_COMMITTED",
+  "repeat": 1,
+  "delay_ms": 100,
+  "app_container": "186ba673f67c1afa7c9ecef51aac110a3b55fe0f2d2de9a31bf4667ac868e6d2",
+  "mysql_container": "a461a090efee2d9dd430bf64ada53211259990da3315e685026726af5ba1d834",
+  "seat_redis_container": "1e06c7e888f7192e10861e8f992244de4555b7256181876879b3e8dcf587c6cf",
+  "mysql_network_endpoint": {
+    "network": "imticket-seat-cache_default",
+    "network_id": "41131c2744a3c166790b678902b309b5cb18d1ba1f42e0c07553eea901ddd077",
+    "bridge": "br-41131c2744a3",
+    "container_iflink": 3416,
+    "host_veth": "veth817c12d",
+    "host_link": "<BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-41131c2744a3 state UP mode DEFAULT group default \\    link/ether 9a:b7:7f:f6:a8:d5 brd ff:ff:ff:ff:ff:ff link-netnsid 9"
+  },
+  "qdisc_before": "qdisc noqueue 0: root refcnt 2",
+  "started_at": "2026-12-16T15:08:20.177520+09:00",
+  "stages": {},
+  "fatal_error": {
+    "type": "ValueError",
+    "message": "Select a profile from k6/config/profiles.json"
+  },
+  "finished_at": "2026-12-16T15:08:20.548320+09:00",
+  "fixture_cleanup": "retained-for-investigation"
+}

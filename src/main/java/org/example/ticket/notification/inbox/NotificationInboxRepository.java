@@ -9,7 +9,7 @@ import java.time.Instant;
 import java.util.List;
 
 // 역할: 회원 소유권, 커서 페이지, 읽지 않음 수와 중복 이벤트를 조회·갱신한다.
-interface NotificationInboxRepository extends JpaRepository<NotificationInbox, Long> {
+public interface NotificationInboxRepository extends JpaRepository<NotificationInbox, Long> {
     // 최신 ID부터 첫 알림함 페이지를 가져온다.
     List<NotificationInbox> findByMemberIdOrderByIdDesc(Long memberId, Pageable page);
     // exclusive cursor 아래의 이전 알림을 최신순으로 조회한다.

@@ -1,0 +1,395 @@
+{
+  "schema_version": 1,
+  "fault": "V2_booking_write_under_MySQL_one_way_egress_delay",
+  "project": "imticket-seat-cache",
+  "mode": "WRITE_THROUGH",
+  "isolation": "TRANSACTION_READ_COMMITTED",
+  "repeat": 1,
+  "delay_ms": 100,
+  "app_container": "907c3bace60dd77345b71d0b0aa697a8219163439346d944582e9fa2c0bf1a10",
+  "mysql_container": "33c7f95598fa56a5b99055cd05c486473884e99c63b565d6e302e76eb3feec76",
+  "seat_redis_container": "5709c0e4a3501a2e453bc20d4dbbf19c46a560e142d0b78d049cdf0bc7e9beed",
+  "mysql_network_endpoint": {
+    "network": "imticket-seat-cache_default",
+    "network_id": "4b8a71883d19e839cebed13fa2dfcc6256561e90f9de683061c01467e4d95fba",
+    "bridge": "br-4b8a71883d19",
+    "container_iflink": 3435,
+    "host_veth": "veth0835ccd",
+    "host_link": "<BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-4b8a71883d19 state UP mode DEFAULT group default \\    link/ether 1a:c4:35:b3:b8:86 brd ff:ff:ff:ff:ff:ff link-netnsid 7"
+  },
+  "qdisc_before": "qdisc noqueue 0: root refcnt 2",
+  "started_at": "2026-12-16T15:09:57.932460+09:00",
+  "stages": {
+    "hikari_before": {
+      "hikaricp_connections_active": 0.0,
+      "hikaricp_connections_idle": 7.0,
+      "hikaricp_connections_max": 30.0,
+      "hikaricp_connections_min": 5.0,
+      "hikaricp_connections_pending": 0.0,
+      "hikaricp_connections_timeout_total": 0.0
+    },
+    "mysql_before": {
+      "Com_insert": 2005,
+      "Com_select": 275,
+      "Com_update": 0,
+      "Innodb_data_written": 7329792,
+      "Innodb_os_log_written": 1546240,
+      "Innodb_rows_read": 2005,
+      "Innodb_rows_updated": 0
+    },
+    "redis_before": {
+      "total_commands_processed": 19,
+      "instantaneous_ops_per_sec": 9,
+      "evicted_keys": 0,
+      "keyspace_hits": 1,
+      "keyspace_misses": 3,
+      "dbsize": 0
+    },
+    "prometheus_before": [
+      "# HELP hikaricp_connections_timeout_total Connection timeout total count",
+      "# TYPE hikaricp_connections_timeout_total counter",
+      "hikaricp_connections_timeout_total{application=\"imticket-v2\",pool=\"HikariPool-1\"} 0.0",
+      "# HELP seat_cache_operations_total  ",
+      "# TYPE seat_cache_operations_total counter",
+      "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"filled\"} 1.0",
+      "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"miss\"} 1.0"
+    ],
+    "baseline_map_before_booking": {
+      "status": "AVAILABLE",
+      "seat_count": 1000
+    },
+    "baseline_booking": {
+      "idempotency_key": "v2-delay-677fc7b9cf4443819d0e518841736e42",
+      "seat_id": 530401,
+      "started_at": "2026-12-16T15:10:01.741572+09:00",
+      "response": {
+        "id": 25772,
+        "reservationCode": "7e2e3844-2267-4440-8e73-32e22cfda4f0",
+        "totalPrice": 10000,
+        "status": "PENDING_PAYMENT",
+        "expiredAt": "2026-12-16T06:17:01.849510033"
+      },
+      "http_success": true,
+      "reservation_id": 25772,
+      "client_elapsed_ms": 175.47544185072184,
+      "finished_at": "2026-12-16T15:10:01.917078+09:00",
+      "database": {
+        "seat_links": 1,
+        "seat_status": "LOCKED",
+        "reservation_id": 25772,
+        "idempotency_rows": 1,
+        "idempotency_status": "SUCCEEDED",
+        "reservation_status": "PENDING_PAYMENT"
+      }
+    },
+    "baseline_map_after_booking": {
+      "status": "LOCKED",
+      "seat_count": 1000
+    },
+    "delayed_map_before_booking": {
+      "status": "AVAILABLE",
+      "seat_count": 1000
+    },
+    "hikari_before_delay": {
+      "hikaricp_connections_active": 0.0,
+      "hikaricp_connections_idle": 7.0,
+      "hikaricp_connections_max": 30.0,
+      "hikaricp_connections_min": 5.0,
+      "hikaricp_connections_pending": 0.0,
+      "hikaricp_connections_timeout_total": 0.0
+    },
+    "prometheus_before_delay": [
+      "# HELP hikaricp_connections_timeout_total Connection timeout total count",
+      "# TYPE hikaricp_connections_timeout_total counter",
+      "hikaricp_connections_timeout_total{application=\"imticket-v2\",pool=\"HikariPool-1\"} 0.0",
+      "reservation_creation_transaction_seconds_count{application=\"imticket-v2\",outcome=\"committed\"} 1",
+      "# HELP seat_cache_operations_total  ",
+      "# TYPE seat_cache_operations_total counter",
+      "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"filled\"} 2.0",
+      "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"hit\"} 2.0",
+      "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"miss\"} 2.0",
+      "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"write_through_updated\"} 1.0"
+    ],
+    "mysql_before_delay": {
+      "Com_insert": 2008,
+      "Com_select": 304,
+      "Com_update": 2,
+      "Innodb_data_written": 7349248,
+      "Innodb_os_log_written": 1558016,
+      "Innodb_rows_read": 3017,
+      "Innodb_rows_updated": 2
+    },
+    "qdisc_apply_started_at": "2026-12-16T15:10:02.320866+09:00",
+    "qdisc_applied": {
+      "before": "qdisc noqueue 0: root refcnt 2",
+      "during": "qdisc netem 8022: root refcnt 5 limit 1000 delay 100ms",
+      "requested_delay_ms": 100,
+      "observed_delay_ms": 100.0
+    },
+    "delayed_booking": {
+      "idempotency_key": "v2-delay-ee3d14be8e894cc0a55cfd0759439973",
+      "seat_id": 530402,
+      "started_at": "2026-12-16T15:10:02.349297+09:00",
+      "response": {
+        "id": 25773,
+        "reservationCode": "a6d7e015-a977-4fbe-8d3e-2a0db5e01d8a",
+        "totalPrice": 10000,
+        "status": "PENDING_PAYMENT",
+        "expiredAt": "2026-12-16T06:17:03.078691573"
+      },
+      "http_success": true,
+      "reservation_id": 25773,
+      "client_elapsed_ms": 1352.908842265606,
+      "finished_at": "2026-12-16T15:10:03.702224+09:00",
+      "database": {
+        "seat_links": 1,
+        "seat_status": "LOCKED",
+        "reservation_id": 25773,
+        "idempotency_rows": 1,
+        "idempotency_status": "SUCCEEDED",
+        "reservation_status": "PENDING_PAYMENT"
+      }
+    },
+    "delayed_hikari_samples": [
+      {
+        "at": "2026-12-16T15:10:02.349054+09:00",
+        "values": {
+          "hikaricp_connections_active": 0.0,
+          "hikaricp_connections_idle": 7.0,
+          "hikaricp_connections_max": 30.0,
+          "hikaricp_connections_min": 5.0,
+          "hikaricp_connections_pending": 0.0,
+          "hikaricp_connections_timeout_total": 0.0
+        }
+      },
+      {
+        "at": "2026-12-16T15:10:02.486615+09:00",
+        "values": {
+          "hikaricp_connections_active": 0.0,
+          "hikaricp_connections_idle": 7.0,
+          "hikaricp_connections_max": 30.0,
+          "hikaricp_connections_min": 5.0,
+          "hikaricp_connections_pending": 0.0,
+          "hikaricp_connections_timeout_total": 0.0
+        }
+      },
+      {
+        "at": "2026-12-16T15:10:02.610396+09:00",
+        "values": {
+          "hikaricp_connections_active": 0.0,
+          "hikaricp_connections_idle": 7.0,
+          "hikaricp_connections_max": 30.0,
+          "hikaricp_connections_min": 5.0,
+          "hikaricp_connections_pending": 0.0,
+          "hikaricp_connections_timeout_total": 0.0
+        }
+      },
+      {
+        "at": "2026-12-16T15:10:02.731407+09:00",
+        "values": {
+          "hikaricp_connections_active": 0.0,
+          "hikaricp_connections_idle": 7.0,
+          "hikaricp_connections_max": 30.0,
+          "hikaricp_connections_min": 5.0,
+          "hikaricp_connections_pending": 0.0,
+          "hikaricp_connections_timeout_total": 0.0
+        }
+      },
+      {
+        "at": "2026-12-16T15:10:02.860373+09:00",
+        "values": {
+          "hikaricp_connections_active": 0.0,
+          "hikaricp_connections_idle": 7.0,
+          "hikaricp_connections_max": 30.0,
+          "hikaricp_connections_min": 5.0,
+          "hikaricp_connections_pending": 0.0,
+          "hikaricp_connections_timeout_total": 0.0
+        }
+      },
+      {
+        "at": "2026-12-16T15:10:02.980467+09:00",
+        "values": {
+          "hikaricp_connections_active": 0.0,
+          "hikaricp_connections_idle": 7.0,
+          "hikaricp_connections_max": 30.0,
+          "hikaricp_connections_min": 5.0,
+          "hikaricp_connections_pending": 0.0,
+          "hikaricp_connections_timeout_total": 0.0
+        }
+      },
+      {
+        "at": "2026-12-16T15:10:03.101202+09:00",
+        "values": {
+          "hikaricp_connections_active": 0.0,
+          "hikaricp_connections_idle": 7.0,
+          "hikaricp_connections_max": 30.0,
+          "hikaricp_connections_min": 5.0,
+          "hikaricp_connections_pending": 0.0,
+          "hikaricp_connections_timeout_total": 0.0
+        }
+      },
+      {
+        "at": "2026-12-16T15:10:03.222408+09:00",
+        "values": {
+          "hikaricp_connections_active": 0.0,
+          "hikaricp_connections_idle": 7.0,
+          "hikaricp_connections_max": 30.0,
+          "hikaricp_connections_min": 5.0,
+          "hikaricp_connections_pending": 0.0,
+          "hikaricp_connections_timeout_total": 0.0
+        }
+      },
+      {
+        "at": "2026-12-16T15:10:03.343429+09:00",
+        "values": {
+          "hikaricp_connections_active": 0.0,
+          "hikaricp_connections_idle": 7.0,
+          "hikaricp_connections_max": 30.0,
+          "hikaricp_connections_min": 5.0,
+          "hikaricp_connections_pending": 0.0,
+          "hikaricp_connections_timeout_total": 0.0
+        }
+      },
+      {
+        "at": "2026-12-16T15:10:03.463138+09:00",
+        "values": {
+          "hikaricp_connections_active": 4.0,
+          "hikaricp_connections_idle": 3.0,
+          "hikaricp_connections_max": 30.0,
+          "hikaricp_connections_min": 5.0,
+          "hikaricp_connections_pending": 0.0,
+          "hikaricp_connections_timeout_total": 0.0
+        }
+      },
+      {
+        "at": "2026-12-16T15:10:03.583837+09:00",
+        "values": {
+          "hikaricp_connections_active": 4.0,
+          "hikaricp_connections_idle": 3.0,
+          "hikaricp_connections_max": 30.0,
+          "hikaricp_connections_min": 5.0,
+          "hikaricp_connections_pending": 0.0,
+          "hikaricp_connections_timeout_total": 0.0
+        }
+      },
+      {
+        "at": "2026-12-16T15:10:03.707027+09:00",
+        "values": {
+          "hikaricp_connections_active": 4.0,
+          "hikaricp_connections_idle": 3.0,
+          "hikaricp_connections_max": 30.0,
+          "hikaricp_connections_min": 5.0,
+          "hikaricp_connections_pending": 0.0,
+          "hikaricp_connections_timeout_total": 0.0
+        }
+      }
+    ],
+    "qdisc_cleanup": {
+      "qdisc_after_cleanup": "qdisc noqueue 0: root refcnt 2",
+      "restored_to_noqueue": true
+    },
+    "prometheus_after_delay": [
+      "# HELP hikaricp_connections_timeout_total Connection timeout total count",
+      "# TYPE hikaricp_connections_timeout_total counter",
+      "hikaricp_connections_timeout_total{application=\"imticket-v2\",pool=\"HikariPool-1\"} 0.0",
+      "reservation_creation_transaction_seconds_count{application=\"imticket-v2\",outcome=\"committed\"} 2",
+      "# HELP seat_cache_operations_total  ",
+      "# TYPE seat_cache_operations_total counter",
+      "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"filled\"} 2.0",
+      "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"hit\"} 2.0",
+      "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"miss\"} 2.0",
+      "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"write_through_updated\"} 2.0"
+    ],
+    "mysql_after_delay": {
+      "Com_insert": 2011,
+      "Com_select": 330,
+      "Com_update": 4,
+      "Innodb_data_written": 8502272,
+      "Innodb_os_log_written": 1582080,
+      "Innodb_rows_read": 3029,
+      "Innodb_rows_updated": 4
+    },
+    "redis_after_delay": {
+      "total_commands_processed": 46,
+      "instantaneous_ops_per_sec": 4,
+      "evicted_keys": 0,
+      "keyspace_hits": 7,
+      "keyspace_misses": 7,
+      "dbsize": 2
+    },
+    "same_key_replay_after_delay": {
+      "idempotency_key": "v2-delay-ee3d14be8e894cc0a55cfd0759439973",
+      "seat_id": 530402,
+      "started_at": "2026-12-16T15:10:04.146909+09:00",
+      "response": {
+        "id": 25773,
+        "reservationCode": "a6d7e015-a977-4fbe-8d3e-2a0db5e01d8a",
+        "totalPrice": 10000,
+        "status": "PENDING_PAYMENT",
+        "expiredAt": "2026-12-16T06:17:03.078692"
+      },
+      "http_success": true,
+      "reservation_id": 25773,
+      "client_elapsed_ms": 148.61820358783007,
+      "finished_at": "2026-12-16T15:10:04.295558+09:00",
+      "database": {
+        "seat_links": 1,
+        "seat_status": "LOCKED",
+        "reservation_id": 25773,
+        "idempotency_rows": 1,
+        "idempotency_status": "SUCCEEDED",
+        "reservation_status": "PENDING_PAYMENT"
+      }
+    },
+    "map_after_delay": {
+      "status": "LOCKED",
+      "seat_count": 1000
+    },
+    "map_after_delay_delayed_seat": {
+      "status": "LOCKED",
+      "seat_count": 1000
+    },
+    "mysql_after_reconciliation": {
+      "Com_insert": 2012,
+      "Com_select": 354,
+      "Com_update": 4,
+      "Innodb_data_written": 8506880,
+      "Innodb_os_log_written": 1586688,
+      "Innodb_rows_read": 4040,
+      "Innodb_rows_updated": 4
+    },
+    "prometheus_after_reconciliation": [
+      "# HELP hikaricp_connections_timeout_total Connection timeout total count",
+      "# TYPE hikaricp_connections_timeout_total counter",
+      "hikaricp_connections_timeout_total{application=\"imticket-v2\",pool=\"HikariPool-1\"} 0.0",
+      "reservation_creation_transaction_seconds_count{application=\"imticket-v2\",outcome=\"committed\"} 2",
+      "# HELP seat_cache_operations_total  ",
+      "# TYPE seat_cache_operations_total counter",
+      "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"filled\"} 3.0",
+      "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"hit\"} 3.0",
+      "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"miss\"} 3.0",
+      "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"write_through_updated\"} 2.0"
+    ],
+    "hikari_after_reconciliation": {
+      "hikaricp_connections_active": 0.0,
+      "hikaricp_connections_idle": 7.0,
+      "hikaricp_connections_max": 30.0,
+      "hikaricp_connections_min": 5.0,
+      "hikaricp_connections_pending": 0.0,
+      "hikaricp_connections_timeout_total": 0.0
+    }
+  },
+  "identity": {
+    "fixture_manifest": "/home/ubuntu/imticket-seat-cache-lab/k6/fixtures/20261216T060958.297109Z_musical-low_05d77452/fixture-manifest.json",
+    "performance_time_id": 466,
+    "member_id": 1794,
+    "baseline_seat_id": 530401,
+    "delayed_seat_id": 530402
+  },
+  "fatal_error": {
+    "type": "TypeError",
+    "message": "unsupported operand type(s) for -: 'NoneType' and 'NoneType'"
+  },
+  "finished_at": "2026-12-16T15:10:04.702437+09:00",
+  "fixture_cleanup": "retained-for-investigation"
+}

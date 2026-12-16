@@ -1,5 +1,7 @@
 package org.example.ticket.notification.gateway;
 
+import org.example.ticket.notification.gateway.dto.EmailMessage;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;

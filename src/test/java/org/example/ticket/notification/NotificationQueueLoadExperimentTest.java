@@ -1,13 +1,16 @@
 package org.example.ticket.notification;
 
+import org.example.ticket.notification.testsupport.ConfirmedReservationFixture;
+import org.example.ticket.notification.testsupport.QueueMetricSnapshot;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.example.ticket.member.domain.Member;
-import org.example.ticket.member.domain.MemberRole;
+import org.example.ticket.member.constant.MemberRole;
 import org.example.ticket.member.repository.MemberRepository;
 import org.example.ticket.notification.domain.NotificationDelivery;
-import org.example.ticket.notification.domain.NotificationDeliveryStatus;
+import org.example.ticket.notification.constant.NotificationDeliveryStatus;
 import org.example.ticket.notification.event.ReservationConfirmedEvent;
 import org.example.ticket.notification.outbox.NotificationOutboxRepository;
 import org.example.ticket.notification.repository.NotificationDeliveryRepository;
@@ -22,9 +25,9 @@ import org.example.ticket.performance.repository.PerformanceTimeRepository;
 import org.example.ticket.reservation.dto.ReservationRequest;
 import org.example.ticket.reservation.service.ReservationBookingService;
 import org.example.ticket.seat.domain.Seat;
-import org.example.ticket.seat.domain.SeatStatus;
+import org.example.ticket.seat.constant.SeatStatus;
 import org.example.ticket.seat.repository.SeatRepository;
-import org.example.ticket.venue.domain.SeatGrade;
+import org.example.ticket.venue.constant.SeatGrade;
 import org.example.ticket.venue.domain.VenueHall;
 import org.example.ticket.venue.repository.VenueHallRepository;
 import org.junit.jupiter.api.Test;
@@ -108,10 +111,10 @@ class NotificationQueueLoadExperimentTest {
     // 합성 batch를 발행해 confirm 지연, 처리 수, Ready/Unacked, 최종 drain과 결과 파일을 측정한다.
     void publishes_synthetic_email_batch_and_measures_confirm_consumer_and_drain() throws Exception {
         assertThat(messageCount).isBetween(1, 50000);
-        Fixture fixture = createConfirmedFixture();
+        ConfirmedReservationFixture fixture = createConfirmedFixture();
         String runPrefix = "p1-" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
         awaitBrokerEmpty();
-        MetricSnapshot rabbitBefore = readRabbitMetrics();
+        QueueMetricSnapshot rabbitBefore = readRabbitMetrics();
         JsonNode gatewayBefore = readGatewayMetrics(runPrefix);
 
         Map<String, Instant> eventTimes = new LinkedHashMap<>(messageCount);
@@ -131,7 +134,7 @@ class NotificationQueueLoadExperimentTest {
         });
         sampler.scheduleAtFixedRate(() -> {
             try {
-                MetricSnapshot snapshot = readRabbitMetrics();
+                QueueMetricSnapshot snapshot = readRabbitMetrics();
                 maxReady.accumulateAndGet(snapshot.ready(), Math::max);
                 maxUnacked.accumulateAndGet(snapshot.unacked(), Math::max);
                 maxDlqReady.accumulateAndGet(snapshot.dlqReady(), Math::max);
@@ -190,11 +193,11 @@ class NotificationQueueLoadExperimentTest {
                     runPrefix, "EMAIL", recipient, NotificationDeliveryStatus.ACCEPTED);
             long failed = deliveryRepository.countByEventIdStartingWithAndChannelAndRecipientIdAndStatus(
                     runPrefix, "EMAIL", recipient, NotificationDeliveryStatus.FAILED);
-            MetricSnapshot snapshot = readRabbitMetrics();
+            QueueMetricSnapshot snapshot = readRabbitMetrics();
             return accepted + failed == messageCount || snapshot.dlqReady() > 0;
         });
         await().atMost(Duration.ofMinutes(2)).untilAsserted(() -> {
-            MetricSnapshot snapshot = readRabbitMetrics();
+            QueueMetricSnapshot snapshot = readRabbitMetrics();
             assertThat(snapshot.ready()).isZero();
             assertThat(snapshot.unacked()).isZero();
         });
@@ -220,7 +223,7 @@ class NotificationQueueLoadExperimentTest {
                 .toList();
         JsonNode gatewayAfter = readGatewayMetrics(runPrefix);
 
-        MetricSnapshot rabbitAfter = readRabbitMetrics();
+        QueueMetricSnapshot rabbitAfter = readRabbitMetrics();
         long acknowledgedDelta = rabbitAfter.acknowledged() - rabbitBefore.acknowledged();
         long receivedConfirmDelta = rabbitAfter.receivedConfirm() - rabbitBefore.receivedConfirm();
 
@@ -234,7 +237,7 @@ class NotificationQueueLoadExperimentTest {
                         delivery.getUpdatedAt()).toMillis()))
                 .sorted()
                 .toList();
-        MetricSnapshot rabbitFinal = readRabbitMetrics();
+        QueueMetricSnapshot rabbitFinal = readRabbitMetrics();
 
         Map<String, Object> summary = new LinkedHashMap<>();
         summary.put("runPrefix", runPrefix);
@@ -291,7 +294,7 @@ class NotificationQueueLoadExperimentTest {
     }
 
     // Email 소비자가 예약 상태를 확인할 수 있도록 합성 확정 예약 fixture를 저장한다.
-    private Fixture createConfirmedFixture() {
+    private ConfirmedReservationFixture createConfirmedFixture() {
         Member member = memberRepository.save(Member.builder()
                 .username("notification-p1-" + UUID.randomUUID())
                 .passwordHash("not-used-in-service-test")
@@ -334,13 +337,13 @@ class NotificationQueueLoadExperimentTest {
                     businessEvent.getEventId(), "EMAIL", recipient).orElseThrow();
             assertThat(delivery.getStatus()).isEqualTo(NotificationDeliveryStatus.ACCEPTED);
         });
-        return new Fixture(member.getId(), reservation.id());
+        return new ConfirmedReservationFixture(member.getId(), reservation.id());
     }
 
     // Ready/Unacked가 0이 될 때까지 기다려 drain 종료 시점을 판정한다.
     private void awaitBrokerEmpty() {
         await().atMost(Duration.ofSeconds(20)).untilAsserted(() -> {
-            MetricSnapshot metrics = readRabbitMetrics();
+            QueueMetricSnapshot metrics = readRabbitMetrics();
             assertThat(metrics.ready()).isZero();
             assertThat(metrics.unacked()).isZero();
             assertThat(metrics.dlqReady()).isZero();
@@ -348,7 +351,7 @@ class NotificationQueueLoadExperimentTest {
     }
 
     // RabbitMQ Prometheus endpoint에서 관련 queue 누적 상태를 추출한다.
-    private MetricSnapshot readRabbitMetrics() {
+    private QueueMetricSnapshot readRabbitMetrics() {
         try {
             HttpRequest request = HttpRequest.newBuilder(URI.create(rabbitMetricsUrl)).GET().build();
             HttpResponse<String> response = HTTP.send(request, HttpResponse.BodyHandlers.ofString());
@@ -357,7 +360,7 @@ class NotificationQueueLoadExperimentTest {
             }
             String body = response.body();
             String detailed = readText(rabbitDetailedMetricsUrl);
-            return new MetricSnapshot(
+            return new QueueMetricSnapshot(
                     labeledMetric(detailed, "rabbitmq_detailed_queue_messages_ready", "notification.email"),
                     labeledMetric(detailed, "rabbitmq_detailed_queue_messages_unacked", "notification.email"),
                     labeledMetric(detailed, "rabbitmq_detailed_queue_messages_ready", "notification.email.dlq"),
@@ -457,11 +460,4 @@ class NotificationQueueLoadExperimentTest {
         Files.writeString(directory.resolve(runPrefix + ".csv"), csv, StandardCharsets.UTF_8);
     }
 
-    // 합성 Email 작업이 발송 전 예약 상태를 확인할 수 있도록 저장한 ID다.
-    private record Fixture(Long memberId, Long reservationId) {
-    }
-
-    // 한 시점의 broker queue와 consumer 처리 누적값을 함께 보존한다.
-    private record MetricSnapshot(long ready, long unacked, long dlqReady, long acknowledged, long receivedConfirm) {
-    }
 }

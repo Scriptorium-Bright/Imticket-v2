@@ -1,0 +1,1264 @@
+{
+  "schema_version": 1,
+  "fault": "F02_client_response_loss_idempotent_replay",
+  "project": "imticket-seat-cache",
+  "mode": "OFF",
+  "isolation": "TRANSACTION_READ_COMMITTED",
+  "repeat": 1,
+  "started_at": "2026-12-15T22:52:43.986730+09:00",
+  "stages": {},
+  "attempts": [
+    {
+      "attempt": 1,
+      "seat_id": 518951,
+      "idempotency_key": "reserve-f02-261215135243-1-1",
+      "started_at": "2026-12-15T22:52:44.863641+09:00",
+      "client": {
+        "body_sent_at": "2026-12-15T22:52:44.909692+09:00",
+        "response_read": false,
+        "client_closed_connection_before_reading_response": true,
+        "payload_bytes": 47
+      },
+      "database_observations": [
+        {
+          "observed_at": "2026-12-15T22:52:45.037203+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:45.376919+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:45.714074+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:46.050157+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:46.387430+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:46.722139+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:47.058424+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:47.396463+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:47.733898+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:48.069671+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:48.409620+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:48.754060+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:49.096704+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:49.432669+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:49.774486+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:50.189106+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:50.526637+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:50.862715+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:51.210046+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:51.548747+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:51.887116+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:52.225921+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:52.566029+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:52.906980+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:53.256594+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:53.592716+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:53.927287+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:54.266255+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:54.614819+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:54.959837+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:55.298776+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:55.637875+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:55.973128+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:56.310634+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:56.651008+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:56.988083+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:57.325542+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:57.662608+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:58.002353+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:58.344145+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:58.679261+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:59.017546+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:59.352327+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:52:59.689575+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:00.032031+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        }
+      ],
+      "database_after_wait": {
+        "seat_links": 0,
+        "seat_status": "MISSING",
+        "reservation_id": null,
+        "idempotency_rows": 0,
+        "idempotency_status": "MISSING",
+        "reservation_status": "MISSING"
+      },
+      "qualified_as_committed_response_loss": false
+    },
+    {
+      "attempt": 2,
+      "seat_id": 518952,
+      "idempotency_key": "reserve-f02-261215135243-1-2",
+      "started_at": "2026-12-15T22:53:00.375623+09:00",
+      "client": {
+        "body_sent_at": "2026-12-15T22:53:00.383199+09:00",
+        "response_read": false,
+        "client_closed_connection_before_reading_response": true,
+        "payload_bytes": 47
+      },
+      "database_observations": [
+        {
+          "observed_at": "2026-12-15T22:53:00.527174+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:00.887178+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:01.228775+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:01.566929+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:01.909889+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:02.247141+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:02.586345+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:02.921849+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:03.273898+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:03.612132+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:03.947605+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:04.287638+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:04.626326+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:04.965752+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:05.305515+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:05.646950+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:06.000227+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:06.343868+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:06.684183+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:07.022163+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:07.359510+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:07.697329+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:08.035249+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:08.370032+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:08.706270+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:09.043727+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:09.379206+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:09.713293+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:10.053278+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:10.389114+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:10.726407+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:11.065961+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:11.406759+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:11.755985+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:12.094947+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:12.431015+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:12.770017+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:13.110425+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:13.447603+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:13.783246+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:14.123418+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:14.461945+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:14.796617+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:15.144359+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:15.482407+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        }
+      ],
+      "database_after_wait": {
+        "seat_links": 0,
+        "seat_status": "MISSING",
+        "reservation_id": null,
+        "idempotency_rows": 0,
+        "idempotency_status": "MISSING",
+        "reservation_status": "MISSING"
+      },
+      "qualified_as_committed_response_loss": false
+    },
+    {
+      "attempt": 3,
+      "seat_id": 518953,
+      "idempotency_key": "reserve-f02-261215135243-1-3",
+      "started_at": "2026-12-15T22:53:15.820163+09:00",
+      "client": {
+        "body_sent_at": "2026-12-15T22:53:15.826212+09:00",
+        "response_read": false,
+        "client_closed_connection_before_reading_response": true,
+        "payload_bytes": 47
+      },
+      "database_observations": [
+        {
+          "observed_at": "2026-12-15T22:53:15.963721+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:16.299132+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:16.635461+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:16.973628+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:17.323634+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:17.672186+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:18.015034+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:18.351978+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:18.690423+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:19.027453+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:19.362533+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:19.698980+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:20.036812+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:20.375919+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:20.713895+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:21.052248+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:21.387688+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:21.725093+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:22.061114+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:22.396491+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:22.740205+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:23.093738+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:23.436089+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:23.771164+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:24.105571+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:24.442745+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:24.779461+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:25.115433+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:25.453437+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:25.793235+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:26.130927+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:26.471933+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:26.811697+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:27.150409+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:27.490918+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:27.826557+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:28.166034+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:28.529818+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:28.876690+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:29.218228+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:29.557480+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:29.894724+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:30.233392+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:30.576617+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:30.912039+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        }
+      ],
+      "database_after_wait": {
+        "seat_links": 0,
+        "seat_status": "MISSING",
+        "reservation_id": null,
+        "idempotency_rows": 0,
+        "idempotency_status": "MISSING",
+        "reservation_status": "MISSING"
+      },
+      "qualified_as_committed_response_loss": false
+    },
+    {
+      "attempt": 4,
+      "seat_id": 518954,
+      "idempotency_key": "reserve-f02-261215135243-1-4",
+      "started_at": "2026-12-15T22:53:31.273600+09:00",
+      "client": {
+        "body_sent_at": "2026-12-15T22:53:31.284598+09:00",
+        "response_read": false,
+        "client_closed_connection_before_reading_response": true,
+        "payload_bytes": 47
+      },
+      "database_observations": [
+        {
+          "observed_at": "2026-12-15T22:53:31.417668+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:31.755286+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:32.096362+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:32.432592+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:32.768486+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:33.105968+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:33.442080+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:33.777490+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:34.120241+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:34.464521+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:34.801446+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:35.139702+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:35.474963+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:35.810965+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:36.147459+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:36.483998+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:36.821815+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:37.161897+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:37.496703+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:37.835611+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:38.173942+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:38.512312+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:38.849145+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:39.188112+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:39.522392+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:39.864333+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:40.215457+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:40.551131+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:40.887358+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:41.230157+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:41.567509+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:41.905259+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:42.253855+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:42.589166+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:42.925919+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:43.270206+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:43.611862+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:43.949471+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:44.287812+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:44.621944+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:44.958633+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:45.305092+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:45.650012+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:45.988425+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:46.325048+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        }
+      ],
+      "database_after_wait": {
+        "seat_links": 0,
+        "seat_status": "MISSING",
+        "reservation_id": null,
+        "idempotency_rows": 0,
+        "idempotency_status": "MISSING",
+        "reservation_status": "MISSING"
+      },
+      "qualified_as_committed_response_loss": false
+    },
+    {
+      "attempt": 5,
+      "seat_id": 518955,
+      "idempotency_key": "reserve-f02-261215135243-1-5",
+      "started_at": "2026-12-15T22:53:46.663526+09:00",
+      "client": {
+        "body_sent_at": "2026-12-15T22:53:46.668978+09:00",
+        "response_read": false,
+        "client_closed_connection_before_reading_response": true,
+        "payload_bytes": 47
+      },
+      "database_observations": [
+        {
+          "observed_at": "2026-12-15T22:53:46.801953+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:47.137906+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:47.472439+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:47.809040+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:48.144544+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:48.486572+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:48.822889+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:49.160557+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:49.494735+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:49.829423+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:50.168756+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:50.505001+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:50.842310+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:51.188419+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:51.538968+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:51.877976+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:52.214176+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:52.551697+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:52.888246+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:53.227676+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:53.578645+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:53.914735+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:54.254518+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:54.595869+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:54.933035+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:55.304539+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:55.642793+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:55.980022+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:56.318936+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:56.672372+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:57.015052+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:57.358600+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:57.695335+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:58.029195+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:58.364571+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:58.702251+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:59.039531+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:59.377484+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:53:59.714596+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:54:00.051280+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:54:00.392545+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:54:00.732248+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:54:01.067443+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:54:01.414461+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        },
+        {
+          "observed_at": "2026-12-15T22:54:01.753682+09:00",
+          "status": "MISSING",
+          "reservation_status": "MISSING"
+        }
+      ],
+      "database_after_wait": {
+        "seat_links": 0,
+        "seat_status": "MISSING",
+        "reservation_id": null,
+        "idempotency_rows": 0,
+        "idempotency_status": "MISSING",
+        "reservation_status": "MISSING"
+      },
+      "qualified_as_committed_response_loss": false
+    }
+  ],
+  "identity": {
+    "fixture_manifest": "/home/ubuntu/imticket-seat-cache-lab/k6/fixtures/20261215T135244.382232Z_seat-cache-fault_71124f35/fixture-manifest.json",
+    "member_id": 1529,
+    "performance_time_id": 237,
+    "available_seat_count": 50
+  },
+  "fatal_error": {
+    "type": "RuntimeError",
+    "message": "No disconnect request was proven committed; F02 is inconclusive"
+  },
+  "fixture_cleanup": "retained-for-investigation",
+  "finished_at": "2026-12-15T22:54:02.098089+09:00"
+}

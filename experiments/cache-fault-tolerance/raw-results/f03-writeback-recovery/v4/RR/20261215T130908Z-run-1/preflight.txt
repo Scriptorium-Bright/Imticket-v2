@@ -1,0 +1,20 @@
+started_at_utc=2026-12-15T13:09:31.891270452Z
+mode=COALESCING
+isolation=RR
+repeat=1
+NAME                               IMAGE                                     COMMAND                  SERVICE      CREATED          STATUS                    PORTS
+imticket-seat-cache-app-1          imticket-seat-cache-app:rerun-1000-1500   "java -jar /app/app.…"   app          23 seconds ago   Up 16 seconds             8080/tcp
+imticket-seat-cache-mailpit-1      axllent/mailpit:v1.27                     "/mailpit"               mailpit      6 hours ago      Up 4 hours (healthy)      1025/tcp, 1110/tcp, 8025/tcp
+imticket-seat-cache-mysql-1        mysql:8.4                                 "docker-entrypoint.s…"   mysql        6 hours ago      Up 4 hours (healthy)      3306/tcp, 33060/tcp
+imticket-seat-cache-nginx-1        nginx:stable-alpine                       "/docker-entrypoint.…"   nginx        23 seconds ago   Up 15 seconds             127.0.0.1:28080->80/tcp
+imticket-seat-cache-prometheus-1   prom/prometheus:v3.13.0                   "/bin/prometheus --c…"   prometheus   22 minutes ago   Up 22 minutes             127.0.0.1:29090->9090/tcp
+imticket-seat-cache-queue-1        imticket-seat-cache-queue                 "python server.py"       queue        6 hours ago      Up 4 hours (healthy)      8081/tcp
+imticket-seat-cache-queue2-1       imticket-seat-cache-queue2                "python server.py"       queue2       6 hours ago      Up 4 hours (healthy)      8081/tcp
+imticket-seat-cache-rabbitmq-1     rabbitmq:3.13-management                  "docker-entrypoint.s…"   rabbitmq     6 hours ago      Up 4 hours (healthy)      4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+imticket-seat-cache-redis-1        redis:7.4-alpine                          "docker-entrypoint.s…"   redis        6 hours ago      Up 4 hours (healthy)      6379/tcp
+imticket-seat-cache-seat-redis-1   redis:7.4-alpine                          "docker-entrypoint.s…"   seat-redis   24 seconds ago   Up 21 seconds (healthy)   6379/tcp
+app_image_id=sha256:cb474b8777c0eb4ef3a066a7a315b4c07de8d2ab795a70e96b5fc9a66c7c3efb app_container=d6759f4e21e63928bd4e71019690e1409270c0a407dc225956e764a3c5629903
+seat_redis_image_id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe seat_redis_container=f9c0e7b0c54fabdfff065784bc9e7e178b24ff28253f73afbe3b13439885c93d
+@@version	@@global.transaction_isolation	@@innodb_flush_log_at_trx_commit	@@sync_binlog
+8.4.13	REPEATABLE-READ	1	1
+finished_at_utc=2026-12-15T13:09:53.353492383Z

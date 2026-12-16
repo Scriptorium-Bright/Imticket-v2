@@ -1,5 +1,7 @@
 package org.example.ticket.member.domain;
 
+import org.example.ticket.member.constant.MemberRole;
+
 import jakarta.persistence.*;
 import lombok.*;
 

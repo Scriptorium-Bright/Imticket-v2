@@ -1,0 +1,50 @@
+services:
+  mysql:
+    container_name: !reset null
+    ports: !reset []
+
+  rabbitmq:
+    ports: !reset []
+
+  mailpit:
+    ports: !reset []
+
+  app:
+    container_name: !reset null
+    build:
+      context: ${SEAT_CACHE_BUILD_CONTEXT:-.}
+    image: imticket-seat-cache-app:${SEAT_CACHE_APP_TAG:-v0}
+    pull_policy: never
+    environment:
+      SPRING_DATASOURCE_HIKARI_TRANSACTION_ISOLATION: ${SEAT_CACHE_ISOLATION:-TRANSACTION_REPEATABLE_READ}
+      RESERVATION_HOLD_DURATION: ${RESERVATION_HOLD_DURATION:-7m}
+      RESERVATION_EXPIRATION_FIXED_DELAY: ${RESERVATION_EXPIRATION_FIXED_DELAY:-30s}
+
+  redis:
+    container_name: !reset null
+
+  queue:
+    container_name: !reset null
+    environment:
+      QUEUE_GATE_ENABLED: "true"
+
+  queue2:
+    container_name: !reset null
+    environment:
+      QUEUE_GATE_ENABLED: "true"
+
+  nginx:
+    container_name: !reset null
+    environment:
+      QUEUE_AUTH_DIRECTIVE: auth_request /_queue/validate;
+    ports: !override
+      - "127.0.0.1:${SEAT_CACHE_HTTP_PORT:-28080}:80"
+
+  prometheus:
+    container_name: !reset null
+    ports: !override
+      - "127.0.0.1:${SEAT_CACHE_PROMETHEUS_PORT:-29090}:9090"
+
+  grafana:
+    container_name: !reset null
+    ports: !reset []

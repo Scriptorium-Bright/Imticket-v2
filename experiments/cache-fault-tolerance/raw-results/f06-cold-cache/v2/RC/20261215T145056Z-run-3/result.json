@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "fault": "F06_cold_cache_concurrent_burst",
+  "project": "imticket-seat-cache",
+  "mode": "WRITE_THROUGH",
+  "isolation": "TRANSACTION_READ_COMMITTED",
+  "repeat": 3,
+  "concurrency": 64,
+  "seat_map_rps": "1000",
+  "started_at": "2026-12-15T23:50:57.365171+09:00",
+  "stages": {},
+  "identity": {
+    "fixture_manifest": "/home/ubuntu/imticket-seat-cache-lab/k6/fixtures/20261215T145057.473589Z_seat-cache-fault_f52a523c/fixture-manifest.json",
+    "performance_time_id": 277,
+    "seat_count": 50
+  },
+  "seat_redis_flush": "OK",
+  "seat_redis_cold_state": {
+    "total_commands_processed": 1,
+    "instantaneous_ops_per_sec": 0,
+    "evicted_keys": 0,
+    "keyspace_hits": 0,
+    "keyspace_misses": 0,
+    "dbsize": 0
+  },
+  "metrics_before": [
+    "# HELP seat_cache_operations_total  ",
+    "# TYPE seat_cache_operations_total counter",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"filled\"} 5.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"hit\"} 254.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"miss\"} 5.0"
+  ],
+  "mysql_before_cold": {
+    "Com_select": 156278,
+    "Innodb_buffer_pool_read_requests": 1334596,
+    "Innodb_buffer_pool_reads": 1274,
+    "Innodb_rows_read": 34466
+  },
+  "redis_before_cold": {
+    "total_commands_processed": 3,
+    "instantaneous_ops_per_sec": 1,
+    "evicted_keys": 0,
+    "keyspace_hits": 0,
+    "keyspace_misses": 0,
+    "dbsize": 0
+  },
+  "cold_started_at": "2026-12-15T23:50:58.349912+09:00",
+  "cold_burst": {
+    "request_count": 64,
+    "success_count": 64,
+    "error_count": 0,
+    "status_counts": {
+      "200": 64
+    },
+    "elapsed_seconds": 0.15693910885602236,
+    "throughput_rps": 407.8014745114572,
+    "latency_ms": {
+      "min": 48.33006765693426,
+      "mean": 113.78136691928376,
+      "p50": 122.65392579138279,
+      "p95": 145.58872766792774,
+      "p99": 148.52103404700756,
+      "max": 149.3531223386526
+    },
+    "body_bytes": {
+      "min": 5498,
+      "max": 5498
+    },
+    "errors": []
+  },
+  "cold_finished_at": "2026-12-15T23:50:58.507230+09:00",
+  "mysql_after_cold": {
+    "Com_select": 156291,
+    "Innodb_buffer_pool_read_requests": 1334668,
+    "Innodb_buffer_pool_reads": 1274,
+    "Innodb_rows_read": 34516
+  },
+  "mysql_cold_delta": {
+    "Com_select": 13,
+    "Innodb_rows_read": 50,
+    "Innodb_buffer_pool_read_requests": 72,
+    "Innodb_buffer_pool_reads": 0
+  },
+  "redis_after_cold": {
+    "total_commands_processed": 82,
+    "instantaneous_ops_per_sec": 49,
+    "evicted_keys": 0,
+    "keyspace_hits": 64,
+    "keyspace_misses": 9,
+    "dbsize": 2
+  },
+  "redis_cold_delta": {
+    "keyspace_hits": 64,
+    "total_commands_processed": 79,
+    "instantaneous_ops_per_sec": 48,
+    "dbsize": 2,
+    "evicted_keys": 0,
+    "keyspace_misses": 9
+  },
+  "metrics_after_cold": [
+    "# HELP seat_cache_operations_total  ",
+    "# TYPE seat_cache_operations_total counter",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"filled\"} 6.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"hit\"} 317.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"miss\"} 6.0"
+  ],
+  "warm_started_at": "2026-12-15T23:50:58.786509+09:00",
+  "warm_burst": {
+    "request_count": 64,
+    "success_count": 64,
+    "error_count": 0,
+    "status_counts": {
+      "200": 64
+    },
+    "elapsed_seconds": 0.1619487926363945,
+    "throughput_rps": 395.18664485317925,
+    "latency_ms": {
+      "min": 52.736787125468254,
+      "mean": 112.04206830007024,
+      "p50": 122.7323254570365,
+      "p95": 151.2528583407402,
+      "p99": 152.37274765968323,
+      "max": 157.6120350509882
+    },
+    "body_bytes": {
+      "min": 5498,
+      "max": 5498
+    },
+    "errors": []
+  },
+  "warm_finished_at": "2026-12-15T23:50:58.948909+09:00",
+  "mysql_after_warm": {
+    "Com_select": 156309,
+    "Innodb_buffer_pool_read_requests": 1334743,
+    "Innodb_buffer_pool_reads": 1274,
+    "Innodb_rows_read": 34516
+  },
+  "mysql_warm_delta": {
+    "Com_select": 18,
+    "Innodb_rows_read": 0,
+    "Innodb_buffer_pool_read_requests": 75,
+    "Innodb_buffer_pool_reads": 0
+  },
+  "redis_after_warm": {
+    "total_commands_processed": 148,
+    "instantaneous_ops_per_sec": 90,
+    "evicted_keys": 0,
+    "keyspace_hits": 128,
+    "keyspace_misses": 9,
+    "dbsize": 2
+  },
+  "redis_warm_delta": {
+    "keyspace_hits": 64,
+    "total_commands_processed": 66,
+    "instantaneous_ops_per_sec": 41,
+    "dbsize": 0,
+    "evicted_keys": 0,
+    "keyspace_misses": 0
+  },
+  "metrics_after_warm": [
+    "# HELP seat_cache_operations_total  ",
+    "# TYPE seat_cache_operations_total counter",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"filled\"} 6.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"hit\"} 381.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"miss\"} 6.0"
+  ],
+  "database_seat_state": {
+    "total": 50,
+    "locked": 0,
+    "reserved": 0,
+    "available": 50
+  },
+  "verdict": {
+    "cold_burst_all_reads_valid": true,
+    "warm_burst_all_reads_valid": true,
+    "seat_redis_empty_before_burst": true,
+    "database_seats_unchanged": true,
+    "projection_queue_empty": true
+  },
+  "finished_at": "2026-12-15T23:50:59.428274+09:00",
+  "fixture_cleanup": "deleted-after-reconciliation"
+}

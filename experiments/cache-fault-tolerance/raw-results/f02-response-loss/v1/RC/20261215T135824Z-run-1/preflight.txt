@@ -1,0 +1,19 @@
+started_at_utc=2026-12-15T13:58:24.120278357Z
+mode=CACHE_ASIDE
+isolation=RC
+repeat=1
+NAME                               IMAGE                                     COMMAND                  SERVICE      CREATED          STATUS                    PORTS
+imticket-seat-cache-app-1          imticket-seat-cache-app:rerun-1000-1500   "java -jar /app/app.…"   app          24 seconds ago   Up 16 seconds             8080/tcp
+imticket-seat-cache-mailpit-1      axllent/mailpit:v1.27                     "/mailpit"               mailpit      6 hours ago      Up 5 hours (healthy)      1025/tcp, 1110/tcp, 8025/tcp
+imticket-seat-cache-mysql-1        mysql:8.4                                 "docker-entrypoint.s…"   mysql        6 hours ago      Up 20 minutes (healthy)   3306/tcp, 33060/tcp
+imticket-seat-cache-nginx-1        nginx:stable-alpine                       "/docker-entrypoint.…"   nginx        23 seconds ago   Up 15 seconds             127.0.0.1:28080->80/tcp
+imticket-seat-cache-prometheus-1   prom/prometheus:v3.13.0                   "/bin/prometheus --c…"   prometheus   23 seconds ago   Up 16 seconds             127.0.0.1:29090->9090/tcp
+imticket-seat-cache-queue-1        imticket-seat-cache-queue                 "python server.py"       queue        6 hours ago      Up 5 hours (healthy)      8081/tcp
+imticket-seat-cache-queue2-1       imticket-seat-cache-queue2                "python server.py"       queue2       6 hours ago      Up 5 hours (healthy)      8081/tcp
+imticket-seat-cache-rabbitmq-1     rabbitmq:3.13-management                  "docker-entrypoint.s…"   rabbitmq     6 hours ago      Up 5 hours (healthy)      4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+imticket-seat-cache-redis-1        redis:7.4-alpine                          "docker-entrypoint.s…"   redis        6 hours ago      Up 5 hours (healthy)      6379/tcp
+imticket-seat-cache-seat-redis-1   redis:7.4-alpine                          "docker-entrypoint.s…"   seat-redis   24 seconds ago   Up 22 seconds (healthy)   6379/tcp
+app_image_id=sha256:cb474b8777c0eb4ef3a066a7a315b4c07de8d2ab795a70e96b5fc9a66c7c3efb app_container=75c95581775b6e22ccfbe4dd6a781170e730684248e7d91f5d7ff273b7ca07ae
+mysql_image_id=sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 mysql_container=69abde07ee9a188c0954986c41278119e14db3ec63608019d254288b33fa0414
+7	READ-COMMITTED
+finished_at_utc=2026-12-15T13:58:27.113695323Z

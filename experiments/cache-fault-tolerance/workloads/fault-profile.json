@@ -1,0 +1,20 @@
+{
+  "seat-cache-fault": {
+    "seatCount": 50,
+    "targetUsers": 1,
+    "referenceAttemptors": 1,
+    "peakJourneyArrivalRate": 1,
+    "hotSeatRatio": 0,
+    "hotTrafficRatio": 0,
+    "seatSelectionRatio": [1, 0, 0]
+  },
+  "seat-cache-normal": {
+    "seatCount": 50,
+    "targetUsers": 1,
+    "referenceAttemptors": 1,
+    "peakJourneyArrivalRate": 1,
+    "hotSeatRatio": 0,
+    "hotTrafficRatio": 0,
+    "seatSelectionRatio": [1, 0, 0]
+  }
+}

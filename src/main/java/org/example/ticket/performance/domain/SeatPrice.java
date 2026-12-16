@@ -2,7 +2,7 @@ package org.example.ticket.performance.domain;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.example.ticket.venue.domain.SeatGrade;
+import org.example.ticket.venue.constant.SeatGrade;
 
 @Entity
 @Table(name = "seat_price",

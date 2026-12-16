@@ -1,0 +1,23 @@
+started_at_utc=2026-12-15T15:39:04.843693910Z
+mode=COALESCING
+isolation=RC
+repeat=1
+worker_poll_delay=10m during staging
+NAME                               IMAGE                                     COMMAND                  SERVICE      CREATED          STATUS                    PORTS
+imticket-seat-cache-app-1          imticket-seat-cache-app:rerun-1000-1500   "java -jar /app/app.…"   app          19 seconds ago   Up 17 seconds             8080/tcp
+imticket-seat-cache-mailpit-1      axllent/mailpit:v1.27                     "/mailpit"               mailpit      3 minutes ago    Up 3 minutes (healthy)    1025/tcp, 1110/tcp, 8025/tcp
+imticket-seat-cache-mysql-1        mysql:8.4                                 "docker-entrypoint.s…"   mysql        3 minutes ago    Up 3 minutes (healthy)    3306/tcp, 33060/tcp
+imticket-seat-cache-nginx-1        nginx:stable-alpine                       "/docker-entrypoint.…"   nginx        19 seconds ago   Up 17 seconds             127.0.0.1:28080->80/tcp
+imticket-seat-cache-queue-1        imticket-seat-cache-queue                 "python server.py"       queue        3 minutes ago    Up 3 minutes (healthy)    8081/tcp
+imticket-seat-cache-queue2-1       imticket-seat-cache-queue2                "python server.py"       queue2       3 minutes ago    Up 3 minutes (healthy)    8081/tcp
+imticket-seat-cache-rabbitmq-1     rabbitmq:3.13-management                  "docker-entrypoint.s…"   rabbitmq     3 minutes ago    Up 3 minutes (healthy)    4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+imticket-seat-cache-redis-1        redis:7.4-alpine                          "docker-entrypoint.s…"   redis        3 minutes ago    Up 3 minutes (healthy)    6379/tcp
+imticket-seat-cache-seat-redis-1   redis:7.4-alpine                          "docker-entrypoint.s…"   seat-redis   43 seconds ago   Up 40 seconds (healthy)   6379/tcp
+app_image=sha256:45970443aaf55dc8d0edd775dfa6800f3377a9b666dfb1a57d8042e91d6adc5d container=44381b2feff830320543a8d8206977c86cdd4698c52eee69faa6745aebb7cea6
+@@version	@@global.transaction_isolation	@@innodb_flush_log_at_trx_commit	@@sync_binlog
+8.4.13	REPEATABLE-READ	1	1
+Field	Type	Null	Key	Default	Extra
+id	bigint	NO	PRI	NULL	auto_increment
+created_at	datetime(6)	NO		NULL	
+seat_ids	tinytext	NO		NULL	
+finished_at_utc=2026-12-15T15:39:26.817501411Z

@@ -1,11 +1,11 @@
 package org.example.ticket.notification.consumer;
 
 import com.rabbitmq.client.Channel;
-import io.micrometer.core.instrument.MeterRegistry;
 import lombok.RequiredArgsConstructor;
 import org.example.ticket.notification.event.InAppEvent;
 import org.example.ticket.notification.event.ReservationConfirmedEvent;
 import org.example.ticket.notification.inbox.InAppNotifications;
+import org.example.ticket.notification.metrics.NotificationInAppMetrics;
 import org.springframework.amqp.core.Message;
 import org.springframework.amqp.rabbit.annotation.RabbitHandler;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
@@ -21,7 +21,7 @@ import java.io.IOException;
 // 역할: 확정·상태·좌석 반환·판매 시작 이벤트를 인앱 알림 저장 경로로 전달한다.
 public class InAppConsumer {
     private final InAppNotifications notifications;
-    private final MeterRegistry metrics;
+    private final NotificationInAppMetrics metrics;
 
     @RabbitHandler
     // 예매 확정 이벤트의 인앱 저장 결과에 따라 전달을 ACK한다.
@@ -36,7 +36,7 @@ public class InAppConsumer {
             switch (event.type()) {
                 case RESERVATION_EXPIRED, REFUND_PENDING -> notifications.reservationStatus(event);
                 case SALE_OPENING -> notifications.saleOpening(event);
-                case SEATS_RELEASED -> metrics.timer("notification.in-app.seat-fanout").record(() -> fanOut(event));
+                case SEATS_RELEASED -> metrics.recordSeatFanout(() -> fanOut(event));
             }
         });
     }

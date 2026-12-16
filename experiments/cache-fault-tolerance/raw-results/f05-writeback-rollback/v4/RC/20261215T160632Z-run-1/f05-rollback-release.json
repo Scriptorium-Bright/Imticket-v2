@@ -1,0 +1,5 @@
+{
+  "trigger": "f05_force_projection_job_delete_failure",
+  "released_at": "2026-12-16T01:07:14.039366+09:00",
+  "trigger_exists_after_drop": false
+}

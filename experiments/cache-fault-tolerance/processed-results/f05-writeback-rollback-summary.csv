@@ -1,0 +1,7 @@
+version,run_id,atomic_rollback_observed,trigger_removed,final_reservation,final_payment,final_physical_seat,final_map,final_pending_jobs,recovered_after_fault,raw_result
+v3,20261215T160313Z-run-1,True,True,CONFIRMED,APPLIED,RESERVED,RESERVED,0,True,experiments/cache-fault-tolerance/raw-results/f05-writeback-rollback/v3/RC/20261215T160313Z-run-1/f05-rollback-verification.json
+v3,20261215T160359Z-run-2,True,True,CONFIRMED,APPLIED,RESERVED,RESERVED,0,True,experiments/cache-fault-tolerance/raw-results/f05-writeback-rollback/v3/RC/20261215T160359Z-run-2/f05-rollback-verification.json
+v3,20261215T160446Z-run-3,True,True,CONFIRMED,APPLIED,RESERVED,RESERVED,0,True,experiments/cache-fault-tolerance/raw-results/f05-writeback-rollback/v3/RC/20261215T160446Z-run-3/f05-rollback-verification.json
+v4,20261215T160632Z-run-1,True,True,CONFIRMED,APPLIED,RESERVED,RESERVED,0,True,experiments/cache-fault-tolerance/raw-results/f05-writeback-rollback/v4/RC/20261215T160632Z-run-1/f05-rollback-verification.json
+v4,20261215T160715Z-run-2,True,True,CONFIRMED,APPLIED,RESERVED,RESERVED,0,True,experiments/cache-fault-tolerance/raw-results/f05-writeback-rollback/v4/RC/20261215T160715Z-run-2/f05-rollback-verification.json
+v4,20261215T160801Z-run-3,True,True,CONFIRMED,APPLIED,RESERVED,RESERVED,0,True,experiments/cache-fault-tolerance/raw-results/f05-writeback-rollback/v4/RC/20261215T160801Z-run-3/f05-rollback-verification.json

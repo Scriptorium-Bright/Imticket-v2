@@ -1,5 +1,8 @@
 package org.example.ticket.seat.service;
 
+import org.example.ticket.seat.constant.SeatStatus;
+import org.example.ticket.venue.constant.SeatGrade;
+
 import lombok.RequiredArgsConstructor;
 import org.example.ticket.performance.domain.*;
 import org.example.ticket.performance.repository.SeatPriceRepository;

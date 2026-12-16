@@ -1,0 +1,21 @@
+started_at_utc=2026-12-15T18:29:22.727493562Z
+mode=CACHE_ASIDE
+version=v1
+policy=allkeys-lru
+isolation=RC
+repeat=2
+NAME                               IMAGE                                     COMMAND                  SERVICE      CREATED          STATUS                    PORTS
+imticket-seat-cache-app-1          imticket-seat-cache-app:rerun-1000-1500   "java -jar /app/app.…"   app          35 seconds ago   Up 24 seconds             8080/tcp
+imticket-seat-cache-mailpit-1      axllent/mailpit:v1.27                     "/mailpit"               mailpit      4 minutes ago    Up 4 minutes (healthy)    1025/tcp, 1110/tcp, 8025/tcp
+imticket-seat-cache-mysql-1        mysql:8.4                                 "docker-entrypoint.s…"   mysql        4 minutes ago    Up 4 minutes (healthy)    3306/tcp, 33060/tcp
+imticket-seat-cache-nginx-1        nginx:stable-alpine                       "/docker-entrypoint.…"   nginx        30 seconds ago   Up 23 seconds             127.0.0.1:28080->80/tcp
+imticket-seat-cache-prometheus-1   prom/prometheus:v3.13.0                   "/bin/prometheus --c…"   prometheus   30 seconds ago   Up 23 seconds             127.0.0.1:29090->9090/tcp
+imticket-seat-cache-queue-1        imticket-seat-cache-queue                 "python server.py"       queue        4 minutes ago    Up 4 minutes (healthy)    8081/tcp
+imticket-seat-cache-queue2-1       imticket-seat-cache-queue2                "python server.py"       queue2       4 minutes ago    Up 4 minutes (healthy)    8081/tcp
+imticket-seat-cache-rabbitmq-1     rabbitmq:3.13-management                  "docker-entrypoint.s…"   rabbitmq     4 minutes ago    Up 4 minutes (healthy)    4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+imticket-seat-cache-redis-1        redis:7.4-alpine                          "docker-entrypoint.s…"   redis        4 minutes ago    Up 4 minutes (healthy)    6379/tcp
+imticket-seat-cache-seat-redis-1   redis:7.4-alpine                          "docker-entrypoint.s…"   seat-redis   36 seconds ago   Up 29 seconds (healthy)   6379/tcp
+app_image_id=sha256:d54d22da73f10dbb5115fe37aab4a480c35a02ad2f8bf92951b09a6bc6cf1e0e app_container=6757b0dbe95c47c9fa151b4a12a18ff2f99ca97cfbd7cfb89df15047cfd71bb7
+seat_redis_image_id=sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe container=6f259525618a8be8acd20718e659eeaf1f2b2d635e5af43171aa91b54d827622
+7	READ-COMMITTED
+finished_at_utc=2026-12-15T18:29:28.795247471Z

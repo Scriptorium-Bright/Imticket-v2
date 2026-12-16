@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "fault": "F09_seat_redis_full_keyspace_loss",
+  "project": "imticket-seat-cache",
+  "mode": "WRITE_BACK",
+  "isolation": "TRANSACTION_READ_COMMITTED",
+  "repeat": 2,
+  "started_at": "2026-12-16T00:03:04.627828+09:00",
+  "identity": {
+    "fixture_manifest": "/home/ubuntu/imticket-seat-cache-lab/k6/fixtures/20261215T150304.836116Z_seat-cache-fault_c947ca58/fixture-manifest.json",
+    "performance_time_id": 291,
+    "seat_id": 521651,
+    "reservation_id": 25577
+  },
+  "database_before_loss": {
+    "seat_status": "LOCKED",
+    "reservation_status": "PENDING_PAYMENT",
+    "pending_projection_jobs": 0
+  },
+  "map_before_loss": {
+    "success": true,
+    "seat_status": "LOCKED",
+    "observed_at": "2026-12-16T00:03:05.323423+09:00"
+  },
+  "redis_keys_before_loss": 4,
+  "metrics_before_loss": [
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"filled\"} 5.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"invalidated\"} 2.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"miss\"} 5.0"
+  ],
+  "flush_requested_at": "2026-12-16T00:03:05.433403+09:00",
+  "flushdb_reply": "OK",
+  "redis_keys_immediately_after_flush": 0,
+  "database_after_loss": {
+    "seat_status": "LOCKED",
+    "reservation_status": "PENDING_PAYMENT",
+    "pending_projection_jobs": 0
+  },
+  "map_after_loss": {
+    "success": true,
+    "seat_status": "LOCKED",
+    "observed_at": "2026-12-16T00:03:05.749358+09:00"
+  },
+  "redis_keys_immediately_after_rebuild": 2,
+  "projection_drain": {
+    "pending": 0,
+    "elapsed_seconds": 0.09830312989652157,
+    "observed_at": "2026-12-16T00:03:05.929047+09:00"
+  },
+  "redis_keys_after_rebuild": 2,
+  "database_after_rebuild": {
+    "seat_status": "LOCKED",
+    "reservation_status": "PENDING_PAYMENT",
+    "pending_projection_jobs": 0
+  },
+  "metrics_after_rebuild": [
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"filled\"} 6.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"invalidated\"} 2.0",
+    "seat_cache_operations_total{application=\"imticket-v2\",outcome=\"miss\"} 6.0"
+  ],
+  "verdict": {
+    "cache_had_keys_before_loss": true,
+    "entire_keyspace_empty_after_flush": true,
+    "booking_ledger_survived": true,
+    "map_recovered_from_database": true,
+    "physical_projection_reconciled": true,
+    "projection_queue_drained": true,
+    "cache_repopulated": true
+  },
+  "finished_at": "2026-12-16T00:03:06.260734+09:00",
+  "fixture_cleanup": "deleted-after-verified-recovery"
+}

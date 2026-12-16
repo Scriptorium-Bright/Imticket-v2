@@ -1,0 +1,1597 @@
+{
+  "schema_version": 1,
+  "protocol_version": 1,
+  "fault": "F08_MySQL_egress_latency_and_Hikari_pool_pressure",
+  "project": "imticket-seat-cache",
+  "mode": "OFF",
+  "isolation": "TRANSACTION_READ_COMMITTED",
+  "repeat": 1,
+  "concurrency": 200,
+  "injected_egress_delay_ms": 1000,
+  "app_container": "7748a0638f0f98ccd46f11791803b4ade48d4225dfaf7bcaf69cd05077d0f604",
+  "mysql_container": "8eda4c9517ecaee6182ac2f214af25c2bec098cbfe35ee680478a71a2788b169",
+  "mysql_network_endpoint": {
+    "network": "imticket-seat-cache_default",
+    "network_id": "fa443e12cfb05f37b734b5185dfb05e355227f48035d6126e63d78c996e5321a",
+    "bridge": "br-fa443e12cfb0",
+    "container_iflink": 2954,
+    "host_veth": "vethff2fe64",
+    "host_link": "<BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue master br-fa443e12cfb0 state UP mode DEFAULT group default qlen 1000\\    link/ether 1a:bf:ac:a6:eb:04 brd ff:ff:ff:ff:ff:ff link-netnsid 8"
+  },
+  "qdisc_before": "qdisc noqueue 0: root refcnt 2",
+  "stages": {
+    "mysql_process_ping_before": "mysqld is alive",
+    "hikari_before": {
+      "hikaricp_connections_active": 0.0,
+      "hikaricp_connections_idle": 7.0,
+      "hikaricp_connections_max": 30.0,
+      "hikaricp_connections_min": 5.0,
+      "hikaricp_connections_pending": 0.0,
+      "hikaricp_connections_timeout_total": 0.0
+    },
+    "mysql_status_before": {
+      "Com_select": 7871,
+      "Innodb_buffer_pool_read_requests": 151549,
+      "Innodb_buffer_pool_reads": 1190,
+      "Innodb_rows_read": 10495
+    },
+    "baseline_cold": {
+      "burst": {
+        "request_count": 200,
+        "success_count": 200,
+        "error_count": 0,
+        "status_counts": {
+          "200": 200
+        },
+        "elapsed_seconds": 0.7623051246628165,
+        "throughput_rps": 262.36213496329856,
+        "latency_ms": {
+          "min": 93.01665518432856,
+          "mean": 466.9545259186998,
+          "p50": 482.999918051064,
+          "p95": 710.399167612195,
+          "p99": 735.9539233148098,
+          "max": 738.488825969398
+        },
+        "body_bytes": {
+          "min": 5498,
+          "max": 5498
+        },
+        "errors": []
+      },
+      "hikari_samples": [
+        {
+          "at": "2026-12-16T06:17:36.657379+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 0.0,
+            "hikaricp_connections_idle": 7.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:36.842895+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 0.0,
+            "hikaricp_connections_idle": 7.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        }
+      ],
+      "hikari_before": {
+        "hikaricp_connections_active": 0.0,
+        "hikaricp_connections_idle": 7.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_timeout_total": 0.0
+      },
+      "hikari_after": {
+        "hikaricp_connections_active": 0.0,
+        "hikaricp_connections_idle": 7.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_timeout_total": 0.0
+      },
+      "hikari_max_during_burst": {
+        "hikaricp_connections_active": 0.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_timeout_total": 0.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_idle": 7.0
+      },
+      "pool_wait_observed": false,
+      "connection_timeout_delta": 0.0
+    },
+    "mysql_status_after_baseline": {
+      "Com_select": 8100,
+      "Innodb_buffer_pool_read_requests": 182861,
+      "Innodb_buffer_pool_reads": 1190,
+      "Innodb_rows_read": 20495
+    },
+    "seat_redis_after_baseline": null,
+    "mysql_baseline_delta": {
+      "Innodb_rows_read": 10000,
+      "Com_select": 229,
+      "Innodb_buffer_pool_read_requests": 31312,
+      "Innodb_buffer_pool_reads": 0
+    },
+    "latency_qdisc_apply_started_at": "2026-12-16T06:17:37.521838+09:00",
+    "latency_qdisc": {
+      "before": "qdisc noqueue 0: root refcnt 2",
+      "during": "qdisc netem 8012: root refcnt 5 limit 1000 delay 1s",
+      "requested_delay_ms": 1000,
+      "observed_delay_ms": 1000.0
+    },
+    "delayed_started_at": "2026-12-16T06:17:37.553159+09:00",
+    "delayed_cold": {
+      "burst": {
+        "request_count": 200,
+        "success_count": 26,
+        "error_count": 174,
+        "status_counts": {
+          "200": 26,
+          "503": 174
+        },
+        "elapsed_seconds": 4.125457342714071,
+        "throughput_rps": 48.47947351903129,
+        "latency_ms": {
+          "min": 1044.3909568712115,
+          "mean": 3303.8526826538146,
+          "p50": 3398.5734255984426,
+          "p95": 3689.201815985143,
+          "p99": 4099.858428351581,
+          "max": 4106.293607503176
+        },
+        "body_bytes": {
+          "min": 0,
+          "max": 5498
+        },
+        "errors": [
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3471.6626163572073,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3408.6504383012652,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3334.956880658865,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3695.928117260337,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3512.3060708865523,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3569.7008380666375,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3599.8226338997483,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3428.402460180223,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3701.1468056589365,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3317.2284783795476,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3587.5371219590306,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3322.5065264850855,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3375.7744561880827,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3270.6261705607176,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3248.7347703427076,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3697.6197324693203,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3638.1861474364996,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3527.015925385058,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3425.4642324522138,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3384.76733956486,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3273.6937580630183,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3692.424526438117,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3317.304838448763,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3215.3671821579337,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3529.0227849036455,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3331.957974471152,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3602.603981271386,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3402.826183475554,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3531.0368817299604,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3217.831245623529,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3474.2108806967735,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3493.2677363976836,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3281.6832726821303,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3366.0042053088546,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3388.6874951422215,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3521.474475041032,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3261.8073290213943,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3689.201815985143,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3281.770111992955,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3688.257367350161,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3398.5734255984426,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3291.4600409567356,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3286.270674318075,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3685.0748574361205,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3260.545117780566,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3338.473554700613,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3219.375379383564,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3303.1651889905334,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3244.3816494196653,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3216.2132309749722,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3290.6855139881372,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3580.6270986795425,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3482.9955203458667,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3393.4277780354023,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3409.612286835909,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3566.5198881179094,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3282.796681858599,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3196.6946506872773,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3280.390979722142,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3558.4053741768003,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3597.9599375277758,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3208.3973977714777,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3360.9597608447075,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3488.3900908753276,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3678.234314545989,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3301.7017748206854,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3191.0538394004107,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3255.2965488284826,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3475.23077018559,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3444.0448442474008,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3311.6379473358393,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3249.9977415427566,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3317.976485006511,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3682.550515048206,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3673.131627961993,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3492.891851812601,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3200.489165261388,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3671.872256323695,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3628.629139624536,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3590.4985098168254,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3450.4934633150697,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3193.048777990043,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3235.818210989237,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3340.500012971461,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3626.9289227202535,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3672.833944670856,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3322.731808759272,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3457.366486079991,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3475.2241307869554,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3561.266800388694,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3498.2163812965155,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3317.3724794760346,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3627.992132678628,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3604.147434234619,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3469.054114073515,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3373.6335169523954,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3366.008846089244,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3629.37234621495,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3576.8828643485904,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3179.82785589993,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3640.6066101044416,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3317.4104802310467,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3200.3719257190824,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3545.6017768010497,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3265.4010420665145,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3473.997878842056,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3602.566218934953,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3408.686839044094,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3254.838946275413,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3441.3412185385823,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3581.605426967144,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3250.103021040559,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3178.7323663011193,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3348.851889371872,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3498.559503816068,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3318.3418875560164,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3386.1087104305625,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3379.5288503170013,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3440.5748518183827,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3450.6871048361063,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3442.739431746304,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3661.8785643950105,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3312.6099556684494,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3279.2172888293862,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3543.54555811733,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3451.541111804545,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3308.584999293089,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3580.438135191798,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3536.4676527678967,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3321.943041868508,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3582.1601524949074,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3484.854937531054,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3476.871905848384,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3464.417231269181,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3301.9466577097774,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3304.8601653426886,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3433.889430016279,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3229.453111998737,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3377.9418766498566,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3546.600066125393,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3386.7236375808716,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3446.208623237908,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3280.9616662561893,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3392.0811666175723,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3456.596759147942,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3250.770468264818,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3400.429922156036,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3536.0574889928102,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3360.7980785891414,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3242.5634721294045,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3362.6784160733223,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3334.8466409370303,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3456.956242211163,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3184.4497779384255,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3539.550001733005,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3160.9521228820086,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3611.4816209301353,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3648.169959895313,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3404.422080144286,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3473.494714125991,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3588.034006766975,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3552.0257148891687,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3640.357526950538,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3251.7892764881253,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3231.0572071000934,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3598.6389443278313,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3413.16887922585,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3150.8911103010178,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3529.7411512583494,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3163.67606818676,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3454.808661714196,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3614.5970495417714,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3206.647902727127,
+            "error": "HTTP 503"
+          },
+          {
+            "ok": false,
+            "status": 503,
+            "ms": 3638.0783459171653,
+            "error": "HTTP 503"
+          }
+        ]
+      },
+      "hikari_samples": [
+        {
+          "at": "2026-12-16T06:17:37.553414+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 0.0,
+            "hikaricp_connections_idle": 9.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:37.754043+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 0.0,
+            "hikaricp_connections_idle": 9.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:38.277743+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 8.0,
+            "hikaricp_connections_idle": 1.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 189.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:38.825824+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 8.0,
+            "hikaricp_connections_idle": 1.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 189.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:39.004691+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 8.0,
+            "hikaricp_connections_idle": 1.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 189.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:39.179597+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 8.0,
+            "hikaricp_connections_idle": 1.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 189.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:39.362711+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 8.0,
+            "hikaricp_connections_idle": 1.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 189.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:39.533400+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 8.0,
+            "hikaricp_connections_idle": 1.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 189.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:39.703538+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 9.0,
+            "hikaricp_connections_idle": 0.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 181.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:39.876060+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 9.0,
+            "hikaricp_connections_idle": 0.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 181.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:40.050776+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 9.0,
+            "hikaricp_connections_idle": 0.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 181.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:40.220055+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 9.0,
+            "hikaricp_connections_idle": 0.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 181.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:40.389624+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 9.0,
+            "hikaricp_connections_idle": 0.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 181.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:40.558922+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 9.0,
+            "hikaricp_connections_idle": 0.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 181.0,
+            "hikaricp_connections_timeout_total": 0.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:40.729054+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 9.0,
+            "hikaricp_connections_idle": 0.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 170.0,
+            "hikaricp_connections_timeout_total": 5.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:40.918397+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 9.0,
+            "hikaricp_connections_idle": 0.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 170.0,
+            "hikaricp_connections_timeout_total": 95.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:41.171988+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 9.0,
+            "hikaricp_connections_idle": 0.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 170.0,
+            "hikaricp_connections_timeout_total": 174.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:41.418359+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 9.0,
+            "hikaricp_connections_idle": 0.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 170.0,
+            "hikaricp_connections_timeout_total": 175.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:41.587398+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 9.0,
+            "hikaricp_connections_idle": 0.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 170.0,
+            "hikaricp_connections_timeout_total": 175.0
+          }
+        }
+      ],
+      "hikari_before": {
+        "hikaricp_connections_active": 0.0,
+        "hikaricp_connections_idle": 9.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_timeout_total": 0.0
+      },
+      "hikari_after": {
+        "hikaricp_connections_active": 9.0,
+        "hikaricp_connections_idle": 0.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_pending": 170.0,
+        "hikaricp_connections_timeout_total": 175.0
+      },
+      "hikari_max_during_burst": {
+        "hikaricp_connections_active": 9.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_pending": 189.0,
+        "hikaricp_connections_timeout_total": 175.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_idle": 9.0
+      },
+      "pool_wait_observed": true,
+      "connection_timeout_delta": 175.0
+    },
+    "delayed_finished_at": "2026-12-16T06:17:41.680728+09:00",
+    "mysql_status_after_delay": {
+      "Com_select": 8133,
+      "Innodb_buffer_pool_read_requests": 186938,
+      "Innodb_buffer_pool_reads": 1190,
+      "Innodb_rows_read": 21795
+    },
+    "mysql_delayed_delta": {
+      "Innodb_rows_read": 1300,
+      "Com_select": 33,
+      "Innodb_buffer_pool_read_requests": 4077,
+      "Innodb_buffer_pool_reads": 0
+    },
+    "seat_redis_after_delay": null,
+    "latency_qdisc_remove_requested_at": "2026-12-16T06:17:41.795275+09:00",
+    "latency_qdisc_cleanup": {
+      "qdisc_after_cleanup": "qdisc noqueue 0: root refcnt 2",
+      "restored_to_noqueue": true
+    },
+    "recovered_cold": {
+      "burst": {
+        "request_count": 200,
+        "success_count": 200,
+        "error_count": 0,
+        "status_counts": {
+          "200": 200
+        },
+        "elapsed_seconds": 0.7018900085240602,
+        "throughput_rps": 284.9449309309325,
+        "latency_ms": {
+          "min": 83.69124960154295,
+          "mean": 406.1740244552493,
+          "p50": 431.1616010963917,
+          "p95": 605.6025633588433,
+          "p99": 636.2045248970389,
+          "max": 670.878803357482
+        },
+        "body_bytes": {
+          "min": 5498,
+          "max": 5498
+        },
+        "errors": []
+      },
+      "hikari_samples": [
+        {
+          "at": "2026-12-16T06:17:41.837409+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 3.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 175.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:42.081647+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 3.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 175.0
+          }
+        },
+        {
+          "at": "2026-12-16T06:17:42.509833+09:00",
+          "metrics": {
+            "hikaricp_connections_active": 3.0,
+            "hikaricp_connections_idle": 6.0,
+            "hikaricp_connections_max": 30.0,
+            "hikaricp_connections_min": 5.0,
+            "hikaricp_connections_pending": 0.0,
+            "hikaricp_connections_timeout_total": 175.0
+          }
+        }
+      ],
+      "hikari_before": {
+        "hikaricp_connections_active": 3.0,
+        "hikaricp_connections_idle": 6.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_timeout_total": 175.0
+      },
+      "hikari_after": {
+        "hikaricp_connections_active": 3.0,
+        "hikaricp_connections_idle": 6.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_timeout_total": 175.0
+      },
+      "hikari_max_during_burst": {
+        "hikaricp_connections_active": 3.0,
+        "hikaricp_connections_max": 30.0,
+        "hikaricp_connections_pending": 0.0,
+        "hikaricp_connections_timeout_total": 175.0,
+        "hikaricp_connections_min": 5.0,
+        "hikaricp_connections_idle": 6.0
+      },
+      "pool_wait_observed": false,
+      "connection_timeout_delta": 0.0
+    },
+    "hikari_after_recovery": {
+      "hikaricp_connections_active": 3.0,
+      "hikaricp_connections_idle": 6.0,
+      "hikaricp_connections_max": 30.0,
+      "hikaricp_connections_min": 5.0,
+      "hikaricp_connections_pending": 0.0,
+      "hikaricp_connections_timeout_total": 175.0
+    },
+    "mysql_status_after_recovery": {
+      "Com_select": 8337,
+      "Innodb_buffer_pool_read_requests": 218142,
+      "Innodb_buffer_pool_reads": 1190,
+      "Innodb_rows_read": 31795
+    },
+    "database_seat_state": {
+      "total": 50,
+      "locked": 0,
+      "reserved": 0,
+      "available": 50
+    },
+    "mysql_process_ping_after": "mysqld is alive"
+  },
+  "identity": {
+    "fixture_manifest": "/home/ubuntu/imticket-seat-cache-lab/k6/fixtures/20261215T211735.690916Z_seat-cache-fault_9468f496/fixture-manifest.json",
+    "performance_time_id": 414,
+    "seat_count": 50
+  },
+  "pool_configuration": {
+    "maximum_pool_size": 30.0,
+    "minimum_idle": 5.0,
+    "connection_timeout_ms": 3000
+  },
+  "verdict": {
+    "qdisc_removed_and_default_restored": true,
+    "mysql_process_survived": true,
+    "baseline_burst_completed": true,
+    "delayed_burst_fully_recorded": true,
+    "recovery_burst_all_reads_valid": true,
+    "database_seats_unchanged": true,
+    "projection_queue_empty": true
+  },
+  "pool_observation": {
+    "baseline_pending_peak": 0.0,
+    "delayed_pending_peak": 189.0,
+    "baseline_timeout_delta": 0.0,
+    "delayed_timeout_delta": 175.0,
+    "pool_exhaustion_observed": true
+  },
+  "finished_at": "2026-12-16T06:17:42.970807+09:00",
+  "fixture_cleanup": "deleted-after-reconciliation"
+}

@@ -1,8 +1,10 @@
 package org.example.ticket.notification.gateway;
 
-import io.micrometer.core.instrument.Counter;
-import io.micrometer.core.instrument.MeterRegistry;
+import org.example.ticket.notification.constant.EmailFailureKind;
+
 import lombok.RequiredArgsConstructor;
+import org.example.ticket.notification.metrics.NotificationGatewayMetrics;
+import org.example.ticket.notification.gateway.dto.EmailMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -16,7 +18,7 @@ import org.springframework.stereotype.Component;
 public class FakeEmailGateway implements EmailGateway {
     private static final Logger log = LoggerFactory.getLogger(FakeEmailGateway.class);
 
-    private final MeterRegistry meterRegistry;
+    private final NotificationGatewayMetrics metrics;
 
     @Value("${notification.email.fake-delay-ms:0}")
     private long delayMs;
@@ -36,11 +38,9 @@ public class FakeEmailGateway implements EmailGateway {
             }
         }
         if (fail) {
-            throw new EmailGatewayFailure(EmailGatewayFailure.Kind.PERMANENT, "FAKE_FAILURE", null);
+            throw new EmailGatewayFailure(EmailFailureKind.PERMANENT, "FAKE_FAILURE", null);
         }
-        Counter.builder("notification.email.gateway.accepted")
-                .register(meterRegistry)
-                .increment();
+        metrics.accepted("email");
         log.info("Fake email accepted: eventId={}", message.eventId());
         return null;
     }

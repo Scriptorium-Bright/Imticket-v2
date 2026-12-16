@@ -1,5 +1,7 @@
 package org.example.ticket.notification.domain;
 
+import org.example.ticket.notification.constant.NotificationDeliveryStatus;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

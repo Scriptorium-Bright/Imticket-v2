@@ -1,10 +1,12 @@
 package org.example.ticket.seat.repository;
 
 import jakarta.persistence.LockModeType;
+import org.example.ticket.seat.cache.dto.VersionedSeatMapEntry;
 import org.springframework.data.jpa.repository.Modifying;
 import org.example.ticket.seat.domain.Seat;
-import org.example.ticket.seat.domain.SeatStatus;
+import org.example.ticket.seat.constant.SeatStatus;
 import org.example.ticket.seat.dto.SeatResponse;
+import org.example.ticket.seat.repository.projection.SeatLedgerStatus;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 
@@ -38,6 +40,30 @@ public interface SeatRepository extends JpaRepository<Seat, Long> {
     @Query("select new org.example.ticket.seat.dto.SeatResponse(s.id, s.section, s.rowNumber, s.seatNumber, s.grade, s.price, s.status) " +
             "from Seat s where s.performanceTime.id = :performanceTimeId order by s.id")
     List<SeatResponse> findSeatMap(@Param("performanceTimeId") Long performanceTimeId);
+
+    @Query("""
+            select new org.example.ticket.seat.cache.dto.VersionedSeatMapEntry(
+                s.id, s.section, s.rowNumber, s.seatNumber, s.grade, s.price, s.status, s.version)
+            from Seat s where s.performanceTime.id = :performanceTimeId order by s.id
+            """)
+    List<VersionedSeatMapEntry> findVersionedSeatMap(@Param("performanceTimeId") Long performanceTimeId);
+
+    @Query(value = """
+            select rs.seat_id as seatId, count(*) as activeCount,
+                   max(case when r.reservation_status = 'CONFIRMED' then 2 else 1 end) as stateRank
+            from reserved_seat rs
+            join reservation r on r.id = rs.reservation_id
+            where rs.seat_id in (:seatIds) and r.reservation_status in ('PENDING_PAYMENT', 'CONFIRMED')
+            group by rs.seat_id
+            """, nativeQuery = true)
+    List<SeatLedgerStatus> findLedgerStatuses(@Param("seatIds") List<Long> seatIds);
+
+    @Modifying
+    @Query(value = """
+            update seat set seat_status = :status, version = version + 1
+            where id in (:seatIds) and seat_status <> :status
+            """, nativeQuery = true)
+    int updateStatusProjection(@Param("status") String status, @Param("seatIds") List<Long> seatIds);
 
     /** 선택된 ID가 해당 회차에 속하는 좌석만 조회해 선택 요청을 검증한다. */
     @Query("select new org.example.ticket.seat.dto.SeatResponse(s.id, s.section, s.rowNumber, s.seatNumber, s.grade, s.price, s.status) " +

@@ -1,0 +1,33 @@
+started_at_utc=2026-12-15T23:58:53.529928308Z
+mode=COALESCING
+isolation=RC
+repeat=3
+worker_poll_delay=10m while staging
+worker_batch_size=1
+NAME                               IMAGE                                     COMMAND                  SERVICE      CREATED          STATUS                   PORTS
+imticket-seat-cache-app-1          imticket-seat-cache-app:rerun-1000-1500   "java -jar /app/app.…"   app          17 seconds ago   Up 15 seconds            8080/tcp
+imticket-seat-cache-mailpit-1      axllent/mailpit:v1.27                     "/mailpit"               mailpit      2 minutes ago    Up 2 minutes (healthy)   1025/tcp, 1110/tcp, 8025/tcp
+imticket-seat-cache-mysql-1        mysql:8.4                                 "docker-entrypoint.s…"   mysql        2 minutes ago    Up 2 minutes (healthy)   3306/tcp, 33060/tcp
+imticket-seat-cache-nginx-1        nginx:stable-alpine                       "/docker-entrypoint.…"   nginx        16 seconds ago   Up 15 seconds            127.0.0.1:28080->80/tcp
+imticket-seat-cache-prometheus-1   prom/prometheus:v3.13.0                   "/bin/prometheus --c…"   prometheus   2 minutes ago    Up 2 minutes             127.0.0.1:29090->9090/tcp
+imticket-seat-cache-queue-1        imticket-seat-cache-queue                 "python server.py"       queue        2 minutes ago    Up 2 minutes (healthy)   8081/tcp
+imticket-seat-cache-queue2-1       imticket-seat-cache-queue2                "python server.py"       queue2       2 minutes ago    Up 2 minutes (healthy)   8081/tcp
+imticket-seat-cache-rabbitmq-1     rabbitmq:3.13-management                  "docker-entrypoint.s…"   rabbitmq     2 minutes ago    Up 2 minutes (healthy)   4369/tcp, 5671-5672/tcp, 15671-15672/tcp, 15691-15692/tcp, 25672/tcp
+imticket-seat-cache-redis-1        redis:7.4-alpine                          "docker-entrypoint.s…"   redis        2 minutes ago    Up 2 minutes (healthy)   6379/tcp
+imticket-seat-cache-seat-redis-1   redis:7.4-alpine                          "docker-entrypoint.s…"   seat-redis   2 minutes ago    Up 2 minutes (healthy)   6379/tcp
+app_image_id=sha256:d54d22da73f10dbb5115fe37aab4a480c35a02ad2f8bf92951b09a6bc6cf1e0e app_container=488f66c02dbeef5f263b6cde2655a4cc744ad434ff09220ecc80f1ffa5cfbbc4
+mysql_image_id=sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00 mysql_container=3bf07e351cc2f8110e04a76b3e96172238120fb2f86dfe9afbabb999999fdd6b
+@@version	@@global.transaction_isolation	@@innodb_flush_log_at_trx_commit	@@sync_binlog
+8.4.13	REPEATABLE-READ	1	1
+Field	Type	Null	Key	Default	Extra
+id	bigint	NO	PRI	NULL	auto_increment
+created_at	datetime(6)	NO		NULL	
+seat_ids	tinytext	NO		NULL	
+Field	Type	Null	Key	Default	Extra
+id	bigint	NO	PRI	NULL	auto_increment
+expired_at	datetime(6)	YES		NULL	
+reservation_code	varchar(36)	NO	UNI	NULL	
+reservation_status	enum('CONFIRMED','EXPIRED','PENDING_PAYMENT')	NO	MUL	NULL	
+total_price	int	NO		NULL	
+member_id	bigint	NO	MUL	NULL	
+finished_at_utc=2026-12-15T23:59:22.612097662Z

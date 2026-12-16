@@ -1,0 +1,2 @@
+cleanup_status=deleted-after-manual-reconciliation
+The probe had already completed the booking and captured its database state before the summarizer raised a Hikari metric parsing TypeError. The network delay cleanup ran and the host veth returned to noqueue. After the harness exited, the disposable fixture was deleted with the guarded fixture_cleanup.clean_fixture helper while MySQL was available. The attempt remains excluded from qualified measurements because post-run metric collection failed.

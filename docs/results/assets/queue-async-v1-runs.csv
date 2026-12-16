@@ -1,0 +1,7 @@
+run,mode,http_requests,http_req_rate_per_sec,http_req_avg_ms,http_req_p95_ms,http_req_failed_rate,iterations,iteration_rate_per_sec,queue_admissions,queue_releases,queue_failures,join_to_first_admitted_poll_avg_ms,join_to_first_admitted_poll_p95_ms,container_cpu_avg_pct,container_cpu_peak_pct,container_memory_avg_mib,container_memory_peak_mib,container_pids_peak,docker_stats_samples
+blocking-1,blocking,9000,266.189,105.685,182.962,0,3000,88.730,3000,3000,0,2481.703,2726,8.380,43.970,24.743,38.140,30,53
+async-1,async,9000,266.836,77.379,132.586,0,3000,88.945,3000,3000,0,2422.879,2652,16.216,54.700,41.259,51.570,4,32
+blocking-2,blocking,9000,266.138,98.299,160.514,0,3000,88.713,3000,3000,0,2465.492,2704.050,10.431,42.960,25.576,37.730,26,30
+async-2,async,9000,267.099,75.754,129.707,0,3000,89.033,3000,3000,0,2417.772,2649,16.258,57.010,41.284,53.590,8,31
+blocking-3,blocking,9000,266.163,98.195,162.559,0,3000,88.721,3000,3000,0,2465.088,2709,10.219,40.210,25.367,37.890,30,32
+async-3,async,9000,266.978,71.789,123.585,0,3000,88.993,3000,3000,0,2409.053,2636,16.027,56.500,41.250,53.630,5,32

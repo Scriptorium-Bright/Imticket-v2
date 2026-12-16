@@ -23,6 +23,8 @@ def cli():
     parser.add_argument("--fixture", default=os.environ.get("FIXTURE_MANIFEST"))
     parser.add_argument("--run-number", type=int, default=1)
     parser.add_argument("--repeat", type=int, default=1, help="Same selected Baseline model/profile repeated with fresh fixtures")
+    parser.add_argument("--performances", type=int, choices=[1, 5, 10], default=1,
+                        help="Round-robin across independent fixtures in a target-VU Baseline")
     parser.add_argument("--phase", choices=["smoke", "warmup"], default="smoke")
     parser.add_argument("--config", default=os.environ.get("EXPERIMENT_CONFIG"))
     parser.add_argument('--workload-model', choices=['single-attempt', 'reselection'], help='Assert the reviewed config model; does not override its behavior')
@@ -33,6 +35,8 @@ def cli():
     parser.add_argument('--validate-seat-conflict', action='store_true', help='One controlled Reselection conflict; journey-smoke only, not a performance measurement')
     parser.add_argument('--harness-diagnostic', action='store_true', help='Reselection Target-VU progress trace; one diagnostic run, excluded from Baseline')
     args = parser.parse_args()
+    if args.performances != 1 and args.kind != 'baseline':
+        parser.error('--performances is Baseline-only')
     if args.validate_seat_conflict and args.kind != 'journey-smoke':
         parser.error('--validate-seat-conflict is journey-smoke only; Baseline/Pilot settings are unchanged')
     if args.harness_diagnostic and (args.kind != 'baseline' or args.repeat != 1):
@@ -65,6 +69,12 @@ def run(args):
         from pilot_config import execution_for_phase
     execution = execution_for_phase(config, args.phase) if pilot else None
     fixture_path, fixture = prepared_fixture(args.fixture, base_url, args.profile)
+    fixtures = [(fixture_path, fixture)] + [
+        prepared_fixture(path, base_url, args.profile) for path in getattr(args, 'extra_fixtures', [])
+    ]
+    performance_time_ids = [manifest["performance_time_id"] for _, manifest in fixtures]
+    if len(set(performance_time_ids)) != len(fixtures):
+        raise ValueError("Each performance needs a distinct prepared fixture")
     args.profile = args.profile or fixture["profile"]
     performance_time_id = fixture["performance_time_id"]
     vus = execution.get('preAllocatedVUs', execution.get('vus')) if pilot else positive_integer(os.environ.get("SMOKE_VUS", "1"), "SMOKE_VUS", 2)
@@ -84,6 +94,8 @@ def run(args):
     profile = profiles.get(args.profile)
     if profile is None or profile["seatCount"] != fixture["conditions"]["seatCount"]:
         raise ValueError("Fixture seat count no longer matches its profile; prepare a new fixture")
+    if any(manifest["conditions"] != fixture["conditions"] for _, manifest in fixtures[1:]):
+        raise ValueError("Multi-performance fixtures must use identical conditions")
     if validation:
         profile = {**profile, **validation['profileOverrides']}
     prometheus_url = os.environ.get("PROMETHEUS_URL")
@@ -114,6 +126,9 @@ def run(args):
     if series_context:
         suffix = 'pf' if series_context['category'] == 'Preflight' else 'final'
         run_id = run_id.replace(f'_run-{args.run_number:02d}', f'_{suffix}_run-{args.run_number:02d}')
+    if len(fixtures) > 1:
+        run_id = run_id.replace(f'_run-{args.run_number:02d}',
+                                f'_performances-{len(fixtures)}_run-{args.run_number:02d}')
     result_root = K6_ROOT / "results"
     result_root.mkdir(exist_ok=True)
     run_dir = result_root / run_id
@@ -199,6 +214,8 @@ def run(args):
         metadata['auth']['validity'] = token_validity
         metadata['prometheus']['settings'] = config['prometheus']
         write_json(run_dir / 'pilot-config.json', config)
+    if len(fixtures) > 1:
+        metadata.update(performance_time_ids=performance_time_ids, performance_count=len(fixtures))
     if series_context:
         metadata.update(measurement_category=series_context['category'], measurement_series_id=series_context['series_id'],
                         reproducibility_required=True, harness_git_sha=local['identity']['git']['sha'],
@@ -232,6 +249,7 @@ def run(args):
                         "WORKLOAD_PROFILE": args.profile, "RUN_DIR": str(run_dir), "RUN_ID": run_id,
                         "RUN_PHASE": args.phase, "RUN_KIND": args.kind, "SMOKE_VUS": str(vus), "SMOKE_SEATS": str(seats),
                         "K6_NO_USAGE_REPORT": "true", "K6_NEW_MACHINE_READABLE_SUMMARY": "false"})
+    environment["PERFORMANCE_TIME_IDS"] = ",".join(map(str, performance_time_ids))
     if token_path:
         environment["TEST_TOKENS_FILE"] = token_path
     if pilot:
@@ -256,6 +274,8 @@ def run(args):
     metadata["effective_execution"] = effective.get("scenarios", {}).get(args.phase if pilot else 'smoke', metadata["execution"])
     try:
         metadata["fixture"]["claim"] = claim_fixture(fixture_path, fixture, base_url, pool[0]["accessToken"], run_id)
+        for extra_path, extra in fixtures[1:]:
+            claim_fixture(extra_path, extra, base_url, pool[0]["accessToken"], run_id)
     except (ValueError, OSError) as error:
         metadata.update(status="fixture-preflight-failed", runner_error=str(error))
         write_json(run_dir / "run-metadata.json", metadata)
@@ -328,9 +348,12 @@ def run(args):
         metadata["actual_journey_finishes"] = metric_values(summary, "journey_finished").get("count")
     else:
         metadata["summary_status"] = "missing"
+    if pilot and os.environ.get('SEAT_CACHE_MODE') in {'WRITE_BACK', 'COALESCING'}:
+        from seat_inventory import wait_for_seat_projection
+        metadata['seat_projection_drain'] = wait_for_seat_projection(run_dir)
     if pilot and target_vu_run and args.phase == 'baseline':
-        from seat_inventory import collect_inventory
-        inventory = collect_inventory(run_dir, fixture, base_url, pool[0]['accessToken'], config['inventory']['mode'])
+        from seat_inventory import collect_performance_inventories
+        inventory = collect_performance_inventories(run_dir, fixtures, base_url, pool[0]['accessToken'], config['inventory']['mode'])
         metadata['seat_inventory'] = inventory
         from vu_baseline_observations import analyze as analyze_vu_baseline
         observations = analyze_vu_baseline(run_dir, metadata, config)
@@ -372,6 +395,10 @@ def run(args):
                                              ('measurement_start_epoch', 'measurement_end_epoch', 'query_start_epoch', 'query_end_epoch', 'step_seconds')}
         check = {'status': 'passed' if status['status'] == 'collected' else 'not-verified', 'collection_status': status['status']}
         if target_vu_run and args.phase == 'baseline':
+            if 'seat_projection_drain' in metadata:
+                drain = metadata['seat_projection_drain']
+                observations['validation']['checks']['seat_projection_drain'] = {
+                    'status': 'passed' if drain['pending'] == 0 else 'failed', 'details': drain}
             observations['validation']['checks']['prometheus_collection'] = {
                 'status': 'passed' if status['status'] == 'collected' else 'failed',
                 'details': {'collection_status': status['status'], 'errors': status.get('errors', [])}}

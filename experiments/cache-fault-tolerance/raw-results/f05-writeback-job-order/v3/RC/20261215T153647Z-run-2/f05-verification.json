@@ -1,0 +1,18 @@
+{
+  "scenario": "F05-duplicate-current-ledger-projection-jobs",
+  "injected_jobs": 4,
+  "injection_created_at_order_reversed": true,
+  "worker_repository_order": "id ASC",
+  "database_after_drain": {
+    "seat_links": 1,
+    "seat_status": "RESERVED",
+    "pending_jobs": 0,
+    "payment_status": "APPLIED",
+    "payment_attempts": 1,
+    "reservation_status": "CONFIRMED"
+  },
+  "map_after_drain": "RESERVED",
+  "all_invariants_match": true,
+  "observed_at": "2026-12-16T00:37:28.092929+09:00",
+  "interpretation_limit": "Duplicate replay and current-ledger projection were exercised. This does not reverse semantic old/new status events because the job schema stores seat IDs only."
+}

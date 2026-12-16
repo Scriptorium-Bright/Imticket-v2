@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.example.ticket.notification.constant.NotificationSubscriptionType;
 
 import java.time.Instant;
 
@@ -17,9 +18,6 @@ import java.time.Instant;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 // 역할: 회원·회차·알림 종류별 구독과 활성 세대를 보관한다.
 public class NotificationSubscription {
-    // 좌석 반환 구독과 판매 시작 시점 구독은 별도 규칙과 스케줄을 사용한다.
-    public enum Type { SEATS_RELEASED, SALE_OPENING }
-
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @Column(name = "member_id", nullable = false)
@@ -28,7 +26,7 @@ public class NotificationSubscription {
     private Long performanceTimeId;
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 24)
-    private Type type;
+    private NotificationSubscriptionType type;
     @Column(name = "lead_minutes", nullable = false)
     private int leadMinutes;
     private boolean active;
@@ -37,7 +35,7 @@ public class NotificationSubscription {
     private Instant activatedAt;
 
     // 유니크 구독 키에 해당하는 비활성 row를 새로 만든다.
-    NotificationSubscription(Long memberId, Long performanceTimeId, Type type, int leadMinutes) {
+    NotificationSubscription(Long memberId, Long performanceTimeId, NotificationSubscriptionType type, int leadMinutes) {
         this.memberId = memberId;
         this.performanceTimeId = performanceTimeId;
         this.type = type;

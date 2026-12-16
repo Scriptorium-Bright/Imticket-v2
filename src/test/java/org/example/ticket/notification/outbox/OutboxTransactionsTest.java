@@ -1,7 +1,9 @@
 package org.example.ticket.notification.outbox;
 
+import org.example.ticket.notification.constant.OutboxStatus;
+
 import org.example.ticket.notification.event.ReservationConfirmedEvent;
-import org.example.ticket.notification.publisher.NotificationPublisher.Outcome;
+import org.example.ticket.notification.constant.NotificationPublishOutcome;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

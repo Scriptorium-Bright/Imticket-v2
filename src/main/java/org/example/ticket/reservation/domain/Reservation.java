@@ -1,5 +1,7 @@
 package org.example.ticket.reservation.domain;
 
+import org.example.ticket.reservation.constant.ReservationStatus;
+
 import jakarta.persistence.*;
 import lombok.*;
 import org.example.ticket.member.domain.Member;

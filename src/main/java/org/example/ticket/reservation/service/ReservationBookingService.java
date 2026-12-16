@@ -1,5 +1,7 @@
 package org.example.ticket.reservation.service;
 
+import org.example.ticket.reservation.constant.IdempotencyStatus;
+
 import lombok.RequiredArgsConstructor;
 import org.example.ticket.common.exception.BusinessException;
 import org.example.ticket.reservation.domain.*;

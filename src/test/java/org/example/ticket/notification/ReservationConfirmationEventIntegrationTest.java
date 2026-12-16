@@ -1,10 +1,12 @@
 package org.example.ticket.notification;
 
+import org.example.ticket.testsupport.ReservationFixture;
+
 import org.example.ticket.member.domain.Member;
-import org.example.ticket.member.domain.MemberRole;
+import org.example.ticket.member.constant.MemberRole;
 import org.example.ticket.member.repository.MemberRepository;
 import org.example.ticket.notification.outbox.NotificationOutboxRepository;
-import org.example.ticket.notification.outbox.OutboxStatus;
+import org.example.ticket.notification.constant.OutboxStatus;
 import org.example.ticket.payment.dto.PaymentPrepareRequest;
 import org.example.ticket.payment.dto.PaymentPrepareResponse;
 import org.example.ticket.payment.dto.PaymentVerifyRequest;
@@ -14,15 +16,15 @@ import org.example.ticket.performance.domain.Performance;
 import org.example.ticket.performance.domain.PerformanceTime;
 import org.example.ticket.performance.repository.PerformanceRepository;
 import org.example.ticket.performance.repository.PerformanceTimeRepository;
-import org.example.ticket.reservation.domain.ReservationStatus;
+import org.example.ticket.reservation.constant.ReservationStatus;
 import org.example.ticket.reservation.dto.ReservationRequest;
 import org.example.ticket.reservation.dto.ReservationResponse;
 import org.example.ticket.reservation.service.ReservationBookingService;
 import org.example.ticket.reservation.service.ReservationExpirationService;
 import org.example.ticket.seat.domain.Seat;
-import org.example.ticket.seat.domain.SeatStatus;
+import org.example.ticket.seat.constant.SeatStatus;
 import org.example.ticket.seat.repository.SeatRepository;
-import org.example.ticket.venue.domain.SeatGrade;
+import org.example.ticket.venue.constant.SeatGrade;
 import org.example.ticket.venue.domain.VenueHall;
 import org.example.ticket.venue.repository.VenueHallRepository;
 import org.junit.jupiter.api.Test;
@@ -64,7 +66,7 @@ class ReservationConfirmationEventIntegrationTest {
     @Test
     // 새 예매 확정이 Outbox 한 행만 만들고 재검증은 추가 이벤트를 만들지 않는지 확인한다.
     void 신규_예매_확정은_이벤트_한_건만_만들고_동일_결제_재검증은_추가_발행하지_않는다() {
-        Fixture fixture = createFixture();
+        ReservationFixture fixture = createFixture();
         ReservationResponse reservation = reserve(fixture);
         PaymentPrepareResponse payment = preparePayment(fixture, reservation);
 
@@ -93,7 +95,7 @@ class ReservationConfirmationEventIntegrationTest {
     @Test
     // 만료 예약의 늦은 결제는 환불 대기와 좌석 반환 이벤트만 남기는지 확인한다.
     void 만료_예매의_결제_확인은_환불_대기만_만들고_확정_이벤트를_발행하지_않는다() {
-        Fixture fixture = createFixture();
+        ReservationFixture fixture = createFixture();
         ReservationResponse reservation = reserve(fixture);
         PaymentPrepareResponse payment = preparePayment(fixture, reservation);
 
@@ -113,7 +115,7 @@ class ReservationConfirmationEventIntegrationTest {
     @Test
     // 확정 transaction rollback이 도메인 상태와 Outbox 행을 함께 되돌리는지 확인한다.
     void transactionRollbackUndoesTheConfirmationAndItsOutboxRow() {
-        Fixture fixture = createFixture();
+        ReservationFixture fixture = createFixture();
         ReservationResponse reservation = reserve(fixture);
         PaymentPrepareResponse payment = preparePayment(fixture, reservation);
 
@@ -134,7 +136,7 @@ class ReservationConfirmationEventIntegrationTest {
     }
 
     // 통합 테스트용 회원·회차·좌석 상태를 만든다.
-    private Fixture createFixture() {
+    private ReservationFixture createFixture() {
         Member member = memberRepository.save(Member.builder()
                 .username("notify-" + UUID.randomUUID())
                 .passwordHash("not-used-in-service-test")
@@ -158,11 +160,11 @@ class ReservationConfirmationEventIntegrationTest {
                 .price(10000)
                 .status(SeatStatus.AVAILABLE)
                 .build());
-        return new Fixture(member, time, seat);
+        return new ReservationFixture(member, time, seat);
     }
 
     // fixture 좌석을 예약해 결제 대기 상태를 만든다.
-    private ReservationResponse reserve(Fixture fixture) {
+    private ReservationResponse reserve(ReservationFixture fixture) {
         return bookingService.preReserve(
                 fixture.member().getId(),
                 "notification-reservation-" + UUID.randomUUID(),
@@ -171,15 +173,11 @@ class ReservationConfirmationEventIntegrationTest {
     }
 
     // 검증 가능한 주문·결제 시도를 생성한다.
-    private PaymentPrepareResponse preparePayment(Fixture fixture, ReservationResponse reservation) {
+    private PaymentPrepareResponse preparePayment(ReservationFixture fixture, ReservationResponse reservation) {
         return paymentPreparationService.prepare(
                 fixture.member().getId(),
                 "notification-payment-" + UUID.randomUUID(),
                 new PaymentPrepareRequest(reservation.id())
         );
-    }
-
-    // 예약 생성과 결제 검증 테스트가 공유하는 최소 도메인 그래프다.
-    private record Fixture(Member member, PerformanceTime performanceTime, Seat seat) {
     }
 }

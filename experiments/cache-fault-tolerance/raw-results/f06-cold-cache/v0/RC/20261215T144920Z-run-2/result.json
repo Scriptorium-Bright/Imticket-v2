@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "fault": "F06_cold_cache_concurrent_burst",
+  "project": "imticket-seat-cache",
+  "mode": "OFF",
+  "isolation": "TRANSACTION_READ_COMMITTED",
+  "repeat": 2,
+  "concurrency": 64,
+  "seat_map_rps": "1000",
+  "started_at": "2026-12-15T23:49:21.369226+09:00",
+  "stages": {},
+  "identity": {
+    "fixture_manifest": "/home/ubuntu/imticket-seat-cache-lab/k6/fixtures/20261215T144921.479134Z_seat-cache-fault_b1410772/fixture-manifest.json",
+    "performance_time_id": 271,
+    "seat_count": 50
+  },
+  "metrics_before": [],
+  "mysql_before_cold": {
+    "Com_select": 154540,
+    "Innodb_buffer_pool_read_requests": 1250371,
+    "Innodb_buffer_pool_reads": 1272,
+    "Innodb_rows_read": 25944
+  },
+  "redis_before_cold": null,
+  "cold_started_at": "2026-12-15T23:49:21.989070+09:00",
+  "cold_burst": {
+    "request_count": 64,
+    "success_count": 64,
+    "error_count": 0,
+    "status_counts": {
+      "200": 64
+    },
+    "elapsed_seconds": 0.22279953118413687,
+    "throughput_rps": 287.25374627070465,
+    "latency_ms": {
+      "min": 35.250112414360046,
+      "mean": 141.57865756715182,
+      "p50": 149.5699631050229,
+      "p95": 202.3742701858282,
+      "p99": 209.14585050195456,
+      "max": 209.38745327293873
+    },
+    "body_bytes": {
+      "min": 5498,
+      "max": 5498
+    },
+    "errors": []
+  },
+  "cold_finished_at": "2026-12-15T23:49:22.212288+09:00",
+  "mysql_after_cold": {
+    "Com_select": 154615,
+    "Innodb_buffer_pool_read_requests": 1250855,
+    "Innodb_buffer_pool_reads": 1272,
+    "Innodb_rows_read": 29144
+  },
+  "mysql_cold_delta": {
+    "Innodb_buffer_pool_reads": 0,
+    "Innodb_rows_read": 3200,
+    "Com_select": 75,
+    "Innodb_buffer_pool_read_requests": 484
+  },
+  "redis_after_cold": null,
+  "redis_cold_delta": null,
+  "metrics_after_cold": [],
+  "warm_started_at": "2026-12-15T23:49:22.336329+09:00",
+  "warm_burst": {
+    "request_count": 64,
+    "success_count": 64,
+    "error_count": 0,
+    "status_counts": {
+      "200": 64
+    },
+    "elapsed_seconds": 0.1821021307259798,
+    "throughput_rps": 351.4511320919397,
+    "latency_ms": {
+      "min": 33.91582053154707,
+      "mean": 121.59962268196978,
+      "p50": 126.67032051831484,
+      "p95": 170.99347338080406,
+      "p99": 174.62018504738808,
+      "max": 176.2735601514578
+    },
+    "body_bytes": {
+      "min": 5498,
+      "max": 5498
+    },
+    "errors": []
+  },
+  "warm_finished_at": "2026-12-15T23:49:22.518882+09:00",
+  "mysql_after_warm": {
+    "Com_select": 154690,
+    "Innodb_buffer_pool_read_requests": 1251342,
+    "Innodb_buffer_pool_reads": 1272,
+    "Innodb_rows_read": 32344
+  },
+  "mysql_warm_delta": {
+    "Innodb_buffer_pool_reads": 0,
+    "Innodb_rows_read": 3200,
+    "Com_select": 75,
+    "Innodb_buffer_pool_read_requests": 487
+  },
+  "redis_after_warm": null,
+  "redis_warm_delta": null,
+  "metrics_after_warm": [],
+  "database_seat_state": {
+    "total": 50,
+    "locked": 0,
+    "reserved": 0,
+    "available": 50
+  },
+  "verdict": {
+    "cold_burst_all_reads_valid": true,
+    "warm_burst_all_reads_valid": true,
+    "seat_redis_empty_before_burst": true,
+    "database_seats_unchanged": true,
+    "projection_queue_empty": true
+  },
+  "finished_at": "2026-12-15T23:49:22.847025+09:00",
+  "fixture_cleanup": "deleted-after-reconciliation"
+}

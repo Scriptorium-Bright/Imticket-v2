@@ -3,7 +3,7 @@ package org.example.ticket.member.service;
 import lombok.RequiredArgsConstructor;
 import org.example.ticket.common.exception.BusinessException;
 import org.example.ticket.member.domain.Member;
-import org.example.ticket.member.domain.MemberRole;
+import org.example.ticket.member.constant.MemberRole;
 import org.example.ticket.member.dto.LoginRequest;
 import org.example.ticket.member.dto.RegisterRequest;
 import org.example.ticket.member.dto.TokenResponse;

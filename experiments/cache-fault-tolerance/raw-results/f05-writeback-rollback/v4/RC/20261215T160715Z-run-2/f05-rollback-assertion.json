@@ -1,0 +1,15 @@
+{
+  "scenario": "F05-controlled-projection-transaction-rollback",
+  "observed_at": "2026-12-16T01:08:00.000474+09:00",
+  "trigger_exists": true,
+  "database_during_injected_failure": {
+    "payment": "APPLIED",
+    "attempts": 1,
+    "seat_links": 1,
+    "reservation": "CONFIRMED",
+    "pending_jobs": 2,
+    "physical_seat": "AVAILABLE"
+  },
+  "atomic_rollback_observed": true,
+  "interpretation_limit": "The test forces a deterministic SQL failure at job deletion after projection UPDATE in one worker transaction; it does not model process kill or uncertain COMMIT acknowledgement."
+}
